@@ -107,12 +107,12 @@ export default function FieldsPalette({
             </div>
             {view === "fields" ? (
                 <>
-                    <div className="studio-palette-items">
+                    <div className="studio-palette-items studio-field-type-list">
                         {availableFields.map(({ type, label, category, description, icon: Icon }) => (
                             <button
                                 key={type}
                                 type="button"
-                                className="studio-palette-row"
+                                className="studio-palette-item"
                                 draggable
                                 onDragStart={(event) => {
                                     event.dataTransfer.setData("application/makeform-type", type);
@@ -121,16 +121,15 @@ export default function FieldsPalette({
                                 onClick={() => onAdd(type)}
                                 aria-label={`Add ${label} field`}
                             >
-                                <ChevronRight className="studio-palette-disclosure" size={13} aria-hidden="true" />
-                                <span className="studio-palette-row-icon">
-                                    <Icon size={15} />
+                                <span className="studio-field-icon">
+                                    <Icon size={17} />
                                 </span>
-                                <span className="studio-palette-row-content">
-                                    <span className="studio-palette-row-title">{label}</span>
-                                    <span className="studio-palette-row-detail">{description}</span>
+                                <span className="min-w-0 flex-1">
+                                    <strong>{label}</strong>
+                                    <span className="studio-category">{category}</span>
+                                    <p>{description}</p>
                                 </span>
-                                <span className="studio-palette-row-meta">{category}</span>
-                                <Plus className="studio-palette-add" size={14} aria-hidden="true" />
+                                <Plus size={14} className="shrink-0 text-[#6f6b78]" />
                             </button>
                         ))}
                         {!availableFields.length && (
