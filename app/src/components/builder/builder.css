@@ -1086,6 +1086,61 @@
 .studio-palette-row[aria-pressed="true"] {
   background: #ededf0;
 }
+.studio-layer-entry {
+  flex: 0 0 auto;
+}
+.studio-layer-heading {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.studio-layer-toggle {
+  display: grid;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  color: #a0a0a6;
+}
+.studio-layer-toggle:hover,
+.studio-layer-toggle:focus-visible {
+  background: #f0f0f2;
+  outline: none;
+}
+.studio-layer-chevron {
+  transition: transform 120ms ease;
+}
+.studio-layer-chevron.expanded {
+  transform: rotate(90deg);
+}
+.studio-layer-heading .studio-palette-row {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.studio-layer-details {
+  margin: 0 0 5px 25px;
+  padding: 5px 8px 7px 10px;
+  border-left: 1px solid #e1e1e5;
+  color: #65656b;
+}
+.studio-layer-detail {
+  display: grid;
+  grid-template-columns: minmax(68px, 0.65fr) minmax(0, 1.35fr);
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.studio-layer-detail dt {
+  color: #92929a;
+}
+.studio-layer-detail dd {
+  min-width: 0;
+  margin: 0;
+  color: #4a4a50;
+  overflow-wrap: anywhere;
+}
 .studio-palette-disclosure {
   flex: 0 0 auto;
   color: #a0a0a6;
