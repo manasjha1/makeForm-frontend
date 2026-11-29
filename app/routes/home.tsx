@@ -93,6 +93,7 @@ const featuredTemplates = [
 
 const categoryIcons = {
   Business: UsersRound,
+  Contact: Smartphone,
   Events: CalendarDays,
   Feedback: MessageSquareText,
   Personal: CalendarDays,
