@@ -6,7 +6,7 @@ const draftSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
-  category: z.enum(["Business", "Contact", "Events", "Feedback", "Personal"]),
+  category: z.enum(["Business", "Contact", "Events", "Feedback", "Appointments"]),
   fields: z
     .array(
       z.object({
