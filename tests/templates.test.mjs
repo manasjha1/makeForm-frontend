@@ -14,8 +14,8 @@ const { createForm } = await import("../app/src/lib/form-types.ts");
 const { readDraft, saveDraft } = await import("../app/src/lib/form-draft.ts");
 
 test("catalog has unique templates and valid field definitions", () => {
-    assert.equal(formTemplates.length, 16);
-    assert.equal(new Set(formTemplates.map((item) => item.id)).size, 16);
+    assert.equal(formTemplates.length, 19);
+    assert.equal(new Set(formTemplates.map((item) => item.id)).size, 19);
     assert.equal(findTemplate("business-inquiry").category, "Business");
     assert.equal(findTemplate("project-brief").category, "Business");
     assert.equal(findTemplate("contact").category, "Contact");
