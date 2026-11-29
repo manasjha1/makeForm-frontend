@@ -151,7 +151,7 @@ export const communityTemplates: FormTemplate[] = [
   },
   {
     id: "customer-feedback",
-    title: "Customer Feedback Survey",
+    title: "Customer Feedback",
     category: "Feedback",
     description: "Learn what customers love and where you can improve.",
     fields: [
@@ -180,6 +180,129 @@ export const communityTemplates: FormTemplate[] = [
       {
         id: "feedback",
         label: "What could we improve?",
+        type: "textarea",
+        required: false,
+      },
+    ],
+  },
+  {
+    id: "product-review",
+    title: "Product Review",
+    category: "Feedback",
+    description:
+      "Gather ratings and detailed comments about a product experience.",
+    fields: [
+      { id: "name", label: "Name (optional)", type: "text", required: false },
+      {
+        id: "product",
+        label: "Product name",
+        type: "text",
+        required: true,
+      },
+      {
+        id: "rating",
+        label: "Overall rating",
+        type: "radio",
+        required: true,
+        options: ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"],
+      },
+      {
+        id: "quality",
+        label: "Quality",
+        type: "select",
+        required: true,
+        options: ["Excellent", "Good", "Average", "Poor", "Very poor"],
+      },
+      {
+        id: "review",
+        label: "Share your review",
+        type: "textarea",
+        required: true,
+      },
+      {
+        id: "recommend",
+        label: "Would you recommend this product?",
+        type: "radio",
+        required: true,
+        options: ["Yes", "No", "Maybe"],
+      },
+    ],
+  },
+  {
+    id: "customer-satisfaction-survey",
+    title: "Customer Satisfaction Survey",
+    category: "Feedback",
+    description:
+      "Measure satisfaction and identify opportunities to improve customer service.",
+    fields: [
+      { id: "name", label: "Name (optional)", type: "text", required: false },
+      {
+        id: "service",
+        label: "Service or department",
+        type: "text",
+        required: false,
+      },
+      {
+        id: "satisfaction",
+        label: "How satisfied are you with our service?",
+        type: "radio",
+        required: true,
+        options: [
+          "Very satisfied",
+          "Satisfied",
+          "Neutral",
+          "Dissatisfied",
+          "Very dissatisfied",
+        ],
+      },
+      {
+        id: "resolved",
+        label: "Was your issue resolved?",
+        type: "radio",
+        required: true,
+        options: ["Yes", "No", "Partially"],
+      },
+      {
+        id: "comments",
+        label: "What could we improve?",
+        type: "textarea",
+        required: false,
+      },
+      {
+        id: "follow-up",
+        label: "May we contact you for follow-up?",
+        type: "radio",
+        required: false,
+        options: ["Yes", "No"],
+      },
+    ],
+  },
+  {
+    id: "nps-survey",
+    title: "NPS Survey",
+    category: "Feedback",
+    description:
+      "Measure customer loyalty using a Net Promoter Score and follow-up comment.",
+    fields: [
+      { id: "name", label: "Name (optional)", type: "text", required: false },
+      { id: "email", label: "Email (optional)", type: "email", required: false },
+      {
+        id: "nps",
+        label: "How likely are you to recommend us? (0–10)",
+        type: "number",
+        required: true,
+        min: 0,
+        max: 10,
+      },
+      {
+        id: "reason",
+        label: "What is the main reason for your score?",
+        type: "textarea",
+        required: true,
+      },
+      {
+        id: "improvement",
+        label: "What could we do better?",
         type: "textarea",
         required: false,
       },
