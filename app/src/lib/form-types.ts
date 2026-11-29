@@ -26,7 +26,7 @@ export type FormTemplate = {
     id: string;
     title: string;
     description: string;
-    category: "Business" | "Contact" | "Events" | "Feedback" | "Personal";
+    category: "Business" | "Contact" | "Events" | "Feedback" | "Appointments";
     fields: FormField[];
 };
 
