@@ -2,7 +2,7 @@ import type { FormTemplate } from "../lib/form-types";
 
 export const blankForm: FormTemplate = {
   id: "studio-blank",
-  category: "Personal",
+  category: "Appointments",
   title: "Untitled form",
   description: "Add a description to introduce your form.",
   fields: [],
