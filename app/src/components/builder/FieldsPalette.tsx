@@ -13,6 +13,18 @@ import type { FieldType, FormField } from "../../lib/form-types";
 
 const fieldCategories = ["All", "Basic", "Choice", "Advanced"];
 
+function formatFieldValue(value: unknown) {
+    if (Array.isArray(value)) return value.length ? value.join(", ") : "—";
+    if (value && typeof value === "object") return JSON.stringify(value);
+    return String(value);
+}
+
+function formatFieldProperty(property: string) {
+    return property
+        .replace(/([A-Z])/g, " $1")
+        .replace(/^./, (character) => character.toUpperCase());
+}
+
 export default function FieldsPalette({
     onAdd,
     formFields,
@@ -28,6 +40,9 @@ export default function FieldsPalette({
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [view, setView] = useState<"fields" | "layers">("fields");
+    const [expandedLayers, setExpandedLayers] = useState<Set<string>>(
+        () => new Set(),
+    );
     const query = search.trim().toLowerCase();
     const availableFields = fieldCatalog.filter(
         (field) =>
@@ -37,6 +52,14 @@ export default function FieldsPalette({
     const visibleLayers = formFields.filter((field) =>
         `${field.label} ${field.type}`.toLowerCase().includes(query),
     );
+    const toggleLayer = (id: string) => {
+        setExpandedLayers((current) => {
+            const next = new Set(current);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
+    };
 
     return (
         <aside
@@ -163,27 +186,55 @@ export default function FieldsPalette({
                         visibleLayers.map((field) => {
                             const Icon = fieldIcon(field.type);
                             const index = formFields.findIndex((item) => item.id === field.id);
+                            const expanded = expandedLayers.has(field.id);
+                            const detailsId = `studio-layer-details-${field.id}`;
                             return (
-                                <button
-                                    key={field.id}
-                                    type="button"
-                                    className="studio-palette-row"
-                                    aria-pressed={selectedId === field.id}
-                                    onClick={() => onSelect(field.id)}
-                                >
-                                    <ChevronRight className="studio-palette-disclosure" size={13} aria-hidden="true" />
-                                    <span className="studio-palette-row-icon layer">
-                                        <Icon size={15} />
-                                    </span>
-                                    <span className="studio-palette-row-content">
-                                        <span className="studio-palette-row-title">
-                                            {field.label || "Untitled field"}
-                                        </span>
-                                        <span className="studio-palette-row-detail">
-                                            #{index + 1} · {field.type}{field.required ? " · Required" : ""}
-                                        </span>
-                                    </span>
-                                </button>
+                                <div className="studio-layer-entry" key={field.id}>
+                                    <div className="studio-layer-heading">
+                                        <button
+                                            type="button"
+                                            className="studio-layer-toggle"
+                                            aria-label={`${expanded ? "Collapse" : "Expand"} ${field.label || "field"} details`}
+                                            aria-expanded={expanded}
+                                            aria-controls={detailsId}
+                                            onClick={() => toggleLayer(field.id)}
+                                        >
+                                            <ChevronRight
+                                                className={expanded ? "studio-layer-chevron expanded" : "studio-layer-chevron"}
+                                                size={13}
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="studio-palette-row"
+                                            aria-pressed={selectedId === field.id}
+                                            onClick={() => onSelect(field.id)}
+                                        >
+                                            <span className="studio-palette-row-icon layer">
+                                                <Icon size={15} />
+                                            </span>
+                                            <span className="studio-palette-row-content">
+                                                <span className="studio-palette-row-title">
+                                                    {field.label || "Untitled field"}
+                                                </span>
+                                                <span className="studio-palette-row-detail">
+                                                    #{index + 1} · {field.type}{field.required ? " · Required" : ""}
+                                                </span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                    {expanded && (
+                                        <dl className="studio-layer-details" id={detailsId}>
+                                            {Object.entries(field).map(([property, value]) => (
+                                                <div className="studio-layer-detail" key={property}>
+                                                    <dt>{formatFieldProperty(property)}</dt>
+                                                    <dd>{formatFieldValue(value)}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    )}
+                                </div>
                             );
                         })
                     ) : (
