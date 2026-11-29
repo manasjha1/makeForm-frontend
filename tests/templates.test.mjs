@@ -18,9 +18,9 @@ test("catalog has unique templates and valid field definitions", () => {
     assert.equal(new Set(formTemplates.map((item) => item.id)).size, 10);
     assert.equal(findTemplate("business-inquiry").category, "Business");
     assert.equal(findTemplate("project-brief").category, "Business");
-    assert.equal(findTemplate("contact").category, "📞 Contact");
-    assert.equal(findTemplate("support-request").category, "📞 Contact");
-    assert.equal(findTemplate("sales-inquiry").category, "📞 Contact");
+    assert.equal(findTemplate("contact").category, "Contact");
+    assert.equal(findTemplate("support-request").category, "Contact");
+    assert.equal(findTemplate("sales-inquiry").category, "Contact");
     for (const form of formTemplates) {
         assert.ok(form.title && form.description && form.fields.length);
         assert.equal(new Set(form.fields.map((field) => field.id)).size, form.fields.length);
