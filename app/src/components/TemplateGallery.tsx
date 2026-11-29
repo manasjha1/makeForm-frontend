@@ -13,6 +13,14 @@ export default function TemplateGallery({
 }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+  const categories = [
+    { value: "All", label: "All" },
+    { value: "Business", label: "Business" },
+    { value: "Contact", label: "📞 Contact" },
+    { value: "Events", label: "Events" },
+    { value: "Feedback", label: "Feedback" },
+    { value: "Personal", label: "Personal" },
+  ];
   const templates = formTemplates.filter(
     (template) =>
       (category === "All" || template.category === category) &&
@@ -51,14 +59,14 @@ export default function TemplateGallery({
         </label>
       </div>
       <div className="flex flex-wrap gap-2" aria-label="Template categories">
-        {["All", "Business", "📞 Contact", "Events", "Feedback", "Personal"].map((item) => (
+        {categories.map((item) => (
           <Button
-            key={item}
-            variant={category === item ? "default" : "outline"}
-            aria-pressed={category === item}
-            onClick={() => setCategory(item)}
+            key={item.value}
+            variant={category === item.value ? "default" : "outline"}
+            aria-pressed={category === item.value}
+            onClick={() => setCategory(item.value)}
           >
-            {item}
+            {item.label}
           </Button>
         ))}
       </div>
