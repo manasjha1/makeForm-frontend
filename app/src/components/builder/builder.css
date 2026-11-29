@@ -1060,6 +1060,10 @@
   padding: 7px 6px;
   overflow: auto;
 }
+.studio-field-type-list {
+  gap: 8px;
+  padding: 12px;
+}
 .studio-palette-row {
   display: flex;
   align-items: center;
