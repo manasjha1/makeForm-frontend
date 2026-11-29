@@ -96,7 +96,7 @@ const categoryIcons = {
   Contact: Smartphone,
   Events: CalendarDays,
   Feedback: MessageSquareText,
-  Personal: CalendarDays,
+  Appointments: CalendarDays,
 } as const;
 
 const featureStats = [
