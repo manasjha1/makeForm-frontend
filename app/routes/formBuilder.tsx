@@ -44,6 +44,12 @@ import { saveAndPublishForm } from "~/src/services/forms";
 import "~/src/components/builder/builder.css";
 import { RippleButton } from "~/src/components/ripple-button";
 import { Button } from "~/src/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "~/src/components/ui/tooltip";
 
 export function meta() {
   return [
@@ -74,7 +80,10 @@ export default function FormBuilder() {
   const [publicShareUrl, setPublicShareUrl] = useState<string>("");
   const [publishedSlug, setPublishedSlug] = useState<string>("");
 
-  const previewLayout = useMemo(() => (form ? inspectFormLayout(form.fields) : null), [form]);
+  const previewLayout = useMemo(
+    () => (form ? inspectFormLayout(form.fields) : null),
+    [form],
+  );
   useEffect(() => {
     const draft = readDraft();
     const template =
@@ -186,9 +195,7 @@ export default function FormBuilder() {
       const result = await saveAndPublishForm(form);
       const slug =
         result?.slug ||
-        (form.id
-          ? form.id.replace(/[^a-z0-9]+/g, "-")
-          : "form");
+        (form.id ? form.id.replace(/[^a-z0-9]+/g, "-") : "form");
 
       let adminId = result?.userId;
       if (!adminId) {
@@ -210,7 +217,9 @@ export default function FormBuilder() {
       setPublishedSlug(slug);
       setPublicShareUrl(url);
       setShareModalOpen(true);
-      toast.success("Form published with your Admin ID! Public share link generated.");
+      toast.success(
+        "Form published with your Admin ID! Public share link generated.",
+      );
     } catch (err: any) {
       toast.error(
         err?.message ||
@@ -255,54 +264,46 @@ export default function FormBuilder() {
   return (
     <div className="studio">
       <Toaster position="top-right" />
-      {/* <Header
-        count={form?.fields.length ?? 0}
-        preview={preview}
-        onPreview={showPreview}
-        onEdit={() => {
-          setPreview(false);
-          setGallery(!form);
-        }}
-        onReset={() => {
-          const template =
-            form?.id === blankForm.id
-              ? blankForm
-              : (findTemplate(form?.id ?? null) ?? studioForm);
-          change(createForm(template));
-          setSelectedId(template.fields[0]?.id ?? null);
-          setPreview(false);
-          setGallery(false);
-          setMessage("Template restored. Use Undo to recover your edits.");
-        }}
-        onUndo={undo}
-        canUndo={!!history.length}
-        onRedo={redo}
-        canRedo={!!future.length}
-      /> */}
       <div className="studio-status border-b border-border">
         <span role="status" className="flex items-center gap-2 text-sm">
           <CheckCircle2 size={16} />
           {message ||
             (saveError ? "Draft not saved" : "Draft saved in this browser tab")}
         </span>
-        <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">{form?.title} ({form?.category}) </span>
+        <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
+          {form?.title} ({form?.category}){" "}
+        </span>
         <div className="studio-actions">
-          <button
-            className="studio-button"
-            onClick={() => {
-              setGallery(true);
-              setPreview(false);
-            }}
-          >
-            <LayoutGrid size={16} />
-          </button>
-          <button
-            className="studio-button"
-            disabled={!form}
-            onClick={showPreview}
-          >
-            <Play size={16} />
-          </button>
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  className="studio-button"
+                  aria-label="Choose a template"
+                  onClick={() => {
+                    setGallery(true);
+                    setPreview(false);
+                  }}
+                >
+                  <LayoutGrid size={16} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Choose a template</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  className="studio-button"
+                  aria-label="Preview form"
+                  disabled={!form}
+                  onClick={showPreview}
+                >
+                  <Play size={16} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Preview form</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
           <Button
             className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
             disabled={!form || isPublishing}
@@ -375,19 +376,28 @@ export default function FormBuilder() {
         </main>
       ) : preview ? (
         <main className="studio-preview">
-          <div className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}>
+          <div
+            className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}
+          >
             <div className="flex w-full flex-wrap items-center justify-between gap-3">
-              <button className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5" onClick={() => setPreview(false)}>
+              <button
+                className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
+                onClick={() => setPreview(false)}
+              >
                 <ArrowLeft size={14} />
                 Back to editor
               </button>
               <div className="flex items-center gap-2">
                 {previewLayout && (
                   <span className="studio-badge">
-                    {previewLayout.badgeLabel} &bull; {previewLayout.fieldsCount} {previewLayout.fieldsCount === 1 ? "field" : "fields"}
+                    {previewLayout.badgeLabel} &bull;{" "}
+                    {previewLayout.fieldsCount}{" "}
+                    {previewLayout.fieldsCount === 1 ? "field" : "fields"}
                   </span>
                 )}
-                <span className="studio-muted text-xs">Test your form before sharing</span>
+                <span className="studio-muted text-xs">
+                  Test your form before sharing
+                </span>
               </div>
             </div>
           </div>
@@ -396,7 +406,12 @@ export default function FormBuilder() {
       ) : (
         <div className="studio-workspace">
           <StudioPanelNav />
-          <FieldsPalette onAdd={add} />
+          <FieldsPalette
+            onAdd={add}
+            formFields={form.fields}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+          />
           <FormCanvas
             form={form}
             selectedId={selectedId}
@@ -463,8 +478,9 @@ export default function FormBuilder() {
               Your Form is Live &amp; Ready to Share!
             </h3>
             <p className="mt-1 text-xs text-on-surface-variant">
-              Published with your unique Admin ID. Anyone with this link will navigate exclusively
-              to your form, preventing any other admin or candidate overlap.
+              Published with your unique Admin ID. Anyone with this link will
+              navigate exclusively to your form, preventing any other admin or
+              candidate overlap.
             </p>
 
             <div className="mt-5 space-y-3">

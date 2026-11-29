@@ -117,7 +117,6 @@ export default function LivePreview() {
           </section>
         )}
       </main>
-      <Footer />
     </div>
   );
 }
