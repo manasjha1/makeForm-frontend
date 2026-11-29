@@ -16,7 +16,7 @@ export default function TemplateGallery({
   const categories = [
     { value: "All", label: "All" },
     { value: "Business", label: "Business" },
-    { value: "Contact", label: "📞 Contact" },
+    { value: "Contact", label: "Contact" },
     { value: "Events", label: "Events" },
     { value: "Feedback", label: "Feedback" },
     { value: "Personal", label: "Personal" },
