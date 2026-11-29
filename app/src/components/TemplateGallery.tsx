@@ -19,7 +19,7 @@ export default function TemplateGallery({
     { value: "Contact", label: "Contact" },
     { value: "Events", label: "Events" },
     { value: "Feedback", label: "Feedback" },
-    { value: "Personal", label: "Personal" },
+    { value: "Appointments", label: "Appointments" },
   ];
   const templates = formTemplates.filter(
     (template) =>
