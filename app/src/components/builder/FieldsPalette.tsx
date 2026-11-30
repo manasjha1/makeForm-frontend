@@ -190,7 +190,7 @@ export default function FieldsPalette({
                             const detailsId = `studio-layer-details-${field.id}`;
                             return (
                                 <div className="studio-layer-entry" key={field.id}>
-                                    <div className="studio-layer-heading">
+                                    <div className={`studio-layer-heading ${selectedId === field.id ? "selected" : ""}`}>
                                         <button
                                             type="button"
                                             className="studio-layer-toggle"
