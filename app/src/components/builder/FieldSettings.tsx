@@ -25,7 +25,7 @@ export default function FieldSettings({
     <aside
       id="studio-settings"
       tabIndex={-1}
-      className="studio-panel studio-settings"
+      className="studio-panel studio-settings studio-settings-reference"
       aria-label="Field settings"
     >
       {!field ? (
@@ -38,8 +38,8 @@ export default function FieldSettings({
         </div>
       ) : (
         <>
-          <div className="studio-panel-header flex items-center gap-3">
-            <span className="bg-accent p-4 rounded-lg border">
+          <div className="studio-panel-header studio-settings-reference-header">
+            <span className="studio-settings-reference-icon">
               <Icon className="size-6 text-primary" />
             </span>
             <div className="min-w-0">
@@ -51,7 +51,7 @@ export default function FieldSettings({
             </div>
           </div>
           <div
-            className="studio-settings-tabs studio-tabs"
+            className="studio-settings-tabs studio-settings-reference-tabs studio-tabs"
             role="tablist"
             aria-label="Settings sections"
           >
@@ -87,7 +87,7 @@ export default function FieldSettings({
             ))}
           </div>
           <div
-            className="studio-settings-body"
+            className="studio-settings-body studio-settings-reference-body"
             role="tabpanel"
             id={tabId + "panel"}
             aria-labelledby={tabId + tab}
