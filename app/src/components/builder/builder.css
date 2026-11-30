@@ -1278,3 +1278,110 @@
     opacity: 1;
   }
 }
+
+.studio-settings-reference {
+  background: #fff;
+}
+.studio-settings-reference-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-bottom: 1px solid #e8e8eb;
+}
+.studio-settings-reference-icon {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #f0f0f2;
+  color: var(--studio-primary);
+}
+.studio-settings-reference-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.studio-settings-reference-header > div {
+  min-width: 0;
+}
+.studio-settings-reference-header > div > span {
+  color: #85858c;
+  font-size: 9px;
+}
+.studio-settings-reference-header h2 {
+  color: #33333a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.studio-settings-reference-header .studio-muted {
+  font-size: 9px;
+}
+.studio-settings-reference-tabs.studio-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e8e8eb;
+}
+.studio-settings-reference-tabs.studio-tabs button {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #65656b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.studio-settings-reference-tabs.studio-tabs button:hover {
+  background: #f5f5f6;
+  color: #252529;
+}
+.studio-settings-reference-tabs.studio-tabs button[aria-selected="true"] {
+  background: #f0f0f2;
+  color: #252529;
+  box-shadow: none;
+}
+.studio-settings-reference-body {
+  gap: 15px;
+  padding: 13px 12px;
+}
+.studio-settings-reference-body h3 {
+  color: #33333a;
+  font-size: 12px;
+}
+.studio-settings-reference .studio-label {
+  color: #55555d;
+  font-size: 10px;
+}
+.studio-settings-reference .studio-label .studio-control {
+  margin-top: 5px;
+}
+.studio-settings-reference .studio-control {
+  padding: 8px 10px;
+  border-color: #e5e5e9;
+  border-radius: 6px;
+  background: #f7f7f8;
+  font-size: 11px;
+}
+.studio-settings-reference .studio-control:focus {
+  border-color: var(--studio-primary-container);
+  background: #fff;
+}
+.studio-settings-reference .studio-toggle-row {
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid #e8e8eb;
+  border-radius: 0;
+  background: transparent;
+}
+.studio-settings-reference .studio-toggle-row .studio-label {
+  color: #45454b;
+}
+.studio-settings-reference .studio-muted {
+  color: #85858c;
+}
