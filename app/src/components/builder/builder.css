@@ -1063,8 +1063,50 @@
   overflow: auto;
 }
 .studio-field-type-list {
-  gap: 8px;
-  padding: 12px;
+  gap: 2px;
+  padding: 8px 10px;
+}
+.studio-field-type-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4a4a50;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.studio-field-type-button:hover,
+.studio-field-type-button:focus-visible {
+  background: #f3f3f5;
+  outline: none;
+}
+.studio-field-type-icon {
+  flex: 0 0 auto;
+  color: var(--studio-primary);
+}
+.studio-field-type-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-field-type-add {
+  flex: 0 0 auto;
+  color: #777780;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.studio-field-type-button:hover .studio-field-type-add,
+.studio-field-type-button:focus-visible .studio-field-type-add {
+  opacity: 1;
 }
 .studio-palette-row {
   display: flex;
