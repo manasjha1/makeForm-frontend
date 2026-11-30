@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, X } from "lucide-react";
 import type { FieldType, FormTemplate } from "../../lib/form-types";
 import FieldCard from "./FieldCard";
 import { fieldCatalog } from "./field-catalog";
@@ -79,14 +79,26 @@ export default function FormCanvas({
                 {form.fields.length} Fields
               </span>
             </span>
-            <button
-              className="studio-icon-button bg-[#d0cbff]"
-              aria-label="Edit form header"
-              aria-expanded={editingHeader}
-              onClick={() => setEditingHeader(!editingHeader)}
-            >
-              <Pencil size={14} />
-            </button>
+            <div className="flex items-center gap-2">
+              {editingHeader ? (
+                <button
+                  className="studio-icon-button"
+                  aria-label="Close form header editor"
+                  onClick={() => setEditingHeader(false)}
+                >
+                  <X size={14} />
+                </button>
+              ) : (
+                <button
+                  className="studio-icon-button"
+                  aria-label="Edit form header"
+                  aria-expanded={false}
+                  onClick={() => setEditingHeader(true)}
+                >
+                  <Pencil size={14} />
+                </button>
+              )}
+            </div>
           </div>
           {editingHeader ? (
             <div className="mt-4 space-y-3">
