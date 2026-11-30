@@ -2,10 +2,13 @@ import { useRef, useState } from "react";
 import {
     ChevronDown,
     ChevronRight,
+    AlignLeft,
+    FileText,
     Layers,
     Lightbulb,
     Plus,
     Search,
+    Type,
     X,
 } from "lucide-react";
 import { fieldCatalog, fieldIcon } from "./field-catalog";
@@ -182,16 +185,18 @@ export default function FieldsPalette({
                             const expanded = expandedLayers.has(field.id);
                             const detailsId = `studio-layer-details-${field.id}`;
                             const sections = [
-                                { id: "label", title: "Label", value: field.label },
+                                { id: "label", title: "Label", value: field.label, icon: Type },
                                 {
                                     id: "placeholder",
                                     title: "Placeholder",
                                     value: field.placeholder ?? "",
+                                    icon: FileText,
                                 },
                                 {
                                     id: "help-text",
                                     title: "Help Text / Description",
                                     value: field.helpText ?? "",
+                                    icon: AlignLeft,
                                 },
                             ];
                             return (
@@ -224,20 +229,21 @@ export default function FieldsPalette({
                                                 <span className="studio-palette-row-title">
                                                     {field.label || "Untitled field"}
                                                 </span>
-                                                <span className="studio-palette-row-detail">
-                                                    #{index + 1} · {field.type}{field.required ? " · Required" : ""}
-                                                </span>
                                             </span>
                                         </button>
                                     </div>
                                     {expanded && (
-                                        <div className="studio-layer-details" id={detailsId}>
+                                        <div
+                                            className={`studio-layer-details ${selectedId === field.id ? "selected" : ""}`}
+                                            id={detailsId}
+                                        >
                                             {sections.map((section) => {
                                                 const sectionKey = `${field.id}:${section.id}`;
                                                 const sectionExpanded =
                                                     expandedLayerSections.has(sectionKey);
                                                 const sectionDetailsId =
                                                     `${detailsId}-${section.id}`;
+                                                const SectionIcon = section.icon;
                                                 return (
                                                     <div className="studio-layer-section" key={section.id}>
                                                         <button
@@ -256,6 +262,11 @@ export default function FieldsPalette({
                                                                         : "studio-layer-chevron"
                                                                 }
                                                                 size={12}
+                                                                aria-hidden="true"
+                                                            />
+                                                            <SectionIcon
+                                                                className="studio-layer-section-icon"
+                                                                size={13}
                                                                 aria-hidden="true"
                                                             />
                                                             <span>{section.title}</span>
