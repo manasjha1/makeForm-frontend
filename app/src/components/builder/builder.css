@@ -972,7 +972,9 @@
   color: #65656b;
   font-size: 11px;
   font-weight: 500;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
 }
 .studio-palette-tab:hover {
   background: #f5f5f6;
@@ -1078,7 +1080,6 @@
   text-align: left;
   transition: background-color 120ms ease;
 }
-.studio-palette-row:hover,
 .studio-palette-row:focus-visible {
   background: #f3f3f5;
   outline: none;
@@ -1093,6 +1094,20 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  border-radius: 5px;
+  background: transparent;
+  transition: background-color 120ms ease;
+}
+.studio-layer-heading:hover,
+.studio-layer-heading:focus-within {
+  background: #f3f3f5;
+}
+.studio-layer-heading.selected {
+  background: #ededf0;
+}
+.studio-layer-heading:hover .studio-palette-row,
+.studio-layer-heading:focus-within .studio-palette-row {
+  background: transparent;
 }
 .studio-layer-toggle {
   display: grid;
@@ -1103,7 +1118,6 @@
   border-radius: 4px;
   color: #a0a0a6;
 }
-.studio-layer-toggle:hover,
 .studio-layer-toggle:focus-visible {
   background: #f0f0f2;
   outline: none;
