@@ -131,11 +131,11 @@ export default function FieldsPalette({
             {view === "fields" ? (
                 <>
                     <div className="studio-palette-items studio-field-type-list">
-                        {availableFields.map(({ type, label, category, description, icon: Icon }) => (
+                        {availableFields.map(({ type, label, icon: Icon }) => (
                             <button
                                 key={type}
                                 type="button"
-                                className="studio-palette-item"
+                                className="studio-field-type-button"
                                 draggable
                                 onDragStart={(event) => {
                                     event.dataTransfer.setData("application/makeform-type", type);
@@ -144,15 +144,9 @@ export default function FieldsPalette({
                                 onClick={() => onAdd(type)}
                                 aria-label={`Add ${label} field`}
                             >
-                                <span className="studio-field-icon">
-                                    <Icon size={17} />
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                    <strong>{label}</strong>
-                                    <span className="studio-category">{category}</span>
-                                    <p>{description}</p>
-                                </span>
-                                <Plus size={14} className="shrink-0 text-[#6f6b78]" />
+                                <Icon className="studio-field-type-icon" size={17} aria-hidden="true" />
+                                <span className="studio-field-type-title">{label}</span>
+                                <Plus className="studio-field-type-add" size={14} aria-hidden="true" />
                             </button>
                         ))}
                         {!availableFields.length && (
