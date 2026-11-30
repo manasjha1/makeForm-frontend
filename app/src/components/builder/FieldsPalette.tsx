@@ -13,18 +13,6 @@ import type { FieldType, FormField } from "../../lib/form-types";
 
 const fieldCategories = ["All", "Basic", "Choice", "Advanced"];
 
-function formatFieldValue(value: unknown) {
-    if (Array.isArray(value)) return value.length ? value.join(", ") : "—";
-    if (value && typeof value === "object") return JSON.stringify(value);
-    return String(value);
-}
-
-function formatFieldProperty(property: string) {
-    return property
-        .replace(/([A-Z])/g, " $1")
-        .replace(/^./, (character) => character.toUpperCase());
-}
-
 export default function FieldsPalette({
     onAdd,
     formFields,
@@ -43,6 +31,9 @@ export default function FieldsPalette({
     const [expandedLayers, setExpandedLayers] = useState<Set<string>>(
         () => new Set(),
     );
+    const [expandedLayerSections, setExpandedLayerSections] = useState<Set<string>>(
+        () => new Set(),
+    );
     const query = search.trim().toLowerCase();
     const availableFields = fieldCatalog.filter(
         (field) =>
@@ -57,6 +48,14 @@ export default function FieldsPalette({
             const next = new Set(current);
             if (next.has(id)) next.delete(id);
             else next.add(id);
+            return next;
+        });
+    };
+    const toggleLayerSection = (key: string) => {
+        setExpandedLayerSections((current) => {
+            const next = new Set(current);
+            if (next.has(key)) next.delete(key);
+            else next.add(key);
             return next;
         });
     };
@@ -182,6 +181,19 @@ export default function FieldsPalette({
                             const index = formFields.findIndex((item) => item.id === field.id);
                             const expanded = expandedLayers.has(field.id);
                             const detailsId = `studio-layer-details-${field.id}`;
+                            const sections = [
+                                { id: "label", title: "Label", value: field.label },
+                                {
+                                    id: "placeholder",
+                                    title: "Placeholder",
+                                    value: field.placeholder ?? "",
+                                },
+                                {
+                                    id: "help-text",
+                                    title: "Help Text / Description",
+                                    value: field.helpText ?? "",
+                                },
+                            ];
                             return (
                                 <div className="studio-layer-entry" key={field.id}>
                                     <div className={`studio-layer-heading ${selectedId === field.id ? "selected" : ""}`}>
@@ -219,14 +231,64 @@ export default function FieldsPalette({
                                         </button>
                                     </div>
                                     {expanded && (
-                                        <dl className="studio-layer-details" id={detailsId}>
-                                            {Object.entries(field).map(([property, value]) => (
-                                                <div className="studio-layer-detail" key={property}>
-                                                    <dt>{formatFieldProperty(property)}</dt>
-                                                    <dd>{formatFieldValue(value)}</dd>
-                                                </div>
-                                            ))}
-                                        </dl>
+                                        <div className="studio-layer-details" id={detailsId}>
+                                            {sections.map((section) => {
+                                                const sectionKey = `${field.id}:${section.id}`;
+                                                const sectionExpanded =
+                                                    expandedLayerSections.has(sectionKey);
+                                                const sectionDetailsId =
+                                                    `${detailsId}-${section.id}`;
+                                                return (
+                                                    <div className="studio-layer-section" key={section.id}>
+                                                        <button
+                                                            type="button"
+                                                            className="studio-layer-section-toggle"
+                                                            aria-expanded={sectionExpanded}
+                                                            aria-controls={sectionDetailsId}
+                                                            onClick={() =>
+                                                                toggleLayerSection(sectionKey)
+                                                            }
+                                                        >
+                                                            <ChevronRight
+                                                                className={
+                                                                    sectionExpanded
+                                                                        ? "studio-layer-chevron expanded"
+                                                                        : "studio-layer-chevron"
+                                                                }
+                                                                size={12}
+                                                                aria-hidden="true"
+                                                            />
+                                                            <span>{section.title}</span>
+                                                        </button>
+                                                        {sectionExpanded && (
+                                                            <div
+                                                                className="studio-layer-section-value"
+                                                                id={sectionDetailsId}
+                                                            >
+                                                                {section.id === "help-text" ? (
+                                                                    <textarea
+                                                                        className="studio-control"
+                                                                        aria-label={section.title}
+                                                                        rows={2}
+                                                                        readOnly
+                                                                        value={section.value}
+                                                                        placeholder="No help text set"
+                                                                    />
+                                                                ) : (
+                                                                    <input
+                                                                        className="studio-control"
+                                                                        aria-label={`${section.title} value`}
+                                                                        readOnly
+                                                                        value={section.value}
+                                                                        placeholder={`No ${section.title.toLowerCase()} set`}
+                                                                    />
+                                                                )}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
                                     )}
                                 </div>
                             );
