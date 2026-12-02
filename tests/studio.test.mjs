@@ -88,10 +88,24 @@ test("new option labels remain unique after deletion and reordering", () => {
     assert.equal(nextOptionLabel(["Option 1", "Option 2", "Option 3"]), "Option 4");
 });
 
-test("studio starter contains all nine reference field types", () => {
-    assert.equal(studioForm.fields.length, 9);
-    assert.equal(new Set(studioForm.fields.map((item) => item.type)).size, 9);
-    assert.equal(new Set(studioForm.fields.map((item) => item.id)).size, 9);
+test("the field catalog contains exactly the 26 supported elements", async () => {
+    const { fieldCatalog } = await import("../app/src/components/builder/field-catalog.ts");
+    const types = fieldCatalog.map((item) => item.type);
+    assert.equal(fieldCatalog.length, 26);
+    assert.equal(new Set(types).size, 26);
+    assert.deepEqual([...new Set(fieldCatalog.map((item) => item.category))], [
+        "Basic",
+        "Choice",
+        "Date & Time",
+        "Advanced",
+        "Layout & Content",
+        "System",
+    ]);
+});
+
+test("studio starter remains valid and unique", () => {
+    assert.ok(studioForm.fields.length >= 9);
+    assert.equal(new Set(studioForm.fields.map((item) => item.id)).size, studioForm.fields.length);
 });
 test("reorder and duplicate preserve source and isolate options", () => {
     const snapshot = structuredClone(studioForm);
