@@ -110,7 +110,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
       ref={formRef}
       tabIndex={-1}
       noValidate
-      className={`form-preview ${layout.cardClass} min-w-0 overflow-hidden rounded-3xl border border-[#e1e3e4] bg-white shadow-[0_25px_60px_-15px_rgba(53,37,205,0.08),0_8px_20px_-6px_rgba(25,28,29,0.04)] transition-all duration-300`}
+      className={`form-preview ${layout.cardClass} min-w-0 overflow-hidden rounded-3xl border border-surface-container-highest bg-white shadow-modal transition-all duration-300`}
       onSubmit={(event) => {
         event.preventDefault();
         setDemoErrors(false);
@@ -138,15 +138,15 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
         );
       }}
     >
-      <div className="border-b border-[#e1e3e4] bg-white px-6 py-6 sm:px-8 sm:py-7">
+      <div className="border-b border-surface-container-highest bg-white px-6 py-6 sm:px-8 sm:py-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed/70 border border-[#c3c0ff] text-[#3525cd] shadow-2xs">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed/70 border border-primary-fixed-dim text-primary shadow-2xs">
               <SlidersHorizontal className="size-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-heading text-xl font-bold tracking-tight text-[#191c1d] sm:text-2xl">
+                <h2 className="font-heading text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
                   {form.title || "Inspect Form States"}
                 </h2>
               </div>
@@ -165,9 +165,9 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
               setDemoErrors(!demoErrors);
               setSubmitted(null);
             }}
-            className="self-start sm:self-auto gap-2 rounded-xl border-[#c3c0ff] bg-white px-4 py-2.5 text-xs font-semibold text-[#3525cd] hover:bg-primary-fixed/30 hover:border-[#3525cd] shadow-2xs transition-all cursor-pointer"
+            className="self-start sm:self-auto gap-2 rounded-xl border-primary-fixed-dim bg-white px-4 py-2.5 text-xs font-semibold text-primary hover:bg-primary-fixed/30 hover:border-primary shadow-2xs transition-all cursor-pointer"
           >
-            <Sparkles className="size-3.5 text-[#3525cd]" />
+            <Sparkles className="size-3.5 text-primary" />
             {demoErrors ? "Hide Example Errors" : "Show Example Errors"}
           </Button>
         </div>
@@ -248,10 +248,10 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
             );
           })}
 
-          <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-[#e1e3e4] sm:flex-row sm:items-center sm:gap-4">
+          <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-surface-container-highest sm:flex-row sm:items-center sm:gap-4">
             <Button
               type="submit"
-              className="rounded-xl bg-linear-to-r from-[#3525cd] to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
+              className="rounded-xl bg-linear-to-r from-primary to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
             >
               <Send className="size-4" />
               Submit Form
@@ -261,7 +261,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
               variant="outline"
               disabled={!isFormDirty}
               onClick={() => setIsResetModalOpen(true)}
-              className="rounded-xl border border-[#e1e3e4] bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
+              className="rounded-xl border border-surface-container-highest bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
             >
               <Trash2 className="size-4" />
               Clear form
@@ -295,12 +295,12 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
           aria-labelledby="preview-reset-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#e1e3e4] bg-white p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-white p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
             <div className="flex items-start gap-3.5">
               <div className="flex-1 min-w-0">
                 <h3
                   id="preview-reset-modal-title"
-                  className="text-lg font-bold text-[#191c1d] font-heading"
+                  className="text-lg font-bold text-on-surface font-heading"
                 >
                   Are you sure you want to clear all inputs?
                 </h3>
@@ -314,7 +314,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
                 type="button"
                 variant="outline"
                 onClick={() => setIsResetModalOpen(false)}
-                className="w-full sm:w-auto border-[#e1e3e4] text-[#191c1d] hover:bg-surface-container-low font-medium"
+                className="w-full sm:w-auto border-surface-container-highest text-on-surface hover:bg-surface-container-low font-medium"
               >
                 Cancel
               </Button>
@@ -325,7 +325,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
                   setIsResetModalOpen(false);
                   toast.success("All filled inputs have been reset.");
                 }}
-                className="w-full sm:w-auto bg-error text-white hover:bg-on-error-container shadow-xs font-semibold"
+                className="w-full sm:w-auto bg-error text-white hover:bg-error/90 shadow-xs font-semibold"
               >
                 Yes, Reset Form
               </Button>
