@@ -382,7 +382,7 @@ export default function FormBuilder() {
           {hasUnsavedChanges ? (
             <AlertCircle size={16} className="text-amber-600" />
           ) : (
-            <CheckCircle2 size={16} className="text-[#00687a]" />
+            <CheckCircle2 size={16} className="text-secondary" />
           )}
           {message ||
             (hasUnsavedChanges
@@ -431,7 +431,7 @@ export default function FormBuilder() {
           <Button
             type="button"
             variant="outline"
-            className="studio-button border-[#c7c4d8] bg-white text-[#191c1d] hover:bg-[#f3f4f5] text-sm inline-flex font-semibold gap-1.5"
+            className="studio-button border-outline-variant bg-white text-on-surface hover:bg-surface-container-low text-sm inline-flex font-semibold gap-1.5"
             disabled={!form || isSavingDraft || isPublishing}
             onClick={handleSaveDraft}
           >
@@ -466,19 +466,19 @@ export default function FormBuilder() {
 
       {isLoadingRemote ? (
         <main className="studio-empty" role="status">
-          <RefreshCw size={24} className="mx-auto mb-3 animate-spin text-[#3525cd]" />
+          <RefreshCw size={24} className="mx-auto mb-3 animate-spin text-primary" />
           Loading saved form configuration…
         </main>
       ) : loadError ? (
         <main className="mx-auto max-w-lg px-6 py-16 text-center">
-          <AlertCircle size={36} className="mx-auto mb-3 text-[#ba1a1a]" />
-          <h2 className="text-lg font-bold text-[#191c1d]">Could not open form</h2>
-          <p className="mt-2 text-sm text-[#464555]">{loadError}</p>
+          <AlertCircle size={36} className="mx-auto mb-3 text-error" />
+          <h2 className="text-lg font-bold text-on-surface">Could not open form</h2>
+          <p className="mt-2 text-sm text-on-surface-variant">{loadError}</p>
           <div className="mt-6 flex justify-center gap-3">
             <Button asChild variant="outline">
               <Link to="/dashboard">Back to Dashboard</Link>
             </Button>
-            <Button asChild className="bg-[#3525cd] text-white">
+            <Button asChild className="bg-primary text-white">
               <Link to="/form-builder">Start New Form</Link>
             </Button>
           </div>
@@ -613,9 +613,9 @@ export default function FormBuilder() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#e1e3e4] bg-white p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-[#191c1d]">Unsaved Form Changes</h3>
-            <p className="mt-2 text-sm text-[#464555]">
+          <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-white p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-on-surface">Unsaved Form Changes</h3>
+            <p className="mt-2 text-sm text-on-surface-variant">
               You have unsaved edits in Form Studio. Are you sure you want to leave without saving?
             </p>
             <div className="mt-5 flex justify-end gap-2">
@@ -623,7 +623,7 @@ export default function FormBuilder() {
                 Stay in Studio
               </Button>
               <Button
-                className="bg-[#ba1a1a] text-white hover:bg-[#93000a]"
+                className="bg-error text-white hover:bg-on-error-container"
                 onClick={() => blocker.proceed?.()}
               >
                 Leave Without Saving
@@ -635,17 +635,17 @@ export default function FormBuilder() {
 
       {shareModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-[0_25px_50px_-12px_rgba(25,28,29,0.25)] border border-[#e1e3e4]">
+          <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-surface-container-highest">
             <button
               onClick={() => setShareModalOpen(false)}
-              className="absolute right-4 top-4 text-outline hover:text-[#191c1d]"
+              className="absolute right-4 top-4 text-outline hover:text-on-surface"
               aria-label="Close"
             >
               <X size={20} />
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full bg-primary-fixed px-2.5 py-0.5 text-xs font-bold text-on-primary-fixed border border-[#c3c0ff]">
+              <span className="rounded-full bg-primary-fixed px-2.5 py-0.5 text-xs font-bold text-on-primary-fixed border border-primary-fixed-dim">
                 LIVE &amp; PUBLISHED
               </span>
               <span className="rounded-full bg-secondary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-secondary-fixed-variant border border-secondary-fixed-dim">
@@ -653,7 +653,7 @@ export default function FormBuilder() {
               </span>
             </div>
 
-            <h3 className="text-xl font-black text-[#191c1d] font-heading">
+            <h3 className="text-xl font-black text-on-surface font-heading">
               Your Form is Live &amp; Ready to Share!
             </h3>
             <p className="mt-1 text-xs text-on-surface-variant">
@@ -662,19 +662,19 @@ export default function FormBuilder() {
             </p>
 
             <div className="mt-5 space-y-3">
-              <label className="text-xs font-semibold text-[#191c1d] block">
+              <label className="text-xs font-semibold text-on-surface block">
                 Public Form Link:
               </label>
-              <div className="flex items-center gap-2 rounded-lg border border-[#e1e3e4] bg-[#f8f9fa] p-1.5 pl-3 shadow-xs">
+              <div className="flex items-center gap-2 rounded-lg border border-surface-container-highest bg-surface p-1.5 pl-3 shadow-xs">
                 <input
                   type="text"
                   readOnly
                   value={publicShareUrl}
-                  className="w-full bg-transparent text-xs text-[#191c1d] font-mono focus:outline-none"
+                  className="w-full bg-transparent text-xs text-on-surface font-mono focus:outline-none"
                 />
                 <button
                   onClick={copyShareLink}
-                  className="shrink-0 flex items-center gap-1.5 rounded-md bg-[#3525cd] px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container shadow-xs transition-colors"
+                  className="shrink-0 flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container shadow-xs transition-colors"
                 >
                   <Copy size={13} />
                   Copy Link
@@ -686,7 +686,7 @@ export default function FormBuilder() {
                   to={publicShareUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-semibold text-[#3525cd] hover:text-primary-container"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-container"
                 >
                   <ExternalLink size={14} />
                   Open Form in New Tab
@@ -694,7 +694,7 @@ export default function FormBuilder() {
 
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-[#191c1d]"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant hover:text-on-surface"
                 >
                   <BarChart2 size={14} />
                   View in Admin Dashboard
