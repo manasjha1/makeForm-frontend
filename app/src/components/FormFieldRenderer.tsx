@@ -21,7 +21,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 export const formControlClass =
-  "w-full min-h-12 rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] px-4 py-3 text-sm sm:text-base text-[#191c1d] placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 aria-invalid:border-error";
+  "w-full min-h-12 rounded-xl border border-surface-container-highest bg-surface px-4 py-3 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 aria-invalid:border-error";
 
 export function MultiSelectControl({
   id,
@@ -65,12 +65,12 @@ export function MultiSelectControl({
         aria-expanded={open}
         aria-invalid={invalid}
         onClick={() => setOpen((p) => !p)}
-        className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border bg-[#f8f9fa] px-3.5 py-2.5 text-left text-sm transition-all ${
+        className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border bg-surface px-3.5 py-2.5 text-left text-sm transition-all ${
           invalid
             ? "border-error"
             : open
               ? "border-primary-container bg-white ring-3 ring-primary-container/15"
-              : "border-[#e1e3e4] hover:border-outline-variant"
+              : "border-surface-container-highest hover:border-outline-variant"
         }`}
       >
         <div className="flex flex-wrap gap-1.5 min-w-0 flex-1">
@@ -92,7 +92,7 @@ export function MultiSelectControl({
         </div>
         <ChevronDown
           size={16}
-          className={`shrink-0 text-gray-500 transition-transform ${open ? "rotate-180 text-[#3525cd]" : ""}`}
+          className={`shrink-0 text-gray-500 transition-transform ${open ? "rotate-180 text-primary" : ""}`}
         />
       </button>
 
@@ -100,7 +100,7 @@ export function MultiSelectControl({
         <div
           role="listbox"
           aria-multiselectable="true"
-          className="absolute left-0 top-full z-40 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[#e1e3e4] bg-white p-1.5 shadow-[0_10px_25px_-5px_rgba(25,28,29,0.1)]"
+          className="absolute left-0 top-full z-40 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-surface-container-highest bg-white p-1.5 shadow-lg"
         >
           {options.map((opt, idx) => {
             const optVal = getOptionValue(opt);
@@ -116,14 +116,14 @@ export function MultiSelectControl({
                 className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
                   checked
                     ? "bg-primary-fixed/50 font-semibold text-on-primary-fixed"
-                    : "text-[#191c1d] hover:bg-primary-fixed/20"
+                    : "text-on-surface hover:bg-primary-fixed/20"
                 }`}
               >
                 <span
                   className={`flex size-4 shrink-0 items-center justify-center rounded border ${
                     checked
-                      ? "border-[#3525cd] bg-[#3525cd] text-white"
-                      : "border-[#c7c4d8] bg-white"
+                      ? "border-primary bg-primary text-white"
+                      : "border-outline-variant bg-white"
                   }`}
                 >
                   {checked && <Check size={11} />}
@@ -182,7 +182,7 @@ function PhoneControl({
           const digits = local.replace(/\D/g, "");
           onChange(digits ? `${nextCountry.dialCode}${digits}` : "");
         }}
-        className="min-h-12 shrink-0 rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] px-2.5 py-3 text-sm font-medium text-[#191c1d] outline-none hover:border-outline-variant focus:border-primary-container focus:bg-white"
+        className="min-h-12 shrink-0 rounded-xl border border-surface-container-highest bg-surface px-2.5 py-3 text-sm font-medium text-on-surface outline-none hover:border-outline-variant focus:border-primary-container focus:bg-white"
       >
         {allowedList.map((c) => (
           <option key={c.code} value={c.code}>
@@ -261,8 +261,8 @@ export default function FormFieldRenderer({
           ? "text-lg sm:text-xl font-bold"
           : "text-xl sm:text-2xl font-extrabold";
     return (
-      <div className={`pt-2 pb-1 border-b border-[#edeeef] ${alignClass}`}>
-        <HeadingTag className={`font-heading tracking-tight text-[#191c1d] ${sizeClass}`}>
+      <div className={`pt-2 pb-1 border-b border-surface-containerontainer ${alignClass}`}>
+        <HeadingTag className={`font-heading tracking-tight text-on-surface ${sizeClass}`}>
           {field.content || field.label}
         </HeadingTag>
         {field.helpText && (
@@ -286,7 +286,7 @@ export default function FormFieldRenderer({
           ? "text-sm sm:text-base"
           : "text-xs sm:text-sm";
     return (
-      <div className={`py-1 leading-relaxed text-[#464555] whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
+      <div className={`py-1 leading-relaxed text-on-surface-variant whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
         {field.content || field.helpText || field.label}
       </div>
     );
@@ -300,7 +300,7 @@ export default function FormFieldRenderer({
             borderTopStyle: field.dividerStyle ?? "solid",
             borderTopWidth: `${field.dividerThickness ?? 1}px`,
           }}
-          className="border-[#e1e3e4]"
+          className="border-surface-container-highest"
         />
       </div>
     );
@@ -328,11 +328,11 @@ export default function FormFieldRenderer({
             <img
               src={field.imageUrl}
               alt={field.altText || field.label || "Form graphic"}
-              className={`${widthClass} max-h-96 rounded-2xl border border-[#e1e3e4] object-contain shadow-xs`}
+              className={`${widthClass} max-h-96 rounded-2xl border border-surface-container-highest object-contain shadow-xs`}
             />
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#c7c4d8] bg-[#f8f9fa] py-8 text-xs text-[#777587]">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-outline-variant bg-surface py-8 text-xs text-outline">
             <ImageIcon size={24} className="mb-2" />
             <span>No image configured</span>
           </div>
@@ -376,15 +376,15 @@ export default function FormFieldRenderer({
                   key={index}
                   className={`flex min-h-11.5 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base shadow-2xs transition-all ${
                     isChecked
-                      ? "border-primary-container bg-primary-fixed/25 font-medium text-[#191c1d] ring-1 ring-primary-container/30"
-                      : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant hover:bg-primary-fixed/10"
+                      ? "border-primary-container bg-primary-fixed/25 font-medium text-on-surface ring-1 ring-primary-container/30"
+                      : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-primary-fixed/10"
                   }`}
                 >
                   <input
                     type={type}
                     name={field.id}
                     value={optVal}
-                    className="size-4 shrink-0 cursor-pointer accent-[#3525cd]"
+                    className="size-4 shrink-0 cursor-pointer accent-primary"
                     aria-invalid={invalid}
                     aria-describedby={describedBy}
                     checked={isChecked}
@@ -424,18 +424,18 @@ export default function FormFieldRenderer({
       <>
         <div className="min-w-0">
           <FieldLabelHeader field={field} htmlFor={id} />
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] px-4 py-3 text-sm sm:text-base font-medium shadow-2xs transition-all hover:border-outline-variant hover:bg-primary-fixed/10">
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-surface-container-highest bg-surface px-4 py-3 text-sm sm:text-base font-medium shadow-2xs transition-all hover:border-outline-variant hover:bg-primary-fixed/10">
             <input
               id={id}
               name={field.id}
               type="checkbox"
               aria-invalid={invalid}
               aria-describedby={describedBy}
-              className="size-4.5 rounded-md border-outline-variant text-[#3525cd] accent-[#3525cd] cursor-pointer"
+              className="size-4.5 rounded-md border-outline-variant text-primary accent-primary cursor-pointer"
               checked={value === true}
               onChange={(event) => onChange(event.target.checked)}
             />
-            <span className="text-[#191c1d]">{field.placeholder || field.label}</span>
+            <span className="text-on-surface">{field.placeholder || field.label}</span>
           </label>
         </div>
         {field.helpText && (
@@ -470,7 +470,7 @@ export default function FormFieldRenderer({
           aria-describedby={describedBy}
           placeholder={field.placeholder || "Share your response..."}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full min-h-24 rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] p-4 text-sm sm:text-base text-[#191c1d] placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
+          className="w-full min-h-24 rounded-xl border border-surface-container-highest bg-surface p-4 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
         />
       ) : type === "select" ? (
         <CustomSelect
@@ -510,8 +510,8 @@ export default function FormFieldRenderer({
                 onClick={() => onChange(item.val)}
                 className={`min-h-12 rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer ${
                   active
-                    ? "border-primary-container bg-primary-fixed/40 text-[#3525cd] ring-2 ring-primary-container/25 shadow-xs"
-                    : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant hover:bg-white"
+                    ? "border-primary-container bg-primary-fixed/40 text-primary ring-2 ring-primary-container/25 shadow-xs"
+                    : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-white"
                 }`}
               >
                 {item.label}
@@ -541,8 +541,8 @@ export default function FormFieldRenderer({
                 onClick={() => onChange(String(ratingNum))}
                 className={`flex size-11 items-center justify-center rounded-xl border transition-all cursor-pointer ${
                   active
-                    ? "border-primary-container bg-primary-fixed/50 text-[#3525cd] shadow-xs"
-                    : "border-[#e1e3e4] bg-[#f8f9fa] text-[#777587] hover:border-[#3525cd]/40 hover:text-[#3525cd]"
+                    ? "border-primary-container bg-primary-fixed/50 text-primary shadow-xs"
+                    : "border-surface-container-highest bg-surface text-outline hover:border-primary/40 hover:text-primary"
                 }`}
               >
                 <RatingIcon size={18} className={active ? "fill-current" : ""} />
@@ -550,7 +550,7 @@ export default function FormFieldRenderer({
             );
           })}
           {Number(value) > 0 && (
-            <span className="ml-1 text-xs font-semibold text-[#3525cd]">
+            <span className="ml-1 text-xs font-semibold text-primary">
               {value} / {field.maxRating ?? 5}
             </span>
           )}
@@ -579,7 +579,7 @@ export default function FormFieldRenderer({
             className={formControlClass}
           />
           {strValue && (field.timeFormat ?? "12h") === "12h" && (
-            <p className="text-[11px] font-medium text-[#464555]">
+            <p className="text-[11px] font-medium text-on-surface-variant">
               Selected: {format12HourTime(strValue)}
             </p>
           )}
@@ -601,7 +601,7 @@ export default function FormFieldRenderer({
       ) : type === "date_range" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <span className="mb-1 block text-[11px] font-medium text-[#464555]">Start Date</span>
+            <span className="mb-1 block text-[11px] font-medium text-on-surface-variant">Start Date</span>
             <input
               id={`${id}-start`}
               type="date"
@@ -614,7 +614,7 @@ export default function FormFieldRenderer({
             />
           </div>
           <div>
-            <span className="mb-1 block text-[11px] font-medium text-[#464555]">End Date</span>
+            <span className="mb-1 block text-[11px] font-medium text-on-surface-variant">End Date</span>
             <input
               id={`${id}-end`}
               type="date"
@@ -628,10 +628,10 @@ export default function FormFieldRenderer({
           </div>
         </div>
       ) : type === "slider" ? (
-        <div className="rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] px-4 py-3.5 space-y-2">
+        <div className="rounded-xl border border-surface-container-highest bg-surface px-4 py-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-[#464555] font-medium">Adjust value</span>
-            <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 font-bold text-[#3525cd]">
+            <span className="text-on-surface-variant font-medium">Adjust value</span>
+            <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 font-bold text-primary">
               {strValue !== "" ? strValue : field.min ?? 0}
             </span>
           </div>
@@ -646,18 +646,18 @@ export default function FormFieldRenderer({
             aria-invalid={invalid}
             aria-describedby={describedBy}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full accent-[#3525cd] cursor-pointer"
+            className="w-full accent-primary cursor-pointer"
           />
-          <div className="flex justify-between text-[11px] text-[#777587]">
+          <div className="flex justify-between text-[11px] text-outline">
             <span>{field.min ?? 0}</span>
             <span>{field.max ?? 100}</span>
           </div>
         </div>
       ) : type === "address" ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-surface-container-highest bg-surface p-4">
           {(field.addressFields?.street?.enabled ?? true) && (
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-[#464555]">
+              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.street?.label || "Street Address"}
                 {field.required && (field.addressFields?.street?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -668,13 +668,13 @@ export default function FormFieldRenderer({
                 placeholder="123 Main St"
                 value={value?.street || ""}
                 onChange={(e) => onChange({ ...(value || {}), street: e.target.value })}
-                className="w-full rounded-lg border border-[#e1e3e4] bg-white px-3 py-2 text-sm text-[#191c1d] outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
           {(field.addressFields?.city?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#464555]">
+              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.city?.label || "City"}
                 {field.required && (field.addressFields?.city?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -685,13 +685,13 @@ export default function FormFieldRenderer({
                 placeholder="San Francisco"
                 value={value?.city || ""}
                 onChange={(e) => onChange({ ...(value || {}), city: e.target.value })}
-                className="w-full rounded-lg border border-[#e1e3e4] bg-white px-3 py-2 text-sm text-[#191c1d] outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
           {(field.addressFields?.state?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#464555]">
+              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.state?.label || "State / Province"}
                 {field.required && (field.addressFields?.state?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -702,13 +702,13 @@ export default function FormFieldRenderer({
                 placeholder="CA"
                 value={value?.state || ""}
                 onChange={(e) => onChange({ ...(value || {}), state: e.target.value })}
-                className="w-full rounded-lg border border-[#e1e3e4] bg-white px-3 py-2 text-sm text-[#191c1d] outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
           {(field.addressFields?.postalCode?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#464555]">
+              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.postalCode?.label || "Postal Code"}
                 {field.required && (field.addressFields?.postalCode?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -719,13 +719,13 @@ export default function FormFieldRenderer({
                 placeholder="94107"
                 value={value?.postalCode || ""}
                 onChange={(e) => onChange({ ...(value || {}), postalCode: e.target.value })}
-                className="w-full rounded-lg border border-[#e1e3e4] bg-white px-3 py-2 text-sm text-[#191c1d] outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
           {(field.addressFields?.country?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#464555]">
+              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.country?.label || "Country"}
                 {field.required && (field.addressFields?.country?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -736,7 +736,7 @@ export default function FormFieldRenderer({
                 placeholder="United States"
                 value={value?.country || ""}
                 onChange={(e) => onChange({ ...(value || {}), country: e.target.value })}
-                className="w-full rounded-lg border border-[#e1e3e4] bg-white px-3 py-2 text-sm text-[#191c1d] outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
