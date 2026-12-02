@@ -130,9 +130,9 @@ export function FieldLabelHeader({
     <div className="flex flex-wrap items-center gap-1.5 mb-2">
       <label
         htmlFor={htmlFor}
-        className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[#191c1d] sm:text-[15px]"
+        className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-on-surface sm:text-[15px]"
       >
-        <span className="flex size-5 shrink-0 items-center justify-center text-[#3525cd]">
+        <span className="flex size-5 shrink-0 items-center justify-center text-primary">
           <Icon className="size-4" aria-hidden="true" />
         </span>
         <span className="min-w-0 wrap-break-word">{field.label}</span>
