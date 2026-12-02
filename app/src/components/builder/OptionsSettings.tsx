@@ -42,7 +42,7 @@ export default function OptionsSettings({ field, onChange }: SettingsProps) {
       <div className="flex items-center justify-between gap-2">
         <h3 className="studio-label">Options Editor</h3>
         {(type === "radio" || type === "checkbox" || type === "select" || type === "multi_select") && (
-          <label className="flex items-center gap-1.5 text-[10px] font-medium text-[#464555] cursor-pointer">
+          <label className="flex items-center gap-1.5 text-[10px] font-medium text-on-surface-variant cursor-pointer">
             <input
               type="checkbox"
               checked={showCustomValues}
@@ -116,7 +116,7 @@ export default function OptionsSettings({ field, onChange }: SettingsProps) {
             </div>
             {showCustomValues && (
               <input
-                className="studio-control !py-1 !text-[11px] font-mono"
+                className="studio-control py-1! text-[11px]! font-mono"
                 aria-label={`Option ${index + 1} stored value`}
                 placeholder="Stored value"
                 value={val}
