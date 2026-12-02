@@ -51,7 +51,7 @@ export default function PreviewUpload({
           ? "border-error bg-red-50/70"
           : dragging
             ? "border-primary-container bg-primary-fixed/25 ring-2 ring-primary-container/20"
-            : "border-outline-variant bg-[#f8f9fa] hover:border-[#3525cd]/50 hover:bg-primary-fixed/10"
+            : "border-outline-variant bg-surface hover:border-primary/50 hover:bg-primary-fixed/10"
       }`}
       onDragOver={(event) => {
         if (event.dataTransfer.types.includes("Files")) {
@@ -73,18 +73,18 @@ export default function PreviewUpload({
       }}
     >
       {uploading ? (
-        <Loader2 size={24} className="mx-auto mb-2 text-[#3525cd] animate-spin" />
+        <Loader2 size={24} className="mx-auto mb-2 text-primary animate-spin" />
       ) : files.length > 0 ? (
-        <FileCheck2 size={24} className="mx-auto mb-2 text-[#3525cd]" />
+        <FileCheck2 size={24} className="mx-auto mb-2 text-primary" />
       ) : isImage ? (
-        <ImagePlus size={24} className="mx-auto mb-2 text-[#3525cd]" />
+        <ImagePlus size={24} className="mx-auto mb-2 text-primary" />
       ) : (
-        <Upload size={24} className="mx-auto mb-2 text-[#3525cd]" />
+        <Upload size={24} className="mx-auto mb-2 text-primary" />
       )}
 
       <label
         htmlFor={id}
-        className="block cursor-pointer text-sm font-semibold text-[#191c1d]"
+        className="block cursor-pointer text-sm font-semibold text-on-surface"
       >
         {uploading
           ? "Uploading securely..."
@@ -113,7 +113,7 @@ export default function PreviewUpload({
         disabled={uploading}
         required={field.required && files.length === 0}
         accept={accept}
-        className="mt-3 w-full min-w-0 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-primary-fixed file:px-3 file:py-1.5 file:font-semibold file:text-on-primary-fixed hover:file:bg-[#c3c0ff] cursor-pointer"
+        className="mt-3 w-full min-w-0 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-primary-fixed file:px-3 file:py-1.5 file:font-semibold file:text-on-primary-fixed hover:file:bg-primary-fixed-dim cursor-pointer"
         onChange={(event) => {
           handleSelected(event.target.files);
           if (event.target) event.target.value = "";
@@ -125,18 +125,18 @@ export default function PreviewUpload({
           {files.map((file, idx) => (
             <div
               key={`${file.name}-${idx}`}
-              className="flex items-center justify-between gap-3 rounded-xl border border-[#e1e3e4] bg-white p-2.5 shadow-2xs"
+              className="flex items-center justify-between gap-3 rounded-xl border border-surface-container-highest bg-white p-2.5 shadow-2xs"
             >
               <div className="flex items-center gap-3 min-w-0">
                 {isImage && file.url && (
                   <img
                     src={file.url}
                     alt={file.name}
-                    className="size-10 shrink-0 rounded-lg border border-[#e1e3e4] object-cover"
+                    className="size-10 shrink-0 rounded-lg border border-surface-container-highest object-cover"
                   />
                 )}
                 <div className="min-w-0">
-                  <span className="block break-all text-xs font-semibold text-[#191c1d]">
+                  <span className="block break-all text-xs font-semibold text-on-surface">
                     {file.name}
                   </span>
                   <span className="text-[11px] text-on-surface-variant">
