@@ -237,24 +237,24 @@ export default function Home() {
           <div className="my-5">
             <Logos19 className="w-full md:w-[80%] mx-auto" />
           </div>
-          <div className="w-full mx-auto border-y border-[#e1e3e4]">
+          <div className="w-full mx-auto border-y border-surface-container-highest">
             <VerticalTabs />
           </div>
         </div>
         <div className="">
           <section
-            className="w-full border-y border-[#e1e3e4] bg-white px-4 sm:px-6"
+            className="w-full border-y border-surface-container-highest bg-white px-4 sm:px-6"
             aria-label="makeForm product metrics"
           >
             <div className="grid grid-cols-2 lg:grid-cols-4 w-fit mx-auto border-x border-border">
               {homeMetrics.map((metric, index) => (
                 <article
                   key={metric.value}
-                  className={`flex min-h-36 flex-col justify-center px-6 py-8 sm:min-h-44 sm:px-10 lg:min-h-48 lg:px-12 ${index % 2 !== 0 ? "border-l border-[#e1e3e4]" : ""
-                    } ${index >= 2 ? "border-t border-[#e1e3e4] lg:border-t-0" : ""
-                    } ${index > 0 ? "lg:border-l lg:border-l-[#e1e3e4]" : ""}`}
+                  className={`flex min-h-36 flex-col justify-center px-6 py-8 sm:min-h-44 sm:px-10 lg:min-h-48 lg:px-12 ${index % 2 !== 0 ? "border-l border-surface-container-highest" : ""
+                    } ${index >= 2 ? "border-t border-surface-container-highest lg:border-t-0" : ""
+                    } ${index > 0 ? "lg:border-l lg:border-l-surface-container-highest" : ""}`}
                 >
-                  <p className="text-4xl font-medium leading-none tracking-tight text-[#191c1d] sm:text-5xl">
+                  <p className="text-4xl font-medium leading-none tracking-tight text-on-surface sm:text-5xl">
                     {metric.value}
                   </p>
                   <p className="mt-4 max-w-56 text-sm font-medium leading-5 text-[#505254] sm:text-base sm:leading-6">
@@ -267,8 +267,8 @@ export default function Home() {
           <section className="mx-auto px-16.5 py-16 lg:py-28 w-fit h-full border-x border-border">
             <div className="flex items-end justify-between gap-6 w-full max-w-6xl mx-auto">
               <div>
-                <p className="text-sm font-medium text-[#3525cd]">Templates</p>
-                <h2 className="mt-3 max-w-3xl text-3xl font-medium leading-[1.05] tracking-tight text-[#191c1d] sm:text-4xl lg:text-5xl">
+                <p className="text-sm font-medium text-primary">Templates</p>
+                <h2 className="mt-3 max-w-3xl text-3xl font-medium leading-[1.05] tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
                   Start faster.{" "}
                   <span className="text-[#7d8489]">
                     Choose a ready-to-use form.
@@ -277,7 +277,7 @@ export default function Home() {
               </div>
               <Link
                 to="/templates"
-                className="hidden lg:flex items-center gap-1 shrink-0 text-sm font-medium text-[#191c1d] transition-colors hover:text-[#3525cd] sm:block"
+                className="hidden lg:flex items-center gap-1 shrink-0 text-sm font-medium text-on-surface transition-colors hover:text-primary sm:block"
               >
                 All templates <ArrowBigRight className="size-4" />
               </Link>
@@ -291,7 +291,7 @@ export default function Home() {
                 return (
                   <Card
                     key={template.id}
-                    className="group flex min-w-0 flex-1 overflow-hidden rounded-2xl border border-[#e1e3e4] bg-white transition-all duration-300 hover:scale-110"
+                    className="group flex min-w-0 flex-1 overflow-hidden rounded-2xl border border-surface-container-highest bg-white transition-all duration-300 hover:scale-110"
                   >
                     <Link
                       to={`/form-builder?template=${encodeURIComponent(template.id)}`}
@@ -309,7 +309,7 @@ export default function Home() {
 
                       <CardContent className="flex flex-1 flex-col px-4 pb-4 pt-2">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="flex items-center gap-1.5 text-md font-medium text-[#191c1d]">
+                          <span className="flex items-center gap-1.5 text-md font-medium text-on-surface">
                             <CategoryIcon
                               aria-hidden="true"
                               className="size-5"
@@ -325,7 +325,7 @@ export default function Home() {
                           {description}
                         </p>
                         <hr className="mt-5" />
-                        <p className="mt-auto px-0 pt-5 text-sm font-medium text-[#3525cd]">
+                        <p className="mt-auto px-0 pt-5 text-sm font-medium text-primary">
                           {template.fields.length} fields
                           <span className="text-[#7d8489]">
                             {" "}· {template.category} form
@@ -339,7 +339,7 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex justify-center sm:hidden">
-              <Button asChild variant="outline" className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-[#191c1d]">
+              <Button asChild variant="outline" className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface">
                 <Link to="/templates">
                   Browse all templates
                 </Link>
@@ -360,14 +360,14 @@ export default function Home() {
           <div className="relative z-10">
             <div className="mx-auto max-w-7xl">
               <div className="mx-auto max-w-4xl text-center">
-                <p className="inline-flex items-center gap-3 rounded-full bg-[#e7e5ff]/90 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#3525cd] sm:gap-5 sm:px-5 sm:text-sm">
-                  <span className="hidden h-px w-8 bg-[#c3c0ff] sm:block" />
+                <p className="inline-flex items-center gap-3 rounded-full bg-[#e7e5ff]/90 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-primary sm:gap-5 sm:px-5 sm:text-sm">
+                  <span className="hidden h-px w-8 bg-primary-fixed-dim sm:block" />
                   Made for better forms
-                  <span className="hidden h-px w-8 bg-[#c3c0ff] sm:block" />
+                  <span className="hidden h-px w-8 bg-primary-fixed-dim sm:block" />
                 </p>
                 <h2
                   id="home-features-title"
-                  className="mt-4 text-2xl font-extrabold tracking-tight text-[#191c1d] sm:text-3xl lg:text-4xl"
+                  className="mt-4 text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl lg:text-4xl"
                 >
                   Everything you need to build with{" "}
                   <span className="text-[#4933e6]">confidence</span>
@@ -405,7 +405,7 @@ export default function Home() {
                             {stat}
                           </span>
                         </div>
-                        <h3 className="mt-4 text-base font-bold leading-snug tracking-tight text-[#191c1d] sm:mt-5 sm:text-lg">
+                        <h3 className="mt-4 text-base font-bold leading-snug tracking-tight text-on-surface sm:mt-5 sm:text-lg">
                           {title}
                         </h3>
                         <p className="mt-2 text-xs leading-5 text-[#505778] sm:text-sm sm:leading-6">
@@ -424,12 +424,12 @@ export default function Home() {
           aria-labelledby="home-faq-title"
         >
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3525cd] sm:text-sm">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary sm:text-sm">
               Frequently asked questions
             </p>
             <h2
               id="home-faq-title"
-              className="mt-3 text-2xl font-extrabold tracking-tight text-[#191c1d] sm:text-3xl lg:text-4xl"
+              className="mt-3 text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl lg:text-4xl"
             >
               Questions about makeForm
             </h2>
@@ -441,7 +441,7 @@ export default function Home() {
           <Accordion
             type="single"
             collapsible
-            className="mt-8 rounded-2xl border border-[#e1e3e4] bg-white px-5 sm:mt-10 sm:px-7"
+            className="mt-8 rounded-2xl border border-surface-container-highest bg-white px-5 sm:mt-10 sm:px-7"
           >
             <AccordionItem value="create-forms">
               <AccordionTrigger>
