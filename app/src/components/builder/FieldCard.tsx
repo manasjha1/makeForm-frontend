@@ -48,11 +48,11 @@ export function FieldSample({ field }: { field: FormField }) {
           : "text-xl font-extrabold";
     return (
       <div className={`py-1 ${alignClass}`}>
-        <p className={`font-heading text-[#191c1d] ${sizeClass}`}>
+        <p className={`font-heading text-on-surface ${sizeClass}`}>
           {field.content || field.label || "Section Heading"}
         </p>
         {field.helpText && (
-          <p className="mt-1 text-xs text-[#464555]">{field.helpText}</p>
+          <p className="mt-1 text-xs text-on-surface-variant">{field.helpText}</p>
         )}
       </div>
     );
@@ -72,7 +72,7 @@ export function FieldSample({ field }: { field: FormField }) {
           ? "text-xs"
           : "text-[11px]";
     return (
-      <p className={`leading-relaxed text-[#464555] whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
+      <p className={`leading-relaxed text-on-surface-variant whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
         {field.content || "Add explanatory instructions or paragraph text."}
       </p>
     );
@@ -86,7 +86,7 @@ export function FieldSample({ field }: { field: FormField }) {
             borderTopStyle: field.dividerStyle ?? "solid",
             borderTopWidth: `${field.dividerThickness ?? 1}px`,
           }}
-          className="border-[#c7c4d8]"
+          className="border-outline-variant"
         />
       </div>
     );
@@ -104,7 +104,7 @@ export function FieldSample({ field }: { field: FormField }) {
         <img
           src={field.imageUrl}
           alt={field.altText || field.label || "Form image"}
-          className="max-h-36 rounded-lg border border-[#e1e3e4] object-contain"
+          className="max-h-36 rounded-lg border border-surface-container-highest object-contain"
         />
       </div>
     ) : (
@@ -117,12 +117,12 @@ export function FieldSample({ field }: { field: FormField }) {
 
   if (type === "hidden") {
     return (
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-dashed border-[#c7c4d8] bg-[#f8f9fa] px-3 py-2 text-[11px] text-[#464555]">
+      <div className="flex items-center justify-between gap-2 rounded-lg border border-dashed border-outline-variant bg-surface px-3 py-2 text-[11px] text-on-surface-variant">
         <span className="flex items-center gap-1.5 font-mono">
-          <EyeOff size={13} className="text-[#3525cd]" />
+          <EyeOff size={13} className="text-primary" />
           key: <strong>{field.fieldKey || field.id}</strong>
         </span>
-        <span className="truncate font-mono text-[#777587]">
+        <span className="truncate font-mono text-outline">
           value: {field.defaultValue ? `"${field.defaultValue}"` : "(empty)"}
         </span>
       </div>
@@ -174,8 +174,8 @@ export function FieldSample({ field }: { field: FormField }) {
         <div
           className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${
             field.defaultValue === "yes"
-              ? "border-[#4f46e5] bg-[#e2dfff]/50 text-[#3525cd]"
-              : "border-[#e1e3e4] bg-[#f8f9fa] text-[#464555]"
+              ? "border-primary-container bg-primary-fixed/50 text-primary"
+              : "border-surface-container-highest bg-surface text-on-surface-variant"
           }`}
         >
           {field.yesLabel || "Yes"}
@@ -183,8 +183,8 @@ export function FieldSample({ field }: { field: FormField }) {
         <div
           className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${
             field.defaultValue === "no"
-              ? "border-[#4f46e5] bg-[#e2dfff]/50 text-[#3525cd]"
-              : "border-[#e1e3e4] bg-[#f8f9fa] text-[#464555]"
+              ? "border-primary-container bg-primary-fixed/50 text-primary"
+              : "border-surface-container-highest bg-surface text-on-surface-variant"
           }`}
         >
           {field.noLabel || "No"}
@@ -209,8 +209,8 @@ export function FieldSample({ field }: { field: FormField }) {
             key={idx}
             className={`inline-flex size-7 items-center justify-center rounded-md border ${
               idx + 1 <= activeVal
-                ? "border-[#4f46e5] bg-[#e2dfff]/50 text-[#3525cd]"
-                : "border-[#e1e3e4] bg-[#f8f9fa] text-[#777587]"
+                ? "border-primary-container bg-primary-fixed/50 text-primary"
+                : "border-surface-container-highest bg-surface text-outline"
             }`}
           >
             <RatingIcon size={14} />
@@ -251,7 +251,7 @@ export function FieldSample({ field }: { field: FormField }) {
 
   if (type === "address") {
     return (
-      <div className="grid grid-cols-2 gap-1.5 text-[11px] text-[#777587]">
+      <div className="grid grid-cols-2 gap-1.5 text-[11px] text-outline">
         {(field.addressFields?.street?.enabled ?? true) && (
           <div className="studio-control col-span-2">
             {field.addressFields?.street?.label || "Street Address"}
@@ -292,11 +292,11 @@ export function FieldSample({ field }: { field: FormField }) {
           step={field.step ?? 1}
           value={Number.isFinite(val) ? val : min}
           readOnly
-          className="w-full accent-[#3525cd] pointer-events-none"
+          className="w-full accent-primary pointer-events-none"
         />
-        <div className="flex justify-between text-[10px] text-[#777587]">
+        <div className="flex justify-between text-[10px] text-outline">
           <span>{min}</span>
-          <span className="font-semibold text-[#3525cd]">Value: {Number.isFinite(val) ? val : min}</span>
+          <span className="font-semibold text-primary">Value: {Number.isFinite(val) ? val : min}</span>
           <span>{max}</span>
         </div>
       </div>
@@ -324,7 +324,7 @@ export function FieldSample({ field }: { field: FormField }) {
       PHONE_COUNTRIES[0];
     return (
       <div className="studio-control flex items-center gap-2 text-[#6b7872]">
-        <span className="rounded bg-[#edeeef] px-1.5 py-0.5 text-[10px] font-semibold text-[#191c1d]">
+        <span className="rounded bg-surface-container px-1.5 py-0.5 text-[10px] font-semibold text-on-surface">
           {country.code} {country.dialCode}
         </span>
         <span>{field.defaultValue || field.placeholder || "(555) 123-4567"}</span>
@@ -334,7 +334,7 @@ export function FieldSample({ field }: { field: FormField }) {
 
   if (type === "textarea") {
     return (
-      <div className="studio-control min-h-20 whitespace-pre-wrap break-words text-[#6b7872]">
+      <div className="studio-control min-h-20 whitespace-pre-wrap wrap-break-word text-[#6b7872]">
         {field.defaultValue || field.placeholder || "Enter your response..."}
       </div>
     );
@@ -438,7 +438,7 @@ export default function FieldCard({
           {meta.label}
           <span className="opacity-60">#{index + 1}</span>
           {meta.isContent && (
-            <span className="ml-1 rounded bg-[#edeeef] px-1.5 py-0.5 text-[9px] font-semibold text-[#464555] normal-case">
+            <span className="ml-1 rounded bg-surface-container px-1.5 py-0.5 text-[9px] font-semibold text-on-surface-variant normal-case">
               Content
             </span>
           )}
