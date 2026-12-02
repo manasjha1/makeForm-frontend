@@ -46,7 +46,7 @@ export default function LivePreview() {
   const layout = useMemo(() => (form ? inspectFormLayout(form.fields) : null), [form]);
 
   return (
-    <div className="relative min-h-screen bg-[#f8f9fb] text-[#191c1d] flex flex-col justify-between overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8f9fb] text-on-surface flex flex-col justify-between overflow-hidden">
       {/* Soft ambient lavender glow accents matching reference screenshot */}
       <div className="pointer-events-none absolute -top-40 -right-40 size-125 rounded-full bg-primary-fixed/45 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 size-125 rounded-full bg-[#edeaff]/55 blur-3xl" aria-hidden="true" />
@@ -57,11 +57,11 @@ export default function LivePreview() {
       <Header viewPage="LivePreview" />
       <main className={`relative z-10 ${layout?.containerClass || "mx-auto w-full max-w-4xl"} flex-1 space-y-6 px-3 py-6 sm:space-y-7 sm:px-5 sm:py-8 lg:px-8 lg:py-10`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-heading text-xl font-bold text-[#191c1d] sm:text-2xl lg:text-3xl">
+          <h1 className="font-heading text-xl font-bold text-on-surface sm:text-2xl lg:text-3xl">
             {isTemplatePreview ? "Template preview" : "Live preview"}
           </h1>
           {layout && (
-            <span className="rounded-full bg-surface-container-high px-2.5 py-1 text-xs font-semibold text-on-surface-variant border border-[#e1e3e4]">
+            <span className="rounded-full bg-surface-container-high px-2.5 py-1 text-xs font-semibold text-on-surface-variant border border-surface-container-highest">
               {layout.badgeLabel} &bull; {layout.fieldsCount} {layout.fieldsCount === 1 ? "field" : "fields"}
             </span>
           )}
@@ -73,13 +73,13 @@ export default function LivePreview() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               {isTemplatePreview ? (
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <Button asChild variant="outline" className="border-[#e1e3e4] hover:bg-surface-container-low shadow-xs">
+                  <Button asChild variant="outline" className="border-surface-container-highest hover:bg-surface-container-low shadow-xs">
                     <Link to="/templates">
                       <ArrowLeft className="size-4" />
                       Back to templates
                     </Link>
                   </Button>
-                  <Button asChild className="bg-[#3525cd] text-white hover:bg-primary-container shadow-xs font-semibold">
+                  <Button asChild className="bg-primary text-white hover:bg-primary-container shadow-xs font-semibold">
                     <Link to={`/form-builder?template=${encodeURIComponent(form.id)}`}>
                       Use this template
                       <MoveRight className="size-4" />
@@ -87,7 +87,7 @@ export default function LivePreview() {
                   </Button>
                 </div>
               ) : (
-                <Button asChild variant="outline" className="border-[#e1e3e4] hover:bg-surface-container-low shadow-xs">
+                <Button asChild variant="outline" className="border-surface-container-highest hover:bg-surface-container-low shadow-xs">
                   <Link to="/form-builder">
                     <ArrowLeft className="size-4" />
                     Back to editor
@@ -103,15 +103,15 @@ export default function LivePreview() {
             <FormPreview form={form} />
           </>
         ) : (
-          <section className="rounded-xl border border-[#e1e3e4] bg-white p-8 text-center shadow-[0_4px_6px_-1px_rgba(25,28,29,0.05),0_2px_4px_-2px_rgba(25,28,29,0.04)]">
-            <h2 className="text-lg font-semibold text-[#191c1d] font-heading">
+          <section className="rounded-xl border border-surface-container-highest bg-white p-8 text-center shadow-DEFAULT">
+            <h2 className="text-lg font-semibold text-on-surface font-heading">
               Your next form starts here
             </h2>
             <p className="my-3 text-sm text-on-surface-variant">
               Choose a template, customize it, then save your draft to preview
               it here.
             </p>
-            <Button asChild className="bg-[#3525cd] hover:bg-primary-container text-white shadow-xs">
+            <Button asChild className="bg-primary hover:bg-primary-container text-white shadow-xs">
               <Link to="/templates">Browse templates</Link>
             </Button>
           </section>
