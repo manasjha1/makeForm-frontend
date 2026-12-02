@@ -155,9 +155,9 @@ export default function FormCanvas({
         {form.fields.map((field, index) => (
           <div key={field.id}>
             {dropIndex === index && (
-              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-[#3525cd]">
-                <span className="size-2 rounded-full bg-[#3525cd]" />
-                <div className="h-0.5 flex-1 rounded-full bg-[#4f46e5]" />
+              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-primary">
+                <span className="size-2 rounded-full bg-primary" />
+                <div className="h-0.5 flex-1 rounded-full bg-primary-container" />
                 <span>Drop here</span>
               </div>
             )}
@@ -178,9 +178,9 @@ export default function FormCanvas({
         ))}
 
         {dropIndex === form.fields.length && form.fields.length > 0 && (
-          <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-[#3525cd]">
-            <span className="size-2 rounded-full bg-[#3525cd]" />
-            <div className="h-0.5 flex-1 rounded-full bg-[#4f46e5]" />
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-primary">
+            <span className="size-2 rounded-full bg-primary" />
+            <div className="h-0.5 flex-1 rounded-full bg-primary-container" />
             <span>Drop at end</span>
           </div>
         )}
