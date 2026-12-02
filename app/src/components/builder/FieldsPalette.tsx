@@ -102,7 +102,7 @@ export default function FieldsPalette({
             onClick={() => setView("fields")}
           >
             Fields
-            <span className="ml-1 rounded-full bg-[#e2dfff] px-1.5 py-0.5 text-[9px] font-bold text-[#3525cd]">
+            <span className="ml-1 rounded-full bg-primary-fixed px-1.5 py-0.5 text-[9px] font-bold text-primary">
               26
             </span>
           </button>
@@ -114,7 +114,7 @@ export default function FieldsPalette({
           >
             <Layers size={13} aria-hidden="true" />
             Layers
-            <span className="ml-0.5 rounded-full bg-[#edeeef] px-1.5 py-0.5 text-[9px] font-semibold text-[#464555]">
+            <span className="ml-0.5 rounded-full bg-surface-container px-1.5 py-0.5 text-[9px] font-semibold text-on-surface-variant">
               {formFields.length}
             </span>
           </button>
@@ -174,16 +174,16 @@ export default function FieldsPalette({
                     type="button"
                     aria-expanded={isExpanded}
                     onClick={() => toggleCategory(category)}
-                    className="flex w-full items-center justify-between px-2.5 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-[#464555] hover:bg-[#f2f2f6] hover:text-[#191c1d] rounded-t-lg transition-colors"
+                    className="flex w-full items-center justify-between px-2.5 py-2 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface rounded-t-lg transition-colors"
                   >
                     <span className="flex items-center gap-1.5">
                       <ChevronRight
                         size={13}
-                        className={`transition-transform duration-150 ${isExpanded ? "rotate-90 text-[#3525cd]" : "text-[#777587]"}`}
+                        className={`transition-transform duration-150 ${isExpanded ? "rotate-90 text-primary" : "text-outline"}`}
                       />
                       {category}
                     </span>
-                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#777587] border border-[#e1e3e4]">
+                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-outline border border-surface-container-highest">
                       {items.length}
                     </span>
                   </button>
@@ -195,7 +195,7 @@ export default function FieldsPalette({
                           key={type}
                           type="button"
                           title={description}
-                          className="studio-field-type-button active:scale-[0.99] hover:bg-[#f4f2ff] hover:text-[#3525cd]"
+                          className="studio-field-type-button active:scale-[0.99] hover:bg-primary-fixed/20 hover:text-primary"
                           draggable
                           onDragStart={(event) => {
                             event.dataTransfer.setData("application/makeform-type", type);
@@ -204,12 +204,12 @@ export default function FieldsPalette({
                           onClick={() => onAdd(type)}
                           aria-label={`Add ${label} field`}
                         >
-                          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#f5f4ff] text-[#3525cd]">
+                          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#f5f4ff] text-primary">
                             <Icon size={14} aria-hidden="true" />
                           </span>
                           <span className="studio-field-type-title">{label}</span>
                           <Plus
-                            className="studio-field-type-add text-[#3525cd]"
+                            className="studio-field-type-add text-primary"
                             size={14}
                             aria-hidden="true"
                           />
