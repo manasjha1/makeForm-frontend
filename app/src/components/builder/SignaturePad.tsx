@@ -91,26 +91,26 @@ export default function SignaturePad({
 
   return (
     <div
-      className={`rounded-xl border bg-[#f8f9fa] p-3 transition-all ${
+      className={`rounded-xl border bg-surface p-3 transition-all ${
         invalid
           ? "border-error bg-red-50/40"
-          : "border-[#e1e3e4] hover:border-outline-variant focus-within:border-primary-container"
+          : "border-surface-container-highest hover:border-outline-variant focus-within:border-primary-container"
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2 text-xs text-on-surface-variant">
         <span className="inline-flex items-center gap-1.5 font-medium">
-          <PenTool size={13} className="text-[#3525cd]" />
+          <PenTool size={13} className="text-primary" />
           Sign inside the pad below
         </span>
         <div className="flex items-center gap-2">
           {uploading ? (
-            <span className="inline-flex items-center gap-1 text-[#3525cd] font-semibold">
+            <span className="inline-flex items-center gap-1 text-primary font-semibold">
               <Loader2 size={12} className="animate-spin" />
               Saving...
             </span>
           ) : (
             capturedUrl && (
-              <span className="inline-flex items-center gap-1 text-[#00687a] font-semibold">
+              <span className="inline-flex items-center gap-1 text-secondary font-semibold">
                 <CheckCircle2 size={12} />
                 Captured
               </span>
@@ -120,7 +120,7 @@ export default function SignaturePad({
             type="button"
             onClick={clearPad}
             disabled={uploading || (!hasStroke && !capturedUrl)}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#e1e3e4] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#464555] hover:border-red-200 hover:bg-red-50 hover:text-error disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-surface-container-highest bg-white px-2.5 py-1 text-[11px] font-semibold text-on-surface-variant hover:border-red-200 hover:bg-red-50 hover:text-error disabled:opacity-40 cursor-pointer"
           >
             <Eraser size={12} />
             Clear
@@ -128,7 +128,7 @@ export default function SignaturePad({
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-lg border border-dashed border-[#c7c4d8] bg-white">
+      <div className="relative overflow-hidden rounded-lg border border-dashed border-outline-variant bg-white">
         {capturedUrl && !hasStrokeRef.current ? (
           <img
             src={capturedUrl}
@@ -150,7 +150,7 @@ export default function SignaturePad({
             className="block h-36 w-full touch-none cursor-crosshair bg-white"
           />
         )}
-        <div className="pointer-events-none absolute inset-x-4 bottom-4 border-b border-[#e1e3e4]" />
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 border-b border-surface-container-highest" />
       </div>
     </div>
   );
