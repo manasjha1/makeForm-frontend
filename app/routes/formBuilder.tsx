@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams, useNavigate, Link } from "react-router";
+import { useSearchParams, useNavigate, useBlocker, Link } from "react-router";
 import {
   CheckCircle2,
   LayoutGrid,
-  Eye,
   ArrowLeft,
   Share2,
   Copy,
@@ -12,6 +11,8 @@ import {
   RefreshCw,
   BarChart2,
   Play,
+  Save,
+  AlertCircle,
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
@@ -19,7 +20,6 @@ import TemplateGallery from "~/src/components/TemplateGallery";
 import FieldsPalette from "~/src/components/builder/FieldsPalette";
 import FormCanvas from "~/src/components/builder/FormCanvas";
 import FieldSettings from "~/src/components/builder/FieldSettings";
-import Header from "~/src/components/Headers";
 import StudioFooter from "~/src/components/builder/StudioFooter";
 import StudioPanelNav from "~/src/components/builder/StudioPanelNav";
 import { newField } from "~/src/components/builder/field-catalog";
@@ -31,7 +31,7 @@ import {
   type FormField,
   type FormTemplate,
 } from "~/src/lib/form-types";
-import { readDraft, saveDraft } from "~/src/lib/form-draft";
+import { readDraft, saveDraft, clearDraft } from "~/src/lib/form-draft";
 import { inspectFormLayout } from "~/src/lib/form-layout";
 import {
   duplicateField,
@@ -40,9 +40,14 @@ import {
   normalizeConditions,
   removeField,
 } from "~/src/lib/studio-model";
-import { saveAndPublishForm } from "~/src/services/forms";
+import {
+  fetchFormById,
+  isUnsavedTemplateId,
+  saveAndPublishForm,
+  saveFormDraft,
+  unpackBackendFormToTemplate,
+} from "~/src/services/forms";
 import "~/src/components/builder/builder.css";
-import { RippleButton } from "~/src/components/ripple-button";
 import { Button } from "~/src/components/ui/button";
 import {
   Tooltip,
@@ -65,64 +70,134 @@ export default function FormBuilder() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const templateId = params.get("template");
+  const savedFormId = params.get("id");
   const galleryRequested = params.get("view") === "templates";
+
   const [form, setForm] = useState<FormTemplate | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [preview, setPreview] = useState(false);
   const [gallery, setGallery] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [isLoadingRemote, setIsLoadingRemote] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [history, setHistory] = useState<FormTemplate[]>([]);
   const [future, setFuture] = useState<FormTemplate[]>([]);
   const [message, setMessage] = useState("");
 
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
   const [isPublishing, setIsPublishing] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [publicShareUrl, setPublicShareUrl] = useState<string>("");
-  const [publishedSlug, setPublishedSlug] = useState<string>("");
+
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      hasUnsavedChanges &&
+      currentLocation.pathname !== nextLocation.pathname
+  );
 
   const previewLayout = useMemo(
     () => (form ? inspectFormLayout(form.fields) : null),
-    [form],
+    [form]
   );
+
   useEffect(() => {
-    const draft = readDraft();
-    const template =
-      templateId === studioForm.id
-        ? studioForm
-        : templateId === blankForm.id
-          ? blankForm
-          : findTemplate(templateId);
-    const next = template
-      ? draft?.id === template.id
-        ? draft
-        : createForm(template)
-      : templateId
-        ? null
-        : (draft ?? createForm(studioForm));
-    setForm(next);
-    setSelectedId(next?.fields[0]?.id ?? null);
-    setGallery(!next || galleryRequested);
-    setPreview(false);
-    setHistory([]);
-    setFuture([]);
-    setMessage(
-      templateId && !next
-        ? "That template is unavailable. Choose one below."
-        : "",
-    );
-    if (next) setSaveError(!saveDraft(next));
-  }, [templateId]);
+    let active = true;
+
+    async function init() {
+      setLoadError(null);
+
+      if (savedFormId) {
+        const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+        if (!token) {
+          setLoadError("Please sign in to reopen and edit your saved forms.");
+          setForm(null);
+          return;
+        }
+        setIsLoadingRemote(true);
+        try {
+          const loaded = await fetchFormById(savedFormId);
+          if (!active) return;
+          setForm(loaded);
+          setSelectedId(loaded.fields[0]?.id ?? null);
+          setGallery(false);
+          setPreview(false);
+          setHistory([]);
+          setFuture([]);
+          setHasUnsavedChanges(false);
+          setMessage(`Loaded saved form "${loaded.title}".`);
+          setSaveError(!saveDraft(loaded));
+        } catch (err: any) {
+          if (!active) return;
+          setLoadError(
+            err?.message || "Unable to load the requested form. Verify ownership or sign in again."
+          );
+          setForm(null);
+        } finally {
+          if (active) setIsLoadingRemote(false);
+        }
+        return;
+      }
+
+      const draft = readDraft();
+      const template =
+        templateId === studioForm.id
+          ? studioForm
+          : templateId === blankForm.id
+            ? blankForm
+            : findTemplate(templateId);
+      const next = template
+        ? draft?.id === template.id
+          ? draft
+          : createForm(template)
+        : templateId
+          ? null
+          : draft ?? createForm(studioForm);
+
+      if (!active) return;
+      setForm(next);
+      setSelectedId(next?.fields[0]?.id ?? null);
+      setGallery(!next || galleryRequested);
+      setPreview(false);
+      setHistory([]);
+      setFuture([]);
+      setHasUnsavedChanges(false);
+      setMessage(
+        templateId && !next ? "That template is unavailable. Choose one below." : ""
+      );
+      if (next) setSaveError(!saveDraft(next));
+    }
+
+    init();
+    return () => {
+      active = false;
+    };
+  }, [templateId, savedFormId]);
+
   useEffect(() => {
     if (galleryRequested) setGallery(true);
   }, [galleryRequested]);
+
+  useEffect(() => {
+    if (!hasUnsavedChanges) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [hasUnsavedChanges]);
+
   const change = (next: FormTemplate) => {
     if (form) setHistory((current) => [...current.slice(-29), form]);
     setFuture([]);
     const normalized = normalizeConditions(next);
     setForm(normalized);
+    setHasUnsavedChanges(true);
     setSaveError(!saveDraft(normalized));
     setMessage("");
   };
+
   const add = (type: FieldType, index = form?.fields.length ?? 0) => {
     if (!form) return;
     const field = newField(type);
@@ -130,11 +205,13 @@ export default function FormBuilder() {
     fields.splice(index, 0, field);
     change({ ...form, fields });
     setSelectedId(field.id);
-    setMessage(`Added ${field.label} field.`);
+    setMessage(`Added ${field.label} element.`);
   };
+
   const updateField = (patch: Partial<FormField>) => {
     if (form && selectedId) change(updateFormField(form, selectedId, patch));
   };
+
   const showPreview = () => {
     if (form) {
       setSaveError(!saveDraft(form));
@@ -143,6 +220,7 @@ export default function FormBuilder() {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   };
+
   const undo = () => {
     const previous = history.at(-1);
     if (!previous) return;
@@ -152,11 +230,13 @@ export default function FormBuilder() {
     setSelectedId((current) =>
       previous.fields.some((field) => field.id === current)
         ? current
-        : (previous.fields[0]?.id ?? null),
+        : previous.fields[0]?.id ?? null
     );
+    setHasUnsavedChanges(true);
     setSaveError(!saveDraft(previous));
     setMessage("Last edit undone.");
   };
+
   const redo = () => {
     const next = future.at(-1);
     if (!next || !form) return;
@@ -166,33 +246,69 @@ export default function FormBuilder() {
     setSelectedId((current) =>
       next.fields.some((field) => field.id === current)
         ? current
-        : (next.fields[0]?.id ?? null),
+        : next.fields[0]?.id ?? null
     );
+    setHasUnsavedChanges(true);
     setSaveError(!saveDraft(next));
     setMessage("Edit reapplied.");
+  };
+
+  const handleSaveDraft = async () => {
+    if (!form) return;
+    const token = localStorage.getItem("token");
+    if (!token) {
+      toast.error("Please sign in to save your draft to your account!");
+      setTimeout(() => navigate("/sign-in"), 1100);
+      return;
+    }
+
+    setIsSavingDraft(true);
+    try {
+      const savedBackend = await saveFormDraft(form);
+      const updated = unpackBackendFormToTemplate(savedBackend);
+      setForm(updated);
+      setSelectedId((curr) =>
+        updated.fields.some((f) => f.id === curr) ? curr : updated.fields[0]?.id ?? null
+      );
+      setHasUnsavedChanges(false);
+      clearDraft();
+      setSaveError(false);
+      setParams({ id: updated.id }, { replace: true });
+      setMessage("Draft saved to your account.");
+      toast.success("Form draft saved!");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to save draft.");
+    } finally {
+      setIsSavingDraft(false);
+    }
   };
 
   const handlePublishAndShare = async () => {
     if (!form) return;
     const token = localStorage.getItem("token");
     if (!token) {
-      toast.error(
-        "Please sign in to publish and generate a permanent public link!",
-      );
+      toast.error("Please sign in to publish and generate a permanent public link!");
       setTimeout(() => navigate("/sign-in"), 1200);
       return;
     }
 
     if (form.fields.length === 0) {
-      toast.error(
-        "Please add at least one field before generating a public link.",
-      );
+      toast.error("Please add at least one element before generating a public link.");
       return;
     }
 
     setIsPublishing(true);
     try {
       const result = await saveAndPublishForm(form);
+      const updated = unpackBackendFormToTemplate(result);
+      setForm(updated);
+      setSelectedId((curr) =>
+        updated.fields.some((f) => f.id === curr) ? curr : updated.fields[0]?.id ?? null
+      );
+      setHasUnsavedChanges(false);
+      clearDraft();
+      setParams({ id: updated.id }, { replace: true });
+
       const slug =
         result?.slug ||
         (form.id ? form.id.replace(/[^a-z0-9]+/g, "-") : "form");
@@ -201,10 +317,7 @@ export default function FormBuilder() {
       if (!adminId) {
         try {
           const raw = localStorage.getItem("user");
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            adminId = parsed.id;
-          }
+          if (raw) adminId = JSON.parse(raw).id;
         } catch {
           // ignore
         }
@@ -214,16 +327,13 @@ export default function FormBuilder() {
         ? `${window.location.origin}/form/${adminId}/${slug}`
         : `${window.location.origin}/form/${slug}`;
 
-      setPublishedSlug(slug);
       setPublicShareUrl(url);
       setShareModalOpen(true);
-      toast.success(
-        "Form published with your Admin ID! Public share link generated.",
-      );
+      setMessage("Form published.");
+      toast.success("Form published with your Admin ID! Public share link generated.");
     } catch (err: any) {
       toast.error(
-        err?.message ||
-        "Failed to publish form. Please check your backend connection.",
+        err?.message || "Failed to publish form. Please check your backend connection."
       );
     } finally {
       setIsPublishing(false);
@@ -235,6 +345,7 @@ export default function FormBuilder() {
     navigator.clipboard.writeText(publicShareUrl);
     toast.success("Public link copied to clipboard!");
   };
+
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
       const target = event.target;
@@ -244,8 +355,7 @@ export default function FormBuilder() {
         !(event.ctrlKey || event.metaKey) ||
         event.altKey ||
         (target instanceof HTMLElement &&
-          (target.isContentEditable ||
-            target.closest("input, textarea, select")))
+          (target.isContentEditable || target.closest("input, textarea, select")))
       )
         return;
       const key = event.key.toLowerCase();
@@ -261,17 +371,30 @@ export default function FormBuilder() {
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [form, history, future, preview, gallery]);
+
+  const isPersisted = form ? !isUnsavedTemplateId(form.id) : false;
+
   return (
     <div className="studio">
       <Toaster position="top-right" />
       <div className="studio-status border-b border-border">
         <span role="status" className="flex items-center gap-2 text-sm">
-          <CheckCircle2 size={16} />
+          {hasUnsavedChanges ? (
+            <AlertCircle size={16} className="text-amber-600" />
+          ) : (
+            <CheckCircle2 size={16} className="text-[#00687a]" />
+          )}
           {message ||
-            (saveError ? "Draft not saved" : "Draft saved in this browser tab")}
+            (hasUnsavedChanges
+              ? "Unsaved edits (click Save Draft to persist)"
+              : isPersisted
+                ? `Synced (${form?.status || "DRAFT"})`
+                : saveError
+                  ? "Draft not saved"
+                  : "Local starter draft")}
         </span>
         <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
-          {form?.title} ({form?.category}){" "}
+          {form?.title} {form?.category ? `(${form.category})` : ""}
         </span>
         <div className="studio-actions">
           <TooltipProvider>
@@ -304,9 +427,25 @@ export default function FormBuilder() {
               <TooltipContent side="bottom">Preview form</TooltipContent>
             </Tooltip>
           </TooltipProvider>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="studio-button border-[#c7c4d8] bg-white text-[#191c1d] hover:bg-[#f3f4f5] text-sm inline-flex font-semibold gap-1.5"
+            disabled={!form || isSavingDraft || isPublishing}
+            onClick={handleSaveDraft}
+          >
+            {isSavingDraft ? (
+              <RefreshCw size={13} className="animate-spin" />
+            ) : (
+              <Save size={13} />
+            )}
+            Save Draft
+          </Button>
+
           <Button
             className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
-            disabled={!form || isPublishing}
+            disabled={!form || isPublishing || isSavingDraft}
             onClick={handlePublishAndShare}
           >
             {isPublishing ? (
@@ -318,13 +457,33 @@ export default function FormBuilder() {
           </Button>
         </div>
       </div>
+
       {saveError && (
         <p role="alert" className="bg-red-50 px-6 py-3 text-sm text-red-800">
-          Your browser could not save this draft. Keep this page open to
-          preserve your current edits.
+          Your browser could not save this local recovery draft. Use Save Draft to persist to your account.
         </p>
       )}
-      {gallery ? (
+
+      {isLoadingRemote ? (
+        <main className="studio-empty" role="status">
+          <RefreshCw size={24} className="mx-auto mb-3 animate-spin text-[#3525cd]" />
+          Loading saved form configuration…
+        </main>
+      ) : loadError ? (
+        <main className="mx-auto max-w-lg px-6 py-16 text-center">
+          <AlertCircle size={36} className="mx-auto mb-3 text-[#ba1a1a]" />
+          <h2 className="text-lg font-bold text-[#191c1d]">Could not open form</h2>
+          <p className="mt-2 text-sm text-[#464555]">{loadError}</p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Button asChild variant="outline">
+              <Link to="/dashboard">Back to Dashboard</Link>
+            </Button>
+            <Button asChild className="bg-[#3525cd] text-white">
+              <Link to="/form-builder">Start New Form</Link>
+            </Button>
+          </div>
+        </main>
+      ) : gallery ? (
         <main className="mx-auto max-w-6xl px-5 py-8">
           {form && (
             <button
@@ -376,9 +535,7 @@ export default function FormBuilder() {
         </main>
       ) : preview ? (
         <main className="studio-preview">
-          <div
-            className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}
-          >
+          <div className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}>
             <div className="flex w-full flex-wrap items-center justify-between gap-3">
               <button
                 className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
@@ -390,14 +547,11 @@ export default function FormBuilder() {
               <div className="flex items-center gap-2">
                 {previewLayout && (
                   <span className="studio-badge">
-                    {previewLayout.badgeLabel} &bull;{" "}
-                    {previewLayout.fieldsCount}{" "}
+                    {previewLayout.badgeLabel} &bull; {previewLayout.fieldsCount}{" "}
                     {previewLayout.fieldsCount === 1 ? "field" : "fields"}
                   </span>
                 )}
-                <span className="studio-muted text-xs">
-                  Test your form before sharing
-                </span>
+                <span className="studio-muted text-xs">Test your form before sharing</span>
               </div>
             </div>
           </div>
@@ -438,22 +592,47 @@ export default function FormBuilder() {
               change(next);
               if (selectedId === id)
                 setSelectedId(
-                  next.fields[Math.min(index, next.fields.length - 1)]?.id ??
-                  null,
+                  next.fields[Math.min(index, next.fields.length - 1)]?.id ?? null
                 );
-              setMessage("Field removed. Use Undo to restore it.");
+              setMessage("Element removed. Use Undo to restore it.");
             }}
           />
           <FieldSettings
             key={selectedId}
             field={form.fields.find((field) => field.id === selectedId)}
             fields={form.fields}
+            formId={form.id}
             onChange={updateField}
           />
         </div>
       )}
 
-      {/* Share Modal Dialog */}
+      {blocker.state === "blocked" && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-[#e1e3e4] bg-white p-6 shadow-xl">
+            <h3 className="text-lg font-bold text-[#191c1d]">Unsaved Form Changes</h3>
+            <p className="mt-2 text-sm text-[#464555]">
+              You have unsaved edits in Form Studio. Are you sure you want to leave without saving?
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <Button variant="outline" onClick={() => blocker.reset?.()}>
+                Stay in Studio
+              </Button>
+              <Button
+                className="bg-[#ba1a1a] text-white hover:bg-[#93000a]"
+                onClick={() => blocker.proceed?.()}
+              >
+                Leave Without Saving
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {shareModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
           <div className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-[0_25px_50px_-12px_rgba(25,28,29,0.25)] border border-[#e1e3e4]">
@@ -478,9 +657,8 @@ export default function FormBuilder() {
               Your Form is Live &amp; Ready to Share!
             </h3>
             <p className="mt-1 text-xs text-on-surface-variant">
-              Published with your unique Admin ID. Anyone with this link will
-              navigate exclusively to your form, preventing any other admin or
-              candidate overlap.
+              Published with your unique Admin ID. Anyone with this link will navigate exclusively
+              to your form, preventing any other admin or candidate overlap.
             </p>
 
             <div className="mt-5 space-y-3">
