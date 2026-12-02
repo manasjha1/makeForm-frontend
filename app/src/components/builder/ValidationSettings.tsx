@@ -131,7 +131,7 @@ export default function ValidationSettings({ field, onChange }: SettingsProps) {
       )}
 
       {type === "phone" && (
-        <div className="space-y-2 rounded-lg border border-[#e1e3e4] bg-[#f8f9fa] p-3">
+        <div className="space-y-2 rounded-lg border border-surface-container-highest bg-surface p-3">
           <span className="studio-label">Allowed Countries</span>
           <p className="studio-muted">
             Leave all unchecked to accept any valid international E.164 country code.
@@ -140,7 +140,7 @@ export default function ValidationSettings({ field, onChange }: SettingsProps) {
             {PHONE_COUNTRIES.map((c) => {
               const checked = allowedCountries.includes(c.code);
               return (
-                <label key={c.code} className="flex items-center gap-2 text-xs text-[#191c1d]">
+                <label key={c.code} className="flex items-center gap-2 text-xs text-on-surface">
                   <input
                     type="checkbox"
                     checked={checked}
