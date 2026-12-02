@@ -79,12 +79,12 @@ export default function AccountDetails({
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant="ghost"
-                        className="h-auto min-w-0 gap-2 px-2 py-1 text-[#191c1d] hover:bg-primary-fixed/40 rounded-lg transition-colors"
+                        className="h-auto min-w-0 gap-2 px-2 py-1 text-on-surface hover:bg-primary-fixed/40 rounded-lg transition-colors"
                         aria-label={`Open profile menu for ${profile.name}`}
                     >
                         <UserRound
                             aria-hidden="true"
-                            className="size-8 shrink-0 rounded-full bg-primary-fixed p-1.5 text-[#3525cd]"
+                            className="size-8 shrink-0 rounded-full bg-primary-fixed p-1.5 text-primary"
                         />
                         <span className="max-w-40 truncate text-sm font-semibold capitalize">
                             {profile.name}
@@ -99,10 +99,10 @@ export default function AccountDetails({
                         <div className="flex items-center justify-between gap-2">
                             <UserRound
                                 aria-hidden="true"
-                                className="size-8 shrink-0 rounded-full bg-primary-fixed p-1.5 text-[#3525cd]"
+                                className="size-8 shrink-0 rounded-full bg-primary-fixed p-1.5 text-primary"
                             />
                             <div className="flex-1 items-center">
-                                <p className="wrap-break-word text-sm font-semibold text-[#191c1d] capitalize">
+                                <p className="wrap-break-word text-sm font-semibold text-on-surface capitalize">
                                     {profile.name}
                                 </p>
                                 <p className="break-all text-xs font-normal text-on-surface-variant">
@@ -123,7 +123,7 @@ export default function AccountDetails({
                         >
                             <LayoutDashboard
                                 aria-hidden="true"
-                                className="size-4 text-[#3525cd]"
+                                className="size-4 text-primary"
                             />
                             Admin Dashboard
                         </Link>
@@ -151,7 +151,7 @@ export default function AccountDetails({
             <Link to="/create-account" onClick={onNavigate}>
 
                 <RippleButton
-                    className="rounded-lg bg-gray-900 hover:bg-[#3525cd] font-medium text-white text-sm shadow-xs transition-all"
+                    className="rounded-lg bg-gray-900 hover:bg-primary font-medium text-white text-sm shadow-xs transition-all"
                 >
                     Start for free
                 </RippleButton>
