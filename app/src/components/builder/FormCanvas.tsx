@@ -4,6 +4,7 @@ import type { FieldType, FormTemplate } from "../../lib/form-types";
 import FieldCard from "./FieldCard";
 import { fieldCatalog } from "./field-catalog";
 import { dropTargetIndex } from "../../lib/studio-model";
+import { isContentType, normalizeFrontendType } from "../../lib/field-registry";
 
 type Props = {
   form: FormTemplate;
@@ -15,6 +16,7 @@ type Props = {
   onDuplicate: (id: string) => void;
   onDelete: (id: string) => void;
 };
+
 export default function FormCanvas({
   form,
   selectedId,
@@ -27,6 +29,7 @@ export default function FormCanvas({
 }: Props) {
   const [editingHeader, setEditingHeader] = useState(false);
   const [dropIndex, setDropIndex] = useState<number | null>(null);
+
   useEffect(() => {
     const clear = () => setDropIndex(null);
     window.addEventListener("dragend", clear);
@@ -36,29 +39,37 @@ export default function FormCanvas({
       window.removeEventListener("drop", clear);
     };
   }, []);
+
   const dragOver = (event: React.DragEvent, index: number) => {
     if (
       !event.dataTransfer.types.some(
         (type) =>
           type === "application/makeform-type" ||
-          type === "application/makeform-id",
+          type === "application/makeform-id"
       )
-    )
+    ) {
       return;
+    }
     event.preventDefault();
     setDropIndex(index);
   };
+
   const drop = (event: React.DragEvent, index: number) => {
     event.preventDefault();
     event.stopPropagation();
     setDropIndex(null);
-    const type = event.dataTransfer.getData(
-      "application/makeform-type",
-    ) as FieldType;
+    const rawType = event.dataTransfer.getData("application/makeform-type") as FieldType;
+    const normalized = rawType ? normalizeFrontendType(rawType) : null;
     const id = event.dataTransfer.getData("application/makeform-id");
-    if (fieldCatalog.some((field) => field.type === type)) onAdd(type, index);
-    else if (id) onMove(id, dropTargetIndex(form.fields, id, index));
+    if (normalized && fieldCatalog.some((field) => field.type === normalized)) {
+      onAdd(normalized, index);
+    } else if (id) {
+      onMove(id, dropTargetIndex(form.fields, id, index));
+    }
   };
+
+  const inputFieldsCount = form.fields.filter((f) => !isContentType(f.type)).length;
+
   return (
     <main
       id="studio-canvas"
@@ -76,7 +87,9 @@ export default function FormCanvas({
             <span className="studio-eyebrow text-xs">
               Form header{" "}
               <span className="ml-2 text-gray-500 text-xs">
-                {form.fields.length} Fields
+                {inputFieldsCount} Input {inputFieldsCount === 1 ? "Field" : "Fields"}
+                {form.fields.length > inputFieldsCount &&
+                  ` · ${form.fields.length - inputFieldsCount} Layout`}
               </span>
             </span>
             <div className="flex items-center gap-2">
@@ -138,22 +151,40 @@ export default function FormCanvas({
             </>
           )}
         </section>
+
         {form.fields.map((field, index) => (
-          <FieldCard
-            key={field.id}
-            field={field}
-            index={index}
-            count={form.fields.length}
-            selected={field.id === selectedId}
-            dropTarget={dropIndex === index}
-            onSelect={() => onSelect(field.id)}
-            onMove={(target) => onMove(field.id, target)}
-            onDuplicate={() => onDuplicate(field.id)}
-            onDelete={() => onDelete(field.id)}
-            onDragOver={(event) => dragOver(event, index)}
-            onDrop={(event) => drop(event, index)}
-          />
+          <div key={field.id}>
+            {dropIndex === index && (
+              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-[#3525cd]">
+                <span className="size-2 rounded-full bg-[#3525cd]" />
+                <div className="h-0.5 flex-1 rounded-full bg-[#4f46e5]" />
+                <span>Drop here</span>
+              </div>
+            )}
+            <FieldCard
+              field={field}
+              index={index}
+              count={form.fields.length}
+              selected={field.id === selectedId}
+              dropTarget={dropIndex === index}
+              onSelect={() => onSelect(field.id)}
+              onMove={(target) => onMove(field.id, target)}
+              onDuplicate={() => onDuplicate(field.id)}
+              onDelete={() => onDelete(field.id)}
+              onDragOver={(event) => dragOver(event, index)}
+              onDrop={(event) => drop(event, index)}
+            />
+          </div>
         ))}
+
+        {dropIndex === form.fields.length && form.fields.length > 0 && (
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-[#3525cd]">
+            <span className="size-2 rounded-full bg-[#3525cd]" />
+            <div className="h-0.5 flex-1 rounded-full bg-[#4f46e5]" />
+            <span>Drop at end</span>
+          </div>
+        )}
+
         <div
           className="studio-quick-add"
           onDragOver={(event) => dragOver(event, form.fields.length)}
@@ -169,15 +200,13 @@ export default function FormCanvas({
               <Plus size={24} className="mx-auto mb-3 text-indigo-600" />
               <h2 className="mb-2 font-semibold">Your form starts here</h2>
               <p className="studio-muted mb-4">
-                Drag a field here, or choose one from the palette.
+                Drag an element here, or choose one from the palette.
               </p>
             </>
           )}
           <span className="studio-muted">Quick Add Field:</span>
           <div className="studio-actions">
-            {(
-              ["text", "email", "select", "date", "textarea"] as FieldType[]
-            ).map((type) => (
+            {(["text", "email", "select", "date", "textarea"] as FieldType[]).map((type) => (
               <button
                 className="studio-button"
                 key={type}
