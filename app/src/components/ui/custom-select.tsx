@@ -71,17 +71,17 @@ export default function CustomSelect({
         aria-expanded={isOpen}
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
-        className={`flex w-full min-h-12 items-center justify-between gap-2 rounded-xl border bg-[#f8f9fa] px-4 py-3 text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
+        className={`flex w-full min-h-12 items-center justify-between gap-2 rounded-xl border bg-surface px-4 py-3 text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
           isOpen
             ? "border-primary-container bg-white ring-3 ring-primary-container/20 shadow-xs"
             : error
               ? "border-error focus:ring-error/20"
-              : "border-[#e1e3e4] hover:border-outline-variant focus:border-primary-container focus:ring-primary-container/20"
+              : "border-surface-container-highest hover:border-outline-variant focus:border-primary-container focus:ring-primary-container/20"
         } ${disabled ? "cursor-not-allowed opacity-60 bg-gray-100" : "cursor-pointer"}`}
       >
         <span
           className={`truncate font-normal ${
-            selectedDisplay ? "text-[#191c1d] font-medium" : "text-gray-400"
+            selectedDisplay ? "text-on-surface font-medium" : "text-gray-400"
           }`}
         >
           {selectedDisplay || placeholder}
@@ -98,7 +98,7 @@ export default function CustomSelect({
         <div
           role="listbox"
           tabIndex={-1}
-          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 w-full min-w-45 overflow-y-auto rounded-xl border border-[#e1e3e4] bg-white p-1.5 shadow-[0_10px_25px_-5px_rgba(25,28,29,0.1),0_4px_10px_-3px_rgba(25,28,29,0.05)] ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95 duration-150"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 w-full min-w-45 overflow-y-auto rounded-xl border border-surface-container-highest bg-white p-1.5 shadow-[0_10px_25px_-5px_rgba(25,28,29,0.1),0_4px_10px_-3px_rgba(25,28,29,0.05)] ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95 duration-150"
         >
           <button
             type="button"
@@ -108,11 +108,11 @@ export default function CustomSelect({
             className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
               !value
                 ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold"
-                : "text-gray-400 hover:bg-[#f8f9fa] hover:text-gray-700"
+                : "text-gray-400 hover:bg-surface hover:text-gray-700"
             }`}
           >
             <span className="italic">{placeholder}</span>
-            {!value && <Check size={14} className="text-[#3525cd]" />}
+            {!value && <Check size={14} className="text-primary" />}
           </button>
 
           {options.length > 0 && <div className="my-1 border-t border-gray-100" />}
@@ -131,12 +131,12 @@ export default function CustomSelect({
                 className={`group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-all ${
                   isSelected
                     ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold shadow-2xs"
-                    : "text-[#191c1d] hover:bg-primary-fixed/25 hover:text-on-primary-fixed"
+                    : "text-on-surface hover:bg-primary-fixed/25 hover:text-on-primary-fixed"
                 }`}
               >
                 <span className="truncate">{optLabel}</span>
                 {isSelected && (
-                  <Check size={16} className="shrink-0 text-[#3525cd] animate-in zoom-in-50" />
+                  <Check size={16} className="shrink-0 text-primary animate-in zoom-in-50" />
                 )}
               </button>
             );
