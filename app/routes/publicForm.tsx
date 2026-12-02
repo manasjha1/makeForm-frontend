@@ -374,7 +374,7 @@ export default function PublicForm() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8f9fb] text-[#191c1d] flex flex-col justify-between overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8f9fb] text-on-surface flex flex-col justify-between overflow-hidden">
       <div className="pointer-events-none absolute -top-48 -right-48 size-130 rounded-full bg-primary-fixed/40 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-48 -left-48 size-130 rounded-full bg-[#edeaff]/50 blur-3xl" aria-hidden="true" />
       <svg className="pointer-events-none absolute inset-0 size-full stroke-outline-variant/25" aria-hidden="true" fill="none">
@@ -383,22 +383,22 @@ export default function PublicForm() {
 
       <Toaster position="top-right" />
 
-      <header className="relative z-10 w-full border-b border-[#e1e3e4] bg-white/90 backdrop-blur-xs px-4 py-3 shadow-[0_1px_3px_0_rgba(25,28,29,0.04)]">
+      <header className="relative z-10 w-full border-b border-surface-container-highest bg-white/90 backdrop-blur-xs px-4 py-3 shadow-sm">
         <div className={layout.brandBarClass}>
           <Link to="/" className="flex items-center gap-2" aria-label="makeForm home">
             <img className="h-10 w-28 object-contain" src={makeFormLogo} alt="makeForm" />
           </Link>
           <div className="flex items-center gap-2">
             {form?.user?.name && (
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-0.5 text-xs text-on-surface-variant border border-[#e1e3e4]">
-                Admin: <strong className="font-semibold text-[#191c1d]">{form.user.name}</strong>
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-0.5 text-xs text-on-surface-variant border border-surface-container-highest">
+                Admin: <strong className="font-semibold text-on-surface">{form.user.name}</strong>
               </span>
             )}
-            <span className="rounded-full bg-primary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-primary-fixed border border-[#c3c0ff]">
+            <span className="rounded-full bg-primary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-primary-fixed border border-primary-fixed-dim">
               Verified Form
             </span>
             {form && (
-              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-surface-container-high px-2 py-0.5 text-[11px] font-medium text-on-surface-variant border border-[#e1e3e4]">
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-surface-container-high px-2 py-0.5 text-[11px] font-medium text-on-surface-variant border border-surface-container-highest">
                 {layout.badgeLabel}
               </span>
             )}
@@ -408,40 +408,40 @@ export default function PublicForm() {
 
       <main className={`relative z-10 ${layout.containerClass} px-4 py-8 sm:py-12 flex-1`}>
         {isLoading ? (
-          <Card className="mx-auto max-w-2xl border-[#e1e3e4] bg-white p-12 text-center shadow-[0_4px_6px_-1px_rgba(25,28,29,0.05),0_2px_4px_-2px_rgba(25,28,29,0.04)] rounded-xl">
-            <RefreshCw className="mx-auto size-8 text-[#3525cd] animate-spin mb-3" />
-            <h2 className="text-lg font-bold text-[#191c1d] font-heading">Loading form...</h2>
+          <Card className="mx-auto max-w-2xl border-surface-container-highest bg-white p-12 text-center shadow-DEFAULT rounded-xl">
+            <RefreshCw className="mx-auto size-8 text-primary animate-spin mb-3" />
+            <h2 className="text-lg font-bold text-on-surface font-heading">Loading form...</h2>
             <p className="text-xs text-on-surface-variant mt-1">Please wait while the form is loaded.</p>
           </Card>
         ) : error ? (
-          <Card className="mx-auto max-w-2xl border-[#e1e3e4] bg-white p-8 text-center shadow-[0_4px_6px_-1px_rgba(25,28,29,0.05),0_2px_4px_-2px_rgba(25,28,29,0.04)] rounded-xl">
+          <Card className="mx-auto max-w-2xl border-surface-container-highest bg-white p-8 text-center shadow-DEFAULT rounded-xl">
             <AlertCircle className="mx-auto size-12 text-error mb-3" />
-            <h2 className="text-xl font-bold text-[#191c1d] font-heading">Form Unavailable</h2>
+            <h2 className="text-xl font-bold text-on-surface font-heading">Form Unavailable</h2>
             <p className="mt-2 text-sm text-on-surface-variant max-w-md mx-auto">{error}</p>
             <div className="mt-6">
-              <Button asChild variant="outline" className="border-[#e1e3e4] hover:bg-surface-container-low">
+              <Button asChild variant="outline" className="border-surface-container-highest hover:bg-surface-container-low">
                 <Link to="/">Back to makeForm</Link>
               </Button>
             </div>
           </Card>
         ) : isSubmitted ? (
-          <Card className="mx-auto max-w-2xl border-[#e1e3e4] bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden rounded-2xl animate-in fade-in zoom-in-95 duration-300">
+          <Card className="mx-auto max-w-2xl border-surface-container-highest bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden rounded-2xl animate-in fade-in zoom-in-95 duration-300">
             <div className="h-2 bg-linear-to-r from-primary-container to-[#06b6d4]" />
             <CardHeader className="text-center pt-8 pb-4">
-              <div className="mx-auto mb-3 flex size-16 items-center justify-center rounded-full bg-primary-fixed text-[#3525cd] ring-8 ring-primary-fixed/50">
+              <div className="mx-auto mb-3 flex size-16 items-center justify-center rounded-full bg-primary-fixed text-primary ring-8 ring-primary-fixed/50">
                 <CheckCircle2 className="size-10" />
               </div>
-              <CardTitle className="text-2xl font-black text-[#191c1d] font-heading">
+              <CardTitle className="text-2xl font-black text-on-surface font-heading">
                 Response Submitted!
               </CardTitle>
               <CardDescription className="text-sm text-on-surface-variant max-w-md mx-auto mt-2">
-                Thank you! Your submission for <strong className="text-[#191c1d]">{form?.title}</strong> has been successfully received and recorded.
+                Thank you! Your submission for <strong className="text-on-surface">{form?.title}</strong> has been successfully received and recorded.
               </CardDescription>
             </CardHeader>
 
             <CardContent className="px-6 sm:px-8 space-y-6">
-              <div className="rounded-xl border border-[#c3c0ff] bg-primary-fixed/40 p-4 text-xs text-on-primary-fixed flex items-start gap-3">
-                <Mail className="size-5 shrink-0 text-[#3525cd] mt-0.5" />
+              <div className="rounded-xl border border-primary-fixed-dim bg-primary-fixed/40 p-4 text-xs text-on-primary-fixed flex items-start gap-3">
+                <Mail className="size-5 shrink-0 text-primary mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-semibold text-on-tertiary-fixed">Email Confirmation Sent</p>
                   <p className="text-on-primary-fixed leading-relaxed">
@@ -452,14 +452,14 @@ export default function PublicForm() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] p-4 text-xs space-y-2.5">
+              <div className="rounded-xl border border-surface-container-highest bg-surface p-4 text-xs space-y-2.5">
                 <p className="font-bold uppercase tracking-wider text-on-surface-variant text-[11px]">
                   Submitted Answers Summary
                 </p>
-                <div className="divide-y divide-[#e1e3e4]">
+                <div className="divide-y divide-surface-container-highest">
                   {submittedAnswers.map((item, idx) => (
                     <div key={idx} className="py-2 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
-                      <span className="font-semibold text-[#191c1d] sm:w-1/2">{item.label}</span>
+                      <span className="font-semibold text-on-surface sm:w-1/2">{item.label}</span>
                       <span className="text-on-surface-variant font-mono sm:w-1/2 sm:text-right wrap-break-word">
                         {formatSummaryAnswer(item.value)}
                       </span>
@@ -472,13 +472,13 @@ export default function PublicForm() {
                 <Button
                   onClick={handleResetForm}
                   variant="outline"
-                  className="w-full sm:w-auto border-[#e1e3e4] hover:bg-surface-container-low text-[#191c1d]"
+                  className="w-full sm:w-auto border-surface-container-highest hover:bg-surface-container-low text-on-surface"
                 >
                   Submit another response
                 </Button>
                 <Button
                   asChild
-                  className="w-full sm:w-auto bg-[#3525cd] hover:bg-primary-container text-white shadow-sm"
+                  className="w-full sm:w-auto bg-primary hover:bg-primary-container text-white shadow-sm"
                 >
                   <Link to="/">Create your own form on makeForm</Link>
                 </Button>
@@ -486,19 +486,19 @@ export default function PublicForm() {
             </CardContent>
           </Card>
         ) : (
-          <Card className={`border border-[#e1e3e4] bg-white shadow-[0_25px_60px_-15px_rgba(53,37,205,0.08),0_8px_20px_-6px_rgba(25,28,29,0.04)] overflow-hidden rounded-3xl ${layout.cardClass}`}>
-            <div className="border-b border-[#e1e3e4] bg-white px-6 py-6 sm:px-8 sm:py-7">
+          <Card className={`border border-surface-container-highest bg-white shadow-modal overflow-hidden rounded-3xl ${layout.cardClass}`}>
+            <div className="border-b border-surface-container-highest bg-white px-6 py-6 sm:px-8 sm:py-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed/70 border border-[#c3c0ff] text-[#3525cd] shadow-2xs">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed/70 border border-primary-fixed-dim text-primary shadow-2xs">
                     <SlidersHorizontal className="size-6" />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h1 className="font-heading text-xl font-bold tracking-tight text-[#191c1d] sm:text-2xl">
+                      <h1 className="font-heading text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
                         {form?.title}
                       </h1>
-                      <span className="rounded-full border border-[#c3c0ff] bg-primary-fixed/40 px-2.5 py-0.5 text-[11px] font-semibold text-[#3525cd]">
+                      <span className="rounded-full border border-primary-fixed-dim bg-primary-fixed/40 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
                         {layout.badgeLabel} &bull; {layout.fieldsCount}{" "}
                         {layout.fieldsCount === 1 ? "field" : "fields"}
                       </span>
@@ -512,7 +512,7 @@ export default function PublicForm() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-primary-fixed px-3 py-1 text-xs font-semibold text-on-primary-fixed border border-[#c3c0ff]">
+                  <span className="rounded-full bg-primary-fixed px-3 py-1 text-xs font-semibold text-on-primary-fixed border border-primary-fixed-dim">
                     Verified Form
                   </span>
                 </div>
@@ -561,11 +561,11 @@ export default function PublicForm() {
                   );
                 })}
 
-                <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-[#e1e3e4] sm:flex-row sm:items-center sm:gap-4">
+                <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-surface-container-highest sm:flex-row sm:items-center sm:gap-4">
                   <Button
                     type="submit"
                     disabled={isSubmitting || hasActiveUpload}
-                    className="rounded-xl bg-linear-to-r from-[#3525cd] to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
+                    className="rounded-xl bg-linear-to-r from-primary to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
                   >
                     {isSubmitting ? (
                       <>
@@ -584,7 +584,7 @@ export default function PublicForm() {
                     variant="outline"
                     disabled={isSubmitting || !isFormDirty || hasActiveUpload}
                     onClick={() => setIsResetModalOpen(true)}
-                    className="rounded-xl border border-[#e1e3e4] bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
+                    className="rounded-xl border border-surface-container-highest bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
                   >
                     <Trash2 className="size-4" />
                     Clear form
@@ -602,13 +602,13 @@ export default function PublicForm() {
             aria-labelledby="reset-modal-title"
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
           >
-            <div className="w-full max-w-md rounded-2xl border border-[#e1e3e4] bg-white p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
+            <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-white p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
               <div className="flex items-start gap-3.5">
                 <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-red-50 text-error border border-red-100">
                   <RotateCcw className="size-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 id="reset-modal-title" className="text-lg font-bold text-[#191c1d] font-heading">
+                  <h3 id="reset-modal-title" className="text-lg font-bold text-on-surface font-heading">
                     Reset Form?
                   </h3>
                   <p className="mt-1.5 text-sm text-on-surface-variant leading-relaxed">
@@ -621,7 +621,7 @@ export default function PublicForm() {
                   type="button"
                   variant="outline"
                   onClick={() => setIsResetModalOpen(false)}
-                  className="w-full sm:w-auto border-[#e1e3e4] text-[#191c1d] hover:bg-surface-container-low font-medium"
+                  className="w-full sm:w-auto border-surface-container-highest text-on-surface hover:bg-surface-container-low font-medium"
                 >
                   Cancel
                 </Button>
@@ -632,7 +632,7 @@ export default function PublicForm() {
                     setIsResetModalOpen(false);
                     toast.success("All filled inputs have been reset.");
                   }}
-                  className="w-full sm:w-auto bg-error text-white hover:bg-on-error-container shadow-xs font-semibold"
+                  className="w-full sm:w-auto bg-error text-white hover:bg-error/90 shadow-xs font-semibold"
                 >
                   Yes, Reset Form
                 </Button>
@@ -642,10 +642,10 @@ export default function PublicForm() {
         )}
       </main>
 
-      <footer className="w-full border-t border-[#e1e3e4] bg-white px-3 py-4 text-center text-[11px] leading-relaxed text-on-surface-variant sm:px-4 sm:text-xs lg:text-sm">
+      <footer className="w-full border-t border-surface-container-highest bg-white px-3 py-4 text-center text-[11px] leading-relaxed text-on-surface-variant sm:px-4 sm:text-xs lg:text-sm">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span>Powered by</span>
-          <Link to="/" className="font-semibold text-[#3525cd] hover:underline">
+          <Link to="/" className="font-semibold text-primary hover:underline">
             makeForm
           </Link>
           <span>&bull; Intelligent Drag &amp; Drop Form Builder</span>
