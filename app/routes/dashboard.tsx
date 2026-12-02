@@ -39,6 +39,7 @@ import {
   deleteFormResponse,
   publishForm,
   closeForm,
+  downloadAuthenticatedUpload,
   type DashboardStatsResponse,
   type FormStatsSummary,
   type FormResponseItem,
@@ -708,23 +709,70 @@ export default function Dashboard() {
                                 <p className="text-[#777587] italic">No answered fields</p>
                               ) : (
                                 <div className="space-y-1.5 divide-y divide-[#edeeef]">
-                                  {response.answers.map((ans) => (
-                                    <div
-                                      key={ans.id || ans.fieldId}
-                                      className="pt-1.5 first:pt-0"
-                                    >
-                                      <p className="font-medium text-[#191c1d]">
-                                        {ans.field?.label || `Field (${ans.fieldId})`}
-                                      </p>
-                                      <p className="mt-0.5 rounded bg-white p-1.5 text-[#191c1d] border border-[#e1e3e4] font-mono text-[11px] wrap-break-word shadow-xs">
-                                        {ans.value === null || ans.value === undefined
-                                          ? "-"
-                                          : typeof ans.value === "object"
-                                            ? JSON.stringify(ans.value, null, 2)
-                                            : String(ans.value)}
-                                      </p>
-                                    </div>
-                                  ))}
+                                  {response.answers.map((ans) => {
+                                    const val = ans.value;
+                                    const fileRefs = Array.isArray(val)
+                                      ? val.filter((v) => v && typeof v === "object" && "fileId" in v)
+                                      : val && typeof val === "object" && "fileId" in val
+                                        ? [val]
+                                        : [];
+                                    return (
+                                      <div
+                                        key={ans.id || ans.fieldId}
+                                        className="pt-1.5 first:pt-0"
+                                      >
+                                        <p className="font-medium text-[#191c1d]">
+                                          {ans.field?.label || `Field (${ans.fieldId})`}
+                                        </p>
+                                        {fileRefs.length > 0 ? (
+                                          <div className="mt-1 space-y-1">
+                                            {fileRefs.map((ref: any) => (
+                                              <div
+                                                key={ref.fileId}
+                                                className="flex items-center justify-between gap-2 rounded bg-white p-1.5 text-[#191c1d] border border-[#e1e3e4] text-[11px]"
+                                              >
+                                                <span className="truncate font-mono">
+                                                  {ref.name} ({Math.max(1, Math.round((ref.size || 0) / 1024))} KB)
+                                                </span>
+                                                <button
+                                                  type="button"
+                                                  onClick={() =>
+                                                    downloadAuthenticatedUpload(
+                                                      selectedForm!.id,
+                                                      ref.fileId,
+                                                      ref.name
+                                                    ).catch((err) =>
+                                                      toast.error(err?.message || "Download failed")
+                                                    )
+                                                  }
+                                                  className="inline-flex items-center gap-1 rounded bg-[#e2dfff] px-2 py-0.5 text-[10px] font-semibold text-[#3525cd] hover:bg-[#c3c0ff] cursor-pointer"
+                                                >
+                                                  <Download className="size-3" />
+                                                  Download
+                                                </button>
+                                              </div>
+                                            ))}
+                                          </div>
+                                        ) : (
+                                          <p className="mt-0.5 rounded bg-white p-1.5 text-[#191c1d] border border-[#e1e3e4] font-mono text-[11px] wrap-break-word shadow-xs">
+                                            {val === null || val === undefined || val === ""
+                                              ? "-"
+                                              : Array.isArray(val)
+                                                ? val.join(", ")
+                                                : typeof val === "object"
+                                                  ? "start" in val && "end" in val
+                                                    ? `${val.start} → ${val.end}`
+                                                    : "street" in val || "city" in val || "country" in val
+                                                      ? [val.street, val.city, val.state, val.postalCode, val.country]
+                                                          .filter(Boolean)
+                                                          .join(", ")
+                                                      : JSON.stringify(val, null, 2)
+                                                  : String(val)}
+                                          </p>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
                                 </div>
                               )}
                             </div>
