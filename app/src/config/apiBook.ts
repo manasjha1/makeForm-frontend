@@ -15,7 +15,14 @@ const API_URLS = {
     PUBLISH: (id: string) => `${BASE_URL}/forms/${id}/publish`,
     CLOSE: (id: string) => `${BASE_URL}/forms/${id}/close`,
     RESPONSES: (id: string) => `${BASE_URL}/forms/${id}/responses`,
-    DELETE_RESPONSE: (formId: string, responseId: string) => `${BASE_URL}/forms/${formId}/responses/${responseId}`,
+    DELETE_RESPONSE: (formId: string, responseId: string) =>
+      `${BASE_URL}/forms/${formId}/responses/${responseId}`,
+    UPLOAD_ASSET: (formId?: string) =>
+      formId
+        ? `${BASE_URL}/forms/assets/upload?formId=${encodeURIComponent(formId)}`
+        : `${BASE_URL}/forms/assets/upload`,
+    OWNED_UPLOAD: (formId: string, fileId: string, inline?: boolean) =>
+      `${BASE_URL}/forms/${formId}/uploads/${encodeURIComponent(fileId)}${inline ? "?inline=1" : ""}`,
   },
   PUBLIC: {
     FORM: (slug: string, adminId?: string) =>
@@ -30,8 +37,10 @@ const API_URLS = {
       adminId
         ? `${BASE_URL}/public/forms/${adminId}/${slug}/uploads/${fieldId}`
         : `${BASE_URL}/public/forms/${slug}/uploads/${fieldId}`,
-    UPLOADED_FILE: (fileId: string) =>
-      `${BASE_URL}/public/uploads/${encodeURIComponent(fileId)}`,
+    UPLOADED_FILE: (fileId: string, previewToken?: string) =>
+      `${BASE_URL}/public/uploads/${encodeURIComponent(fileId)}${
+        previewToken ? `?token=${encodeURIComponent(previewToken)}` : ""
+      }`,
   },
 };
 
