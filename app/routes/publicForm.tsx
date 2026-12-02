@@ -1,13 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useParams, useSearchParams, Link } from "react-router";
 import {
   CheckCircle2,
   AlertCircle,
-  FileText,
   Mail,
   Send,
   RefreshCw,
-  Sparkles,
   Trash2,
   RotateCcw,
   SlidersHorizontal,
@@ -24,13 +22,17 @@ import {
 import {
   fetchPublicForm,
   submitPublicFormResponse,
+  unpackBackendFieldToFrontend,
   uploadPublicFormFile,
   type PublicFormDetail,
 } from "~/src/services/forms";
 import makeFormLogo from "~/assests/makeForm_indigo_logo.png";
-import CustomSelect from "~/src/components/ui/custom-select";
 import { inspectFormLayout } from "~/src/lib/form-layout";
-import { FieldLabelHeader } from "~/src/lib/field-icons";
+import type { FormField } from "~/src/lib/form-types";
+import { isContentType, normalizeFrontendType } from "~/src/lib/field-registry";
+import { initialAnswers, visibleFields, type Answers } from "~/src/lib/studio-model";
+import { validateAnswers, type UploadInfo } from "~/src/lib/form-validation";
+import FormFieldRenderer from "~/src/components/FormFieldRenderer";
 
 export function meta() {
   return [
@@ -39,15 +41,45 @@ export function meta() {
   ];
 }
 
+function formatSummaryAnswer(value: any): string {
+  if (value === null || value === undefined || value === "") return "-";
+  if (Array.isArray(value)) {
+    return value
+      .map((item) =>
+        item && typeof item === "object" && "name" in item
+          ? String(item.name)
+          : String(item)
+      )
+      .join(", ");
+  }
+  if (typeof value === "object") {
+    if ("start" in value && "end" in value) {
+      return `${value.start} to ${value.end}`;
+    }
+    if ("name" in value && "fileId" in value) {
+      return String(value.name);
+    }
+    if ("street" in value || "city" in value || "country" in value) {
+      return [value.street, value.city, value.state, value.postalCode, value.country]
+        .filter(Boolean)
+        .join(", ");
+    }
+    return JSON.stringify(value);
+  }
+  return String(value);
+}
+
 export default function PublicForm() {
   const { adminId, slug } = useParams<{ adminId?: string; slug?: string }>();
+  const [searchParams] = useSearchParams();
+  const idPrefix = useId();
   const [form, setForm] = useState<PublicFormDetail | null>(null);
-  const layout = useMemo(() => inspectFormLayout(form?.fields || []), [form?.fields]);
+  const [fields, setFields] = useState<FormField[]>([]);
+  const layout = useMemo(() => inspectFormLayout(fields), [fields]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Form answer state: { [fieldId]: value }
-  const [answers, setAnswers] = useState<Record<string, any>>({});
+  const [answers, setAnswers] = useState<Answers>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -57,18 +89,22 @@ export default function PublicForm() {
   const [draftInitializedFor, setDraftInitializedFor] = useState<string | null>(null);
   const [draftStorageError, setDraftStorageError] = useState<string | null>(null);
   const formElementRef = useRef<HTMLFormElement>(null);
-  const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const draftKey = form ? `makeform-public-draft:${form.id}` : null;
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
+  const [resetCounter, setResetCounter] = useState(0);
+
+  const visible = useMemo(() => visibleFields(fields, answers), [fields, answers]);
 
   const isFormDirty = useMemo(() => {
-    return Object.values(answers).some((val) => {
-      if (val === null || val === undefined || val === "") return false;
+    const init = initialAnswers(fields, searchParams);
+    return Object.entries(answers).some(([key, val]) => {
+      const def = init[key];
+      if (val === null || val === undefined || val === "" || val === false) return false;
       if (Array.isArray(val)) return val.length > 0;
-      if (typeof val === "object") return true;
-      return String(val).trim().length > 0;
+      if (typeof val === "object") return JSON.stringify(val) !== JSON.stringify(def);
+      return val !== def && String(val).trim().length > 0;
     });
-  }, [answers]);
+  }, [answers, fields, searchParams]);
 
   useEffect(() => {
     if (!slug) {
@@ -76,7 +112,6 @@ export default function PublicForm() {
       setIsLoading(false);
       return;
     }
-
     loadForm(slug, adminId);
   }, [slug, adminId]);
 
@@ -85,40 +120,32 @@ export default function PublicForm() {
     setError(null);
     try {
       const data = await fetchPublicForm(formSlug, formAdminId);
+      const unpackedFields = data.fields.map(unpackBackendFieldToFrontend);
       setForm(data);
-      // Initialize default values
-      const initialAnswers: Record<string, any> = {};
-      data.fields.forEach((f) => {
-        if (f.type === "CHECKBOX") {
-          initialAnswers[f.id] = [];
-        } else {
-          initialAnswers[f.id] = "";
-        }
-      });
+      setFields(unpackedFields);
+
+      const defaults = initialAnswers(unpackedFields, searchParams);
       try {
         const savedDraft = sessionStorage.getItem(`makeform-public-draft:${data.id}`);
         if (savedDraft) {
-          const parsedDraft: unknown = JSON.parse(savedDraft);
+          const parsedDraft = JSON.parse(savedDraft);
           if (parsedDraft && typeof parsedDraft === "object" && !Array.isArray(parsedDraft)) {
-            for (const field of data.fields) {
-              const savedValue = (parsedDraft as Record<string, unknown>)[field.id];
-              if (field.type === "CHECKBOX" && Array.isArray(savedValue)) {
-                initialAnswers[field.id] = savedValue.filter((value): value is string => typeof value === "string");
-              } else if (field.type === "FILE" && savedValue && typeof savedValue === "object") {
-                const fileAnswer = savedValue as { url?: unknown; name?: unknown; size?: unknown };
-                if (typeof fileAnswer.url === "string" && typeof fileAnswer.name === "string" && typeof fileAnswer.size === "number") {
-                  initialAnswers[field.id] = fileAnswer;
-                }
-              } else if (typeof savedValue === "string") {
-                initialAnswers[field.id] = savedValue;
+            for (const field of unpackedFields) {
+              const type = normalizeFrontendType(field.type);
+              if (type === "hidden" || isContentType(type)) continue;
+              const savedVal = (parsedDraft as Record<string, any>)[field.id];
+              if (savedVal !== undefined && savedVal !== null) {
+                defaults[field.id] = savedVal;
               }
             }
           }
         }
       } catch {
-        setDraftStorageError("This browser could not restore your saved form answers. Avoid refreshing while completing this form.");
+        setDraftStorageError(
+          "This browser could not restore your saved form answers. Avoid refreshing while completing this form."
+        );
       }
-      setAnswers(initialAnswers);
+      setAnswers(defaults);
       setDraftInitializedFor(data.id);
     } catch (err: any) {
       setError(
@@ -135,28 +162,26 @@ export default function PublicForm() {
       sessionStorage.setItem(draftKey, JSON.stringify(answers));
       setDraftStorageError(null);
     } catch {
-      setDraftStorageError("This browser could not save your form answers. Avoid refreshing while completing this form.");
+      setDraftStorageError(
+        "This browser could not save your form answers. Avoid refreshing while completing this form."
+      );
     }
   }, [answers, draftInitializedFor, draftKey, form, isSubmitted]);
 
-  const hasAnswers = Object.values(answers).some((value) =>
-    Array.isArray(value) ? value.length > 0 : value !== "" && value !== null && value !== undefined,
-  );
   const hasActiveUpload = Object.values(uploadingFields).some(Boolean);
 
   useEffect(() => {
-    if ((!hasAnswers && !hasActiveUpload) || isSubmitted) return;
+    if ((!isFormDirty && !hasActiveUpload) || isSubmitted) return;
     const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
     };
     window.addEventListener("beforeunload", warnBeforeLeaving);
     return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
-  }, [hasActiveUpload, hasAnswers, isSubmitted]);
+  }, [hasActiveUpload, isFormDirty, isSubmitted]);
 
   const handleInputChange = (fieldId: string, value: any) => {
     setAnswers((prev) => ({ ...prev, [fieldId]: value }));
-    // Clear validation error when typing
     if (fieldErrors[fieldId]) {
       setFieldErrors((prev) => {
         const next = { ...prev };
@@ -166,122 +191,130 @@ export default function PublicForm() {
     }
   };
 
-  const handleFileChange = async (fieldId: string, file?: File) => {
-    if (!file || !form || !slug) {
-      handleInputChange(fieldId, "");
+  const getUploadListForField = (field: FormField): UploadInfo[] => {
+    const val = answers[field.id];
+    if (!val) return [];
+    const items = Array.isArray(val) ? val : [val];
+    return items
+      .filter((item) => item && typeof item === "object" && "name" in item)
+      .map((item) => ({
+        name: String(item.name),
+        size: Number(item.size || 0),
+        type: String(item.mimeType || item.type || ""),
+        fileId: item.fileId,
+        url: item.url,
+        mimeType: item.mimeType,
+      }));
+  };
+
+  const handleUploadSelectedFiles = async (field: FormField, rawFiles: File[]) => {
+    if (!form || !slug || rawFiles.length === 0) return;
+
+    const maxFiles =
+      normalizeFrontendType(field.type) === "signature"
+        ? 1
+        : Math.max(1, Math.min(20, field.maxFiles ?? 1));
+    const currentList = maxFiles > 1 ? getUploadListForField(field) : [];
+
+    if (currentList.length + rawFiles.length > maxFiles) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        [field.id]: `Maximum ${maxFiles} uploaded file(s) allowed.`,
+      }));
       return;
     }
 
-    const field = form.fields.find((item) => item.id === fieldId);
-    if (!field) return;
-    const maxFileSize = Number(field.config?.maxFileSize);
-    const acceptedExtensions = typeof field.config?.accept === "string"
-      ? field.config.accept.split(",").map((item: string) => item.trim().toLowerCase()).filter((item: string) => item.startsWith("."))
-      : [];
-    const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
-    if (maxFileSize > 0 && file.size > maxFileSize * 1024 * 1024) {
-      setFieldErrors((current) => ({ ...current, [fieldId]: `File must be no larger than ${maxFileSize} MB` }));
-      return;
-    }
-    if (file.size > 25 * 1024 * 1024) {
-      setFieldErrors((current) => ({ ...current, [fieldId]: "File must be no larger than 25 MB" }));
-      return;
-    }
-    if (acceptedExtensions.length > 0 && !acceptedExtensions.includes(extension)) {
-      setFieldErrors((current) => ({ ...current, [fieldId]: "Please choose a file in an accepted format" }));
-      return;
-    }
-
-    setFieldErrors((current) => {
-      const next = { ...current };
-      delete next[fieldId];
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      delete next[field.id];
       return next;
     });
-    handleInputChange(fieldId, "");
-    setUploadingFields((current) => ({ ...current, [fieldId]: true }));
+    setUploadingFields((prev) => ({ ...prev, [field.id]: true }));
+
     try {
-      const uploadedFile = await uploadPublicFormFile(slug, fieldId, file, adminId || form.userId);
-      handleInputChange(fieldId, uploadedFile);
+      const uploadedItems: UploadInfo[] = [];
+      for (const rawFile of rawFiles) {
+        if (field.maxFileSize && rawFile.size > field.maxFileSize * 1024 * 1024) {
+          throw new Error(`"${rawFile.name}" exceeds the ${field.maxFileSize} MB limit.`);
+        }
+        const uploaded = await uploadPublicFormFile(
+          slug,
+          field.id,
+          rawFile,
+          adminId || form.userId
+        );
+        uploadedItems.push({
+          fileId: uploaded.fileId,
+          url: uploaded.url,
+          name: uploaded.name,
+          size: uploaded.size,
+          mimeType: uploaded.mimeType,
+          type: uploaded.mimeType,
+        });
+      }
+
+      if (maxFiles === 1) {
+        handleInputChange(field.id, uploadedItems[0]);
+      } else {
+        handleInputChange(field.id, [...currentList, ...uploadedItems]);
+      }
     } catch (err: any) {
-      toast.error(err?.message || "File upload failed. Please try again.");
+      toast.error(err?.message || "Upload failed. Please try again.");
+      setFieldErrors((prev) => ({
+        ...prev,
+        [field.id]: err?.message || "Upload failed",
+      }));
     } finally {
-      setUploadingFields((current) => ({ ...current, [fieldId]: false }));
+      setUploadingFields((prev) => ({ ...prev, [field.id]: false }));
     }
   };
 
-  const handleCheckboxChange = (fieldId: string, option: string, checked: boolean) => {
-    const current = Array.isArray(answers[fieldId]) ? [...answers[fieldId]] : [];
-    const next = checked
-      ? [...current, option]
-      : current.filter((item: string) => item !== option);
-    handleInputChange(fieldId, next);
-  };
-
-  const validateInputs = (): boolean => {
-    if (!form) return false;
-    const errors: Record<string, string> = {};
-
-    form.fields.forEach((field) => {
-      const val = answers[field.id];
-      const isMissing =
-        val === undefined ||
-        val === null ||
-        val === "" ||
-        (Array.isArray(val) && val.length === 0);
-
-      if (field.required && isMissing) {
-        errors[field.id] = `${field.label} is required`;
-        return;
+  const buildFilesMapForValidation = (): Record<string, UploadInfo | UploadInfo[] | undefined> => {
+    const map: Record<string, UploadInfo | UploadInfo[] | undefined> = {};
+    for (const f of visible) {
+      const t = normalizeFrontendType(f.type);
+      if (t === "file" || t === "image_upload" || t === "signature") {
+        const list = getUploadListForField(f);
+        map[f.id] = (f.maxFiles ?? 1) > 1 ? list : list[0];
       }
-
-      if (!isMissing) {
-        if (field.type === "EMAIL" && typeof val === "string") {
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailRegex.test(val.trim())) {
-            errors[field.id] = "Please enter a valid email address";
-          }
-        }
-        if (field.type === "NUMBER") {
-          const num = Number(val);
-          if (isNaN(num)) {
-            errors[field.id] = "Please enter a valid number";
-          }
-        }
-      }
-    });
-
-    setFieldErrors(errors);
-    return Object.keys(errors).length === 0;
+    }
+    return map;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form || !slug) return;
 
-    if (!validateInputs()) {
-      toast.error("Please fill in all required fields correctly.");
+    const filesMap = buildFilesMapForValidation();
+    const nextErrors = validateAnswers(visible, answers, filesMap);
+    setFieldErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      toast.error("Please check all required fields and fix highlighted errors.");
       return;
     }
 
-    if (Object.values(uploadingFields).some(Boolean)) {
-      toast.error("Please wait for file uploads to finish.");
+    if (hasActiveUpload) {
+      toast.error("Please wait for uploads to finish.");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const payloadAnswers = form.fields.map((field) => {
-        const answer = answers[field.id];
-        const value = field.type === "FILE" && answer && typeof answer === "object"
-          ? answer.url
-          : answer ?? null;
-        return { fieldId: field.id, value };
-      });
+      const payloadAnswers = visible
+        .filter((f) => !isContentType(f.type))
+        .map((field) => {
+          const val = answers[field.id];
+          return {
+            fieldId: field.id,
+            value: val === undefined ? null : val,
+          };
+        });
 
-      // Find respondent email if provided
       let userEmail: string | null = null;
-      form.fields.forEach((f) => {
-        if (f.type === "EMAIL" || f.label.toLowerCase().includes("email")) {
+      visible.forEach((f) => {
+        const t = normalizeFrontendType(f.type);
+        if (t === "email" || f.label.toLowerCase().includes("email")) {
           const val = answers[f.id];
           if (typeof val === "string" && val.includes("@")) {
             userEmail = val.trim();
@@ -289,23 +322,29 @@ export default function PublicForm() {
         }
       });
       setSubmittedEmail(userEmail);
+
       const effectiveAdminId = adminId || form?.userId;
       await submitPublicFormResponse(slug, payloadAnswers, effectiveAdminId);
 
-      // Record summary for confirmation screen
       setSubmittedAnswers(
-        form.fields.map((f) => ({
-          label: f.label,
-          value: f.type === "FILE" && answers[f.id] && typeof answers[f.id] === "object"
-            ? answers[f.id].name
-            : answers[f.id],
-        }))
+        visible
+          .filter((f) => {
+            const t = normalizeFrontendType(f.type);
+            return !isContentType(t) && t !== "hidden";
+          })
+          .map((f) => ({
+            label: f.label,
+            value: answers[f.id],
+          }))
       );
+
       if (draftKey) {
         try {
           sessionStorage.removeItem(draftKey);
         } catch {
-          setDraftStorageError("Your response was submitted, but this browser could not clear its saved draft.");
+          setDraftStorageError(
+            "Your response was submitted, but this browser could not clear its saved draft."
+          );
         }
       }
       setIsSubmitted(true);
@@ -327,22 +366,15 @@ export default function PublicForm() {
       }
     }
     formElementRef.current?.reset();
-    Object.values(fileInputRefs.current).forEach((el) => {
-      if (el) el.value = "";
-    });
-    const initialAnswers: Record<string, any> = {};
-    form.fields.forEach((f) => {
-      initialAnswers[f.id] = f.type === "CHECKBOX" ? [] : "";
-    });
-    setAnswers(initialAnswers);
+    setAnswers(initialAnswers(fields, searchParams));
     setFieldErrors({});
     setIsSubmitted(false);
+    setResetCounter((c) => c + 1);
     setDraftInitializedFor(form.id);
   };
 
   return (
     <div className="relative min-h-screen bg-[#f8f9fb] text-[#191c1d] flex flex-col justify-between overflow-hidden">
-      {/* Ambient background accents matching reference image */}
       <div className="pointer-events-none absolute -top-48 -right-48 size-130 rounded-full bg-primary-fixed/40 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-48 -left-48 size-130 rounded-full bg-[#edeaff]/50 blur-3xl" aria-hidden="true" />
       <svg className="pointer-events-none absolute inset-0 size-full stroke-outline-variant/25" aria-hidden="true" fill="none">
@@ -351,7 +383,6 @@ export default function PublicForm() {
 
       <Toaster position="top-right" />
 
-      {/* Top Brand Bar */}
       <header className="relative z-10 w-full border-b border-[#e1e3e4] bg-white/90 backdrop-blur-xs px-4 py-3 shadow-[0_1px_3px_0_rgba(25,28,29,0.04)]">
         <div className={layout.brandBarClass}>
           <Link to="/" className="flex items-center gap-2" aria-label="makeForm home">
@@ -375,7 +406,6 @@ export default function PublicForm() {
         </div>
       </header>
 
-      {/* Form Content */}
       <main className={`relative z-10 ${layout.containerClass} px-4 py-8 sm:py-12 flex-1`}>
         {isLoading ? (
           <Card className="mx-auto max-w-2xl border-[#e1e3e4] bg-white p-12 text-center shadow-[0_4px_6px_-1px_rgba(25,28,29,0.05),0_2px_4px_-2px_rgba(25,28,29,0.04)] rounded-xl">
@@ -395,7 +425,6 @@ export default function PublicForm() {
             </div>
           </Card>
         ) : isSubmitted ? (
-          /* Submission Success Screen */
           <Card className="mx-auto max-w-2xl border-[#e1e3e4] bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden rounded-2xl animate-in fade-in zoom-in-95 duration-300">
             <div className="h-2 bg-linear-to-r from-primary-container to-[#06b6d4]" />
             <CardHeader className="text-center pt-8 pb-4">
@@ -411,7 +440,6 @@ export default function PublicForm() {
             </CardHeader>
 
             <CardContent className="px-6 sm:px-8 space-y-6">
-              {/* Email notification alert banner */}
               <div className="rounded-xl border border-[#c3c0ff] bg-primary-fixed/40 p-4 text-xs text-on-primary-fixed flex items-start gap-3">
                 <Mail className="size-5 shrink-0 text-[#3525cd] mt-0.5" />
                 <div className="space-y-1">
@@ -424,7 +452,6 @@ export default function PublicForm() {
                 </div>
               </div>
 
-              {/* Answers Summary Box */}
               <div className="rounded-xl border border-[#e1e3e4] bg-[#f8f9fa] p-4 text-xs space-y-2.5">
                 <p className="font-bold uppercase tracking-wider text-on-surface-variant text-[11px]">
                   Submitted Answers Summary
@@ -434,11 +461,7 @@ export default function PublicForm() {
                     <div key={idx} className="py-2 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
                       <span className="font-semibold text-[#191c1d] sm:w-1/2">{item.label}</span>
                       <span className="text-on-surface-variant font-mono sm:w-1/2 sm:text-right wrap-break-word">
-                        {item.value === null || item.value === undefined || item.value === ""
-                          ? "-"
-                          : Array.isArray(item.value)
-                            ? item.value.join(", ")
-                            : String(item.value)}
+                        {formatSummaryAnswer(item.value)}
                       </span>
                     </div>
                   ))}
@@ -463,9 +486,7 @@ export default function PublicForm() {
             </CardContent>
           </Card>
         ) : (
-          /* Active Form Fill-out Form */
           <Card className={`border border-[#e1e3e4] bg-white shadow-[0_25px_60px_-15px_rgba(53,37,205,0.08),0_8px_20px_-6px_rgba(25,28,29,0.04)] overflow-hidden rounded-3xl ${layout.cardClass}`}>
-            {/* Redesigned Premium Header matching reference image */}
             <div className="border-b border-[#e1e3e4] bg-white px-6 py-6 sm:px-8 sm:py-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
@@ -478,7 +499,8 @@ export default function PublicForm() {
                         {form?.title}
                       </h1>
                       <span className="rounded-full border border-[#c3c0ff] bg-primary-fixed/40 px-2.5 py-0.5 text-[11px] font-semibold text-[#3525cd]">
-                        {layout.badgeLabel} &bull; {layout.fieldsCount} {layout.fieldsCount === 1 ? "field" : "fields"}
+                        {layout.badgeLabel} &bull; {layout.fieldsCount}{" "}
+                        {layout.fieldsCount === 1 ? "field" : "fields"}
                       </span>
                     </div>
                     {form?.description && (
@@ -510,185 +532,31 @@ export default function PublicForm() {
 
             <CardContent className="p-6 sm:p-8 lg:p-10">
               <form ref={formElementRef} noValidate onSubmit={handleSubmit} className={layout.gridClass}>
-                {form?.fields.map((field) => {
-                  const error = fieldErrors[field.id];
-                  const config = field.config || {};
-                  const options: string[] = Array.isArray(config.options) ? config.options : [];
-
+                {visible.map((field) => {
+                  const id = `${idPrefix}-${field.id}`;
                   return (
-                    <div key={field.id} className={`min-w-0 space-y-1.5 ${layout.getFieldSpanClass(field)}`}>
-                      <FieldLabelHeader field={field} htmlFor={`field-${field.id}`} />
-
-                      {field.description && (
-                        <p className="text-xs leading-relaxed text-on-surface-variant mb-1.5">{field.description}</p>
-                      )}
-
-                      {/* Field Type Specific Controls */}
-                      {field.type === "FILE" ? (
-                        <div className={`rounded-xl border bg-[#f8f9fa] p-3.5 transition-all ${error ? "border-error" : "border-[#e1e3e4] hover:border-outline-variant"}`}>
-                          <input
-                            id={`field-${field.id}`}
-                            name={field.id}
-                            ref={(element) => { fileInputRefs.current[field.id] = element; }}
-                            type="file"
-                            accept={config.accept || undefined}
-                            aria-invalid={!!error}
-                            aria-describedby={error ? `field-${field.id}-error` : undefined}
-                            disabled={uploadingFields[field.id]}
-                            onChange={(e) => handleFileChange(field.id, e.target.files?.[0])}
-                            className="w-full min-w-0 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary-fixed file:px-3 file:py-2 file:text-xs file:font-semibold file:text-on-primary-fixed hover:file:bg-[#c3c0ff] cursor-pointer"
-                          />
-                          {!field.description && (config.accept || config.maxFileSize) && (
-                            <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
-                              {config.accept ? `Accepted formats: ${config.accept}` : "Any file type"}
-                              {config.maxFileSize ? ` up to ${config.maxFileSize}MB` : ""}
-                            </p>
-                          )}
-                          {uploadingFields[field.id] && (
-                            <p className="mt-2 text-xs font-semibold text-[#3525cd]">Uploading file...</p>
-                          )}
-                          {answers[field.id] && typeof answers[field.id] === "object" && (
-                            <div className="mt-2.5 flex items-center justify-between gap-3 rounded-lg border border-[#e1e3e4] bg-white p-2.5 shadow-2xs">
-                              <p className="min-w-0 break-all text-xs text-[#191c1d] font-medium">
-                                Uploaded: {answers[field.id].name} ({(answers[field.id].size / 1024).toFixed(1)} KB)
-                              </p>
-                              <button
-                                type="button"
-                                disabled={isSubmitting || uploadingFields[field.id]}
-                                aria-label={`Remove uploaded file ${answers[field.id].name}`}
-                                onClick={() => {
-                                  const input = fileInputRefs.current[field.id];
-                                  if (input) input.value = "";
-                                  handleInputChange(field.id, "");
-                                }}
-                                className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium text-error transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
-                              >
-                                <Trash2 className="size-3.5" />
-                                Remove
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      ) : field.type === "TEXTAREA" ? (
-                        <textarea
-                          rows={4}
-                          value={answers[field.id] || ""}
-                          onChange={(e) => handleInputChange(field.id, e.target.value)}
-                          placeholder={field.placeholder || "Share your suggestions..."}
-                          className={`w-full min-h-30 rounded-xl border p-4 text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 shadow-2xs resize-y ${
-                            error
-                              ? "border-error focus:ring-red-200/50 bg-[#fffbfa]"
-                              : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-primary-container/15"
-                          }`}
-                        />
-                      ) : field.type === "SELECT" ? (
-                        <CustomSelect
-                          id={`field-${field.id}`}
-                          name={field.id}
-                          value={answers[field.id] || ""}
-                          onChange={(val) => handleInputChange(field.id, val)}
-                          options={options}
-                          placeholder={field.placeholder || "Choose an option"}
-                          error={!!error}
-                          required={field.required}
-                        />
-                      ) : field.type === "RADIO" ? (
-                        <div className="grid gap-2.5 pt-1">
-                          {options.map((opt, i) => {
-                            const isChecked = answers[field.id] === opt;
-                            return (
-                              <label
-                                key={i}
-                                className={`flex min-h-11.5 items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base transition-all cursor-pointer shadow-2xs ${
-                                  isChecked
-                                    ? "border-primary-container bg-primary-fixed/25 text-[#191c1d] font-medium ring-1 ring-primary-container/30"
-                                    : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant hover:bg-primary-fixed/10"
-                                }`}
-                              >
-                                <input
-                                  type="radio"
-                                  name={`radio-${field.id}`}
-                                  value={opt}
-                                  checked={isChecked}
-                                  onChange={(e) => handleInputChange(field.id, e.target.value)}
-                                  className="size-4 shrink-0 accent-[#3525cd] cursor-pointer"
-                                />
-                                <span className="min-w-0 flex-1 whitespace-normal wrap-break-word">{opt}</span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      ) : field.type === "CHECKBOX" ? (
-                        <div className="grid gap-2.5 pt-1">
-                          {options.map((opt, i) => {
-                            const isChecked =
-                              Array.isArray(answers[field.id]) &&
-                              answers[field.id].includes(opt);
-                            return (
-                              <label
-                                key={i}
-                                className={`flex min-h-11.5 items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base transition-all cursor-pointer shadow-2xs ${
-                                  isChecked
-                                    ? "border-primary-container bg-primary-fixed/25 text-[#191c1d] font-medium ring-1 ring-primary-container/30"
-                                    : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant hover:bg-primary-fixed/10"
-                                }`}
-                              >
-                                <input
-                                  type="checkbox"
-                                  value={opt}
-                                  checked={isChecked}
-                                  onChange={(e) =>
-                                    handleCheckboxChange(field.id, opt, e.target.checked)
-                                  }
-                                  className="size-4.5 shrink-0 rounded-md accent-[#3525cd] cursor-pointer"
-                                />
-                                <span className="min-w-0 flex-1 whitespace-normal wrap-break-word">{opt}</span>
-                              </label>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <input
-                          type={
-                            field.type === "EMAIL"
-                              ? "email"
-                              : field.type === "NUMBER"
-                                ? "number"
-                                : field.type === "PHONE"
-                                  ? "tel"
-                                  : field.type === "DATE"
-                                    ? "date"
-                                    : field.type === "URL"
-                                      ? "url"
-                                      : "text"
-                          }
-                          value={answers[field.id] || ""}
-                          onChange={(e) => handleInputChange(field.id, e.target.value)}
-                          placeholder={
-                            field.placeholder ||
-                            (field.type === "NUMBER"
-                              ? "Enter number"
-                              : field.type === "EMAIL"
-                              ? "Enter your email"
-                              : "Enter text")
-                          }
-                          min={config.min}
-                          max={config.max}
-                          minLength={config.minLength}
-                          maxLength={config.maxLength}
-                          className={`w-full min-h-12 rounded-xl border px-4 py-3 text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 shadow-2xs ${
-                            error
-                              ? "border-error focus:ring-red-200/50 bg-[#fffbfa]"
-                              : "border-[#e1e3e4] bg-[#f8f9fa] text-[#191c1d] hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-primary-container/15"
-                          }`}
-                        />
-                      )}
-
-                      {error && (
-                        <p id={field.type === "FILE" ? `field-${field.id}-error` : undefined} className="text-xs font-semibold leading-relaxed text-error pt-0.5">
-                          {error}
-                        </p>
-                      )}
+                    <div
+                      key={`${field.id}-${resetCounter}`}
+                      className={`min-w-0 space-y-1.5 ${layout.getFieldSpanClass(field)}`}
+                    >
+                      <FormFieldRenderer
+                        field={field}
+                        id={id}
+                        value={answers[field.id]}
+                        error={fieldErrors[field.id]}
+                        uploadFiles={getUploadListForField(field)}
+                        uploading={Boolean(uploadingFields[field.id])}
+                        onChange={(nextVal) => handleInputChange(field.id, nextVal)}
+                        onUploadFilesChange={(nextFiles) => {
+                          const maxFiles = field.maxFiles ?? 1;
+                          handleInputChange(
+                            field.id,
+                            maxFiles > 1 ? nextFiles : nextFiles[0] ?? ""
+                          );
+                        }}
+                        onLocalUploadSelected={(rawFiles) => handleUploadSelectedFiles(field, rawFiles)}
+                        onSignatureFile={(file) => handleUploadSelectedFiles(field, [file])}
+                      />
                     </div>
                   );
                 })}
@@ -696,7 +564,7 @@ export default function PublicForm() {
                 <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-[#e1e3e4] sm:flex-row sm:items-center sm:gap-4">
                   <Button
                     type="submit"
-                    disabled={isSubmitting || Object.values(uploadingFields).some(Boolean)}
+                    disabled={isSubmitting || hasActiveUpload}
                     className="rounded-xl bg-linear-to-r from-[#3525cd] to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
                   >
                     {isSubmitting ? (
@@ -714,7 +582,7 @@ export default function PublicForm() {
                   <Button
                     type="button"
                     variant="outline"
-                    disabled={isSubmitting || !isFormDirty || Object.values(uploadingFields).some(Boolean)}
+                    disabled={isSubmitting || !isFormDirty || hasActiveUpload}
                     onClick={() => setIsResetModalOpen(true)}
                     className="rounded-xl border border-[#e1e3e4] bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
                   >
@@ -727,7 +595,6 @@ export default function PublicForm() {
           </Card>
         )}
 
-        {/* Reset Form Confirmation Modal */}
         {isResetModalOpen && (
           <div
             role="dialog"
@@ -775,7 +642,6 @@ export default function PublicForm() {
         )}
       </main>
 
-      {/* Footer */}
       <footer className="w-full border-t border-[#e1e3e4] bg-white px-3 py-4 text-center text-[11px] leading-relaxed text-on-surface-variant sm:px-4 sm:text-xs lg:text-sm">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span>Powered by</span>
