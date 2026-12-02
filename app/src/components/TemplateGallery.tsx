@@ -36,10 +36,10 @@ export default function TemplateGallery({
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[#3525cd]">
+          <p className="text-sm font-semibold text-primary">
             Start with a template
           </p>
-          <h2 className="mt-1 text-3xl font-bold text-[#191c1d]">
+          <h2 className="mt-1 text-3xl font-bold text-on-surface">
             A head start for every form.
           </h2>
         </div>
@@ -77,18 +77,18 @@ export default function TemplateGallery({
         {templates.map((template) => (
           <article
             key={template.id}
-            className="flex min-w-0 flex-col rounded-xl border border-[#e1e3e4] bg-white p-4 sm:p-6 shadow-[0_4px_6px_-1px_rgba(25,28,29,0.05),0_2px_4px_-2px_rgba(25,28,29,0.04)] hover:shadow-[0_10px_20px_-3px_rgba(25,28,29,0.08)] transition-all"
+            className="flex min-w-0 flex-col rounded-xl border border-surface-container-highest bg-white p-4 sm:p-6 shadow-DEFAULT hover:shadow-[0_10px_20px_-3px_rgba(25,28,29,0.08)] transition-all"
           >
             <div className="mb-5 flex items-center justify-between">
               <FileText
                 aria-hidden="true"
-                className="size-10 rounded-lg bg-primary-fixed p-2 text-[#3525cd]"
+                className="size-10 rounded-lg bg-primary-fixed p-2 text-primary"
               />
-              <span className="text-xs font-semibold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full border border-[#e1e3e4]">
+              <span className="text-xs font-semibold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full border border-surface-container-highest">
                 {template.category}
               </span>
             </div>
-            <h3 className="text-lg font-semibold text-[#191c1d]">
+            <h3 className="text-lg font-semibold text-on-surface">
               {template.title}
             </h3>
             <p className="mt-2 flex-1 text-sm leading-6 text-on-surface-variant">
@@ -102,7 +102,7 @@ export default function TemplateGallery({
 
                 <Button
                   variant="outline"
-                  className="flex-1 border-[#e1e3e4] text-[#191c1d] hover:bg-surface-container-low shadow-2xs font-medium cursor-pointer"
+                  className="flex-1 border-surface-container-highest text-on-surface hover:bg-surface-container-low shadow-2xs font-medium cursor-pointer"
                 >
                   <Play className="size-4" />
                   Preview
@@ -111,7 +111,7 @@ export default function TemplateGallery({
 
               <Button
                 onClick={() => onSelect(template)}
-                className="flex-1 bg-[#3525cd] text-white hover:bg-primary-container shadow-xs font-semibold cursor-pointer"
+                className="flex-1 bg-primary text-white hover:bg-primary-container shadow-xs font-semibold cursor-pointer"
                 aria-label={`Use ${template.title} template`}
               >
                 Use template
