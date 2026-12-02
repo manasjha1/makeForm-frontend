@@ -6,21 +6,35 @@ import ValidationSettings from "./ValidationSettings";
 import OptionsSettings from "./OptionsSettings";
 import LogicSettings from "./LogicSettings";
 import { fieldIcon } from "./field-catalog";
+import { getFieldMeta, normalizeFrontendType } from "../../lib/field-registry";
 
 export default function FieldSettings({
   field,
   fields,
+  formId,
   onChange,
 }: {
   field?: FormField;
   fields: FormField[];
+  formId?: string;
   onChange: (patch: Partial<FormField>) => void;
 }) {
   const [tab, setTab] = useState("General");
   const tabId = useId();
   const Icon = field ? fieldIcon(field.type) : MousePointer2;
-  const choice = field && ["select", "radio", "checkbox"].includes(field.type);
-  const tabs = ["General", "Rules", ...(choice ? ["Options"] : []), "Logic"];
+  const meta = field ? getFieldMeta(field.type) : null;
+  const type = field ? normalizeFrontendType(field.type) : null;
+
+  const choice = Boolean(meta?.supportsOptions);
+  const showRules = Boolean(field && !meta?.isContent && type !== "hidden");
+  const tabs = [
+    "General",
+    ...(showRules ? ["Rules"] : []),
+    ...(choice ? ["Options"] : []),
+    "Logic",
+  ];
+  const activeTab = tabs.includes(tab) ? tab : "General";
+
   return (
     <aside
       id="studio-settings"
@@ -31,7 +45,7 @@ export default function FieldSettings({
       {!field ? (
         <div className="studio-empty">
           <MousePointer2 size={24} className="mx-auto mb-4" />
-          <h2>Select a field</h2>
+          <h2>Select an element</h2>
           <p className="studio-muted mt-2">
             Click any card on the canvas to edit its settings.
           </p>
@@ -43,8 +57,10 @@ export default function FieldSettings({
               <Icon className="size-6 text-primary" />
             </span>
             <div className="min-w-0">
-              <span className="text-gray-900 capitalize">{field.type}</span>
-              <h2 className="truncate">{field.label || "Untitled field"}</h2>
+              <span className="text-gray-900 uppercase tracking-wider text-[9px] font-semibold">
+                {meta?.category} &bull; {meta?.label}
+              </span>
+              <h2 className="truncate">{field.label || meta?.label || "Untitled element"}</h2>
               <p className="studio-muted truncate" title={field.id}>
                 ID: {field.id}
               </p>
@@ -60,9 +76,9 @@ export default function FieldSettings({
                 key={item}
                 id={tabId + item}
                 role="tab"
-                aria-selected={tab === item}
+                aria-selected={activeTab === item}
                 aria-controls={tabId + "panel"}
-                tabIndex={tab === item ? 0 : -1}
+                tabIndex={activeTab === item ? 0 : -1}
                 onClick={() => setTab(item)}
                 onKeyDown={(event) => {
                   const next =
@@ -90,24 +106,20 @@ export default function FieldSettings({
             className="studio-settings-body studio-settings-reference-body"
             role="tabpanel"
             id={tabId + "panel"}
-            aria-labelledby={tabId + tab}
+            aria-labelledby={tabId + activeTab}
             tabIndex={0}
           >
-            {tab === "General" && (
-              <GeneralSettings field={field} onChange={onChange} />
+            {activeTab === "General" && (
+              <GeneralSettings field={field} formId={formId} onChange={onChange} />
             )}
-            {tab === "Rules" && (
+            {activeTab === "Rules" && showRules && (
               <ValidationSettings field={field} onChange={onChange} />
             )}
-            {tab === "Options" && choice && (
+            {activeTab === "Options" && choice && (
               <OptionsSettings field={field} onChange={onChange} />
             )}
-            {tab === "Logic" && (
-              <LogicSettings
-                field={field}
-                fields={fields}
-                onChange={onChange}
-              />
+            {activeTab === "Logic" && (
+              <LogicSettings field={field} fields={fields} onChange={onChange} />
             )}
           </div>
         </>
