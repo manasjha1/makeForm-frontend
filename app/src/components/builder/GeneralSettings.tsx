@@ -506,7 +506,7 @@ export default function GeneralSettings({ field, formId, onChange }: SettingsPro
       )}
 
       {type === "address" && (
-        <div className="space-y-2 rounded-lg border border-[#e1e3e4] bg-[#f8f9fa] p-3">
+        <div className="space-y-2 rounded-lg border border-surface-container-highest bg-surface p-3">
           <span className="studio-label">Address Components</span>
           {ADDRESS_KEYS.map(({ key, defaultLabel }) => {
             const current = field.addressFields?.[key] ?? {
@@ -522,9 +522,9 @@ export default function GeneralSettings({ field, formId, onChange }: SettingsPro
                 },
               });
             return (
-              <div key={key} className="rounded-md border border-[#e1e3e4] bg-white p-2 space-y-1.5">
+              <div key={key} className="rounded-md border border-surface-container-highest bg-white p-2 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <label className="flex items-center gap-2 text-xs font-medium text-[#191c1d]">
+                  <label className="flex items-center gap-2 text-xs font-medium text-on-surface">
                     <input
                       type="checkbox"
                       checked={current.enabled}
@@ -533,7 +533,7 @@ export default function GeneralSettings({ field, formId, onChange }: SettingsPro
                     {defaultLabel}
                   </label>
                   {current.enabled && (
-                    <label className="flex items-center gap-1.5 text-[11px] text-[#464555]">
+                    <label className="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
                       <input
                         type="checkbox"
                         checked={current.required}
@@ -545,7 +545,7 @@ export default function GeneralSettings({ field, formId, onChange }: SettingsPro
                 </div>
                 {current.enabled && (
                   <input
-                    className="studio-control !py-1 !text-[11px]"
+                    className="studio-control py-1! text-[11px]!"
                     value={current.label ?? defaultLabel}
                     placeholder={defaultLabel}
                     onChange={(e) => updateSub({ label: e.target.value })}
