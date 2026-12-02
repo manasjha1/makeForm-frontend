@@ -12,44 +12,76 @@ import {
   Mail,
   Phone,
   Calendar,
+  CalendarClock,
+  CalendarRange,
+  Clock,
   Paperclip,
-  FileText,
-  HelpCircle,
+  Image as ImageIcon,
+  ImagePlus,
+  Link as LinkIcon,
+  ListChecks,
+  ToggleLeft,
+  PenTool,
+  MapPin,
+  SlidersHorizontal,
+  Heading,
+  AlignLeft,
+  Minus,
+  EyeOff,
   type LucideIcon,
 } from "lucide-react";
+import { normalizeFrontendType } from "./field-registry";
 
 export interface FieldIconLookup {
   type?: string;
   label?: string;
 }
 
-/**
- * Returns a contextual Lucide icon matching the field type and label context,
- * exactly matching the MakeForm Precision Flow reference design.
- */
 export function getFieldIcon(field: FieldIconLookup): LucideIcon {
-  const t = (field.type || "").toLowerCase();
+  const t = normalizeFrontendType(field.type);
   const label = (field.label || "").toLowerCase();
 
-  // Name / User
-  if (label.includes("name") || label.includes("user") || label.includes("author") || label.includes("person") || label.includes("contact")) {
+  if (t === "heading") return Heading;
+  if (t === "paragraph") return AlignLeft;
+  if (t === "divider") return Minus;
+  if (t === "image") return ImageIcon;
+  if (t === "hidden") return EyeOff;
+  if (t === "signature") return PenTool;
+  if (t === "address") return MapPin;
+  if (t === "slider") return SlidersHorizontal;
+  if (t === "image_upload") return ImagePlus;
+  if (t === "time") return Clock;
+  if (t === "datetime") return CalendarClock;
+  if (t === "date_range") return CalendarRange;
+  if (t === "rating") return Star;
+  if (t === "yes_no") return ToggleLeft;
+  if (t === "multi_select") return ListChecks;
+  if (t === "url") return LinkIcon;
+
+  if (
+    t === "text" &&
+    (label.includes("name") ||
+      label.includes("user") ||
+      label.includes("author") ||
+      label.includes("person") ||
+      label.includes("contact"))
+  ) {
     return User;
   }
 
-  // Rating / Recommendation / Star
   if (
-    label.includes("recommend") ||
-    label.includes("rating") ||
-    label.includes("rate") ||
-    label.includes("score") ||
-    label.includes("star") ||
-    label.includes("0-10") ||
-    label.includes("nps")
+    t === "number" &&
+    (label.includes("recommend") ||
+      label.includes("rating") ||
+      label.includes("rate") ||
+      label.includes("score") ||
+      label.includes("star") ||
+      label.includes("0-10") ||
+      label.includes("nps"))
   ) {
     return Star;
   }
 
-  // Satisfaction / Overall / Achievement
   if (
     label.includes("satisfaction") ||
     label.includes("overall") ||
@@ -60,75 +92,31 @@ export function getFieldIcon(field: FieldIconLookup): LucideIcon {
     return Trophy;
   }
 
-  // Improvements / Feedback / Suggestions
   if (
-    label.includes("improve") ||
-    label.includes("suggest") ||
-    label.includes("feedback") ||
-    label.includes("idea") ||
-    label.includes("thought") ||
-    label.includes("what could")
+    t === "textarea" &&
+    (label.includes("improve") ||
+      label.includes("suggest") ||
+      label.includes("feedback") ||
+      label.includes("idea") ||
+      label.includes("thought") ||
+      label.includes("what could"))
   ) {
     return Lightbulb;
   }
 
-  // Email
-  if (t === "email" || label.includes("email") || label.includes("e-mail")) {
-    return Mail;
-  }
+  if (t === "email" || label.includes("email") || label.includes("e-mail")) return Mail;
+  if (t === "phone") return Phone;
+  if (t === "number") return Hash;
+  if (t === "date") return Calendar;
+  if (t === "file") return Paperclip;
+  if (t === "radio") return CircleDot;
+  if (t === "checkbox") return CheckSquare;
+  if (t === "select") return ListFilter;
+  if (t === "textarea") return AlignLeft;
 
-  // Phone
-  if (t === "tel" || label.includes("phone") || label.includes("mobile") || label.includes("tel")) {
-    return Phone;
-  }
-
-  // Number / Age / Quantity
-  if (
-    t === "number" ||
-    label.includes("number") ||
-    label.includes("age") ||
-    label.includes("count") ||
-    label.includes("amount") ||
-    label.includes("quantity") ||
-    label.includes("price") ||
-    label.includes("cost")
-  ) {
-    return Hash;
-  }
-
-  // Date / Time / Appointment
-  if (t === "date" || t === "time" || label.includes("date") || label.includes("time") || label.includes("appointment") || label.includes("when")) {
-    return Calendar;
-  }
-
-  // File upload / Attachments
-  if (t === "file" || label.includes("file") || label.includes("upload") || label.includes("document") || label.includes("resume") || label.includes("attachment")) {
-    return Paperclip;
-  }
-
-  // Choice / Selection types
-  if (t === "radio" || label.includes("radio")) {
-    return CircleDot;
-  }
-  if (t === "checkbox" || label.includes("checkbox") || label.includes("agree") || label.includes("consent")) {
-    return CheckSquare;
-  }
-  if (t === "select" || label.includes("select") || label.includes("choose") || label.includes("category") || label.includes("dropdown")) {
-    return ListFilter;
-  }
-
-  // Textarea / Comments
-  if (t === "textarea" || label.includes("comment") || label.includes("message") || label.includes("description") || label.includes("note") || label.includes("details")) {
-    return Lightbulb;
-  }
-
-  // Default text field
   return Type;
 }
 
-/**
- * Standardized field label with contextual icon and required/optional badge
- */
 export function FieldLabelHeader({
   field,
   htmlFor,
@@ -151,13 +139,9 @@ export function FieldLabelHeader({
       </label>
 
       {field.required ? (
-        <span className="text-xs font-semibold text-error select-none">
-          *
-        </span>
+        <span className="text-xs font-semibold text-error select-none">*</span>
       ) : (
-        <span className="text-xs font-medium text-outline select-none">
-          (Optional)
-        </span>
+        <span className="text-xs font-medium text-outline select-none">(Optional)</span>
       )}
     </div>
   );
