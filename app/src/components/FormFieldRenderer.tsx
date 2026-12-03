@@ -1,5 +1,5 @@
 import type { FormField } from "../lib/form-types";
-import { FieldLabelHeader } from "../lib/field-icons";
+import { FieldControlIcon, FieldLabelHeader } from "../lib/field-icons";
 import {
   isContentType,
   normalizeFrontendType,
@@ -25,6 +25,7 @@ export const formControlClass =
 
 export function MultiSelectControl({
   id,
+  field,
   options,
   value,
   placeholder,
@@ -32,6 +33,7 @@ export function MultiSelectControl({
   onChange,
 }: {
   id: string;
+  field: FormField;
   options: NonNullable<FormField["options"]>;
   value: string[];
   placeholder?: string;
@@ -73,6 +75,7 @@ export function MultiSelectControl({
               : "border-surface-container-highest hover:border-outline-variant"
         }`}
       >
+        <FieldControlIcon field={field} />
         <div className="flex flex-wrap gap-1.5 min-w-0 flex-1">
           {value.length > 0 ? (
             value.map((val) => {
@@ -190,19 +193,25 @@ function PhoneControl({
           </option>
         ))}
       </select>
-      <input
-        id={id}
-        name={field.id}
-        type="tel"
-        aria-invalid={invalid}
-        value={local}
-        placeholder={field.placeholder || "(555) 123-4567"}
-        onChange={(e) => {
-          const digits = e.target.value.replace(/[^\d]/g, "");
-          onChange(digits ? `${country.dialCode}${digits}` : "");
-        }}
-        className={`flex-1 ${formControlClass}`}
-      />
+      <div className="relative min-w-0 flex-1">
+        <FieldControlIcon
+          field={field}
+          className="absolute left-4 top-1/2 -translate-y-1/2"
+        />
+        <input
+          id={id}
+          name={field.id}
+          type="tel"
+          aria-invalid={invalid}
+          value={local}
+          placeholder={field.placeholder || "(555) 123-4567"}
+          onChange={(e) => {
+            const digits = e.target.value.replace(/[^\d]/g, "");
+            onChange(digits ? `${country.dialCode}${digits}` : "");
+          }}
+          className={`flex-1 ${formControlClass} pl-11`}
+        />
+      </div>
     </div>
   );
 }
@@ -374,10 +383,8 @@ export default function FormFieldRenderer({
               return (
                 <label
                   key={index}
-                  className={`flex min-h-11.5 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm sm:text-base shadow-2xs transition-all ${
-                    isChecked
-                      ? "border-primary-container bg-primary-fixed/25 font-medium text-on-surface ring-1 ring-primary-container/30"
-                      : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-primary-fixed/10"
+                  className={`flex min-h-11.5 cursor-pointer items-center gap-3 bg-white px-2 py-2 text-sm sm:text-base text-on-surface ${
+                    isChecked ? "font-medium" : ""
                   }`}
                 >
                   <input
@@ -424,7 +431,7 @@ export default function FormFieldRenderer({
       <>
         <div className="min-w-0">
           <FieldLabelHeader field={field} htmlFor={id} />
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-surface-container-highest bg-surface px-4 py-3 text-sm sm:text-base font-medium shadow-2xs transition-all hover:border-outline-variant hover:bg-primary-fixed/10">
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 bg-white px-2 py-2 text-sm sm:text-base font-medium text-on-surface">
             <input
               id={id}
               name={field.id}
@@ -460,18 +467,21 @@ export default function FormFieldRenderer({
       )}
 
       {type === "textarea" ? (
-        <textarea
-          id={id}
-          name={field.id}
-          required={field.required}
-          rows={field.rows ?? 4}
-          value={strValue}
-          aria-invalid={invalid}
-          aria-describedby={describedBy}
-          placeholder={field.placeholder || "Share your response..."}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full min-h-24 rounded-xl border border-surface-container-highest bg-surface p-4 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
-        />
+        <div className="relative">
+          <FieldControlIcon field={field} className="absolute left-4 top-4" />
+          <textarea
+            id={id}
+            name={field.id}
+            required={field.required}
+            rows={field.rows ?? 4}
+            value={strValue}
+            aria-invalid={invalid}
+            aria-describedby={describedBy}
+            placeholder={field.placeholder || "Share your response..."}
+            onChange={(e) => onChange(e.target.value)}
+            className="w-full min-h-24 rounded-xl border border-surface-container-highest bg-surface py-4 pl-11 pr-4 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
+          />
+        </div>
       ) : type === "select" ? (
         <CustomSelect
           id={id}
@@ -482,10 +492,12 @@ export default function FormFieldRenderer({
           placeholder={field.placeholder || "Choose an option"}
           error={invalid}
           required={field.required}
+          leadingIcon={<FieldControlIcon field={field} />}
         />
       ) : type === "multi_select" ? (
         <MultiSelectControl
           id={id}
+          field={field}
           options={field.options || []}
           value={Array.isArray(value) ? value : []}
           placeholder={field.placeholder}
@@ -508,12 +520,13 @@ export default function FormFieldRenderer({
                 role="radio"
                 aria-checked={active}
                 onClick={() => onChange(item.val)}
-                className={`min-h-12 rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer ${
+                className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer ${
                   active
                     ? "border-primary-container bg-primary-fixed/40 text-primary ring-2 ring-primary-container/25 shadow-xs"
                     : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-white"
                 }`}
               >
+                {item.val === "yes" && <FieldControlIcon field={field} />}
                 {item.label}
               </button>
             );
@@ -565,19 +578,22 @@ export default function FormFieldRenderer({
         />
       ) : type === "time" ? (
         <div className="space-y-1">
-          <input
-            id={id}
-            name={field.id}
-            type="time"
-            required={field.required}
-            min={field.minTime}
-            max={field.maxTime}
-            value={strValue}
-            aria-invalid={invalid}
-            aria-describedby={describedBy}
-            onChange={(e) => onChange(e.target.value)}
-            className={formControlClass}
-          />
+          <div className="relative">
+            <FieldControlIcon field={field} className="absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              id={id}
+              name={field.id}
+              type="time"
+              required={field.required}
+              min={field.minTime}
+              max={field.maxTime}
+              value={strValue}
+              aria-invalid={invalid}
+              aria-describedby={describedBy}
+              onChange={(e) => onChange(e.target.value)}
+              className={`${formControlClass} pl-11`}
+            />
+          </div>
           {strValue && (field.timeFormat ?? "12h") === "12h" && (
             <p className="text-[11px] font-medium text-on-surface-variant">
               Selected: {format12HourTime(strValue)}
@@ -585,23 +601,27 @@ export default function FormFieldRenderer({
           )}
         </div>
       ) : type === "datetime" ? (
-        <input
-          id={id}
-          name={field.id}
-          type="datetime-local"
-          required={field.required}
-          min={field.minDateTime}
-          max={field.maxDateTime}
-          value={strValue}
-          aria-invalid={invalid}
-          aria-describedby={describedBy}
-          onChange={(e) => onChange(e.target.value)}
-          className={formControlClass}
-        />
+        <div className="relative">
+          <FieldControlIcon field={field} className="absolute left-4 top-1/2 -translate-y-1/2" />
+          <input
+            id={id}
+            name={field.id}
+            type="datetime-local"
+            required={field.required}
+            min={field.minDateTime}
+            max={field.maxDateTime}
+            value={strValue}
+            aria-invalid={invalid}
+            aria-describedby={describedBy}
+            onChange={(e) => onChange(e.target.value)}
+            className={`${formControlClass} pl-11`}
+          />
+        </div>
       ) : type === "date_range" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
+          <div className="relative">
             <span className="mb-1 block text-[11px] font-medium text-on-surface-variant">Start Date</span>
+            <FieldControlIcon field={field} className="absolute left-4 top-8" />
             <input
               id={`${id}-start`}
               type="date"
@@ -610,7 +630,7 @@ export default function FormFieldRenderer({
               value={value?.start || ""}
               aria-invalid={invalid}
               onChange={(e) => onChange({ ...(value || {}), start: e.target.value })}
-              className={formControlClass}
+              className={`${formControlClass} pl-11`}
             />
           </div>
           <div>
@@ -630,7 +650,10 @@ export default function FormFieldRenderer({
       ) : type === "slider" ? (
         <div className="rounded-xl border border-surface-container-highest bg-surface px-4 py-3.5 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-on-surface-variant font-medium">Adjust value</span>
+            <span className="flex items-center gap-2 text-on-surface-variant font-medium">
+              <FieldControlIcon field={field} />
+              Adjust value
+            </span>
             <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 font-bold text-primary">
               {strValue !== "" ? strValue : field.min ?? 0}
             </span>
@@ -663,13 +686,19 @@ export default function FormFieldRenderer({
                   <span className="text-error ml-0.5">*</span>
                 )}
               </label>
-              <input
-                type="text"
-                placeholder="123 Main St"
-                value={value?.street || ""}
-                onChange={(e) => onChange({ ...(value || {}), street: e.target.value })}
-                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
-              />
+              <div className="relative">
+                <FieldControlIcon
+                  field={field}
+                  className="absolute left-3 top-1/2 -translate-y-1/2"
+                />
+                <input
+                  type="text"
+                  placeholder="123 Main St"
+                  value={value?.street || ""}
+                  onChange={(e) => onChange({ ...(value || {}), street: e.target.value })}
+                  className="w-full rounded-lg border border-surface-container-highest bg-white py-2 pl-9 pr-3 text-sm text-on-surface outline-none focus:border-primary-container"
+                />
+              </div>
             </div>
           )}
           {(field.addressFields?.city?.enabled ?? true) && (
@@ -764,42 +793,45 @@ export default function FormFieldRenderer({
           }}
         />
       ) : (
-        <input
-          id={id}
-          name={field.id}
-          required={field.required}
-          type={
-            type === "email"
-              ? "email"
-              : type === "number"
-                ? "number"
-                : type === "date"
-                  ? "date"
+        <div className="relative">
+          <FieldControlIcon field={field} className="absolute left-4 top-1/2 -translate-y-1/2" />
+          <input
+            id={id}
+            name={field.id}
+            required={field.required}
+            type={
+              type === "email"
+                ? "email"
+                : type === "number"
+                  ? "number"
+                  : type === "date"
+                    ? "date"
+                    : type === "url"
+                      ? "url"
+                      : "text"
+            }
+            value={strValue}
+            step={type === "number" ? (field.step ?? "any") : undefined}
+            min={type === "date" ? field.minDate : field.min}
+            max={type === "date" ? field.maxDate : field.max}
+            minLength={field.minLength}
+            maxLength={field.maxLength}
+            aria-invalid={invalid}
+            aria-describedby={describedBy}
+            placeholder={
+              field.placeholder ||
+              (type === "number"
+                ? "Enter number"
+                : type === "email"
+                  ? "Enter your email"
                   : type === "url"
-                    ? "url"
-                    : "text"
-          }
-          value={strValue}
-          step={type === "number" ? (field.step ?? "any") : undefined}
-          min={type === "date" ? field.minDate : field.min}
-          max={type === "date" ? field.maxDate : field.max}
-          minLength={field.minLength}
-          maxLength={field.maxLength}
-          aria-invalid={invalid}
-          aria-describedby={describedBy}
-          placeholder={
-            field.placeholder ||
-            (type === "number"
-              ? "Enter number"
-              : type === "email"
-                ? "Enter your email"
-                : type === "url"
-                  ? "https://example.com"
-                  : "Enter text")
-          }
-          onChange={(e) => onChange(e.target.value)}
-          className={formControlClass}
-        />
+                    ? "https://example.com"
+                    : "Enter text")
+            }
+            onChange={(e) => onChange(e.target.value)}
+            className={`${formControlClass} pl-11`}
+          />
+        </div>
       )}
 
       <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-xs text-error font-medium">
