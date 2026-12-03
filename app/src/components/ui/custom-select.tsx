@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Check } from "lucide-react";
+import type { ReactNode } from "react";
 import type { FieldOptionItem } from "../../lib/form-types";
 import { getOptionLabel, getOptionValue } from "../../lib/field-options";
 
@@ -14,6 +15,7 @@ export interface CustomSelectProps {
   error?: boolean;
   className?: string;
   required?: boolean;
+  leadingIcon?: ReactNode;
 }
 
 export default function CustomSelect({
@@ -27,6 +29,7 @@ export default function CustomSelect({
   error = false,
   className = "",
   required = false,
+  leadingIcon,
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,7 +74,7 @@ export default function CustomSelect({
         aria-expanded={isOpen}
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
-        className={`flex w-full min-h-12 items-center justify-between gap-2 rounded-xl border bg-surface px-4 py-3 text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
+        className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-xl border bg-surface py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
           isOpen
             ? "border-primary-container bg-white ring-3 ring-primary-container/20 shadow-xs"
             : error
@@ -79,6 +82,7 @@ export default function CustomSelect({
               : "border-surface-container-highest hover:border-outline-variant focus:border-primary-container focus:ring-primary-container/20"
         } ${disabled ? "cursor-not-allowed opacity-60 bg-gray-100" : "cursor-pointer"}`}
       >
+        {leadingIcon && <span className="pointer-events-none absolute left-4">{leadingIcon}</span>}
         <span
           className={`truncate font-normal ${
             selectedDisplay ? "text-on-surface font-medium" : "text-gray-400"
