@@ -4,6 +4,8 @@ export type FormLayoutTier = "small" | "medium" | "large";
 
 export interface FormFieldLike {
   type?: string;
+  label?: string;
+  placeholder?: string;
   options?: any[];
   config?: {
     options?: any[];
@@ -24,6 +26,26 @@ export interface FormLayoutConfig {
   getFieldSpanClass: (field: FormFieldLike) => string;
 }
 
+function isTermsAndConditionsField(field: FormFieldLike): boolean {
+  if (normalizeFrontendType(field.type) !== "checkbox") return false;
+
+  const options = field.options || field.config?.options || [];
+  const text = [
+    field.label,
+    field.placeholder,
+    ...options.map((option) =>
+      typeof option === "string" ? option : option?.label
+    ),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    /\bterms?\s*(?:&|and)\s*conditions?\b/i.test(text) ||
+    /\b(?:accept|agree)\b.*\b(?:terms?|conditions?)\b/i.test(text)
+  );
+}
+
 /**
  * Inspects a form's fields to determine its optimal responsive layout.
  * Content/layout elements do not inflate respondent field counts and span cleanly across grid columns.
@@ -41,8 +63,6 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
 
   const hasWideFields = fields.some((f) => {
     const t = normalizeFrontendType(f.type);
-    const opts = f.options || f.config?.options;
-    const hasManyOptions = Array.isArray(opts) && opts.length > 2;
     return (
       t === "textarea" ||
       t === "file" ||
@@ -50,7 +70,7 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
       t === "signature" ||
       t === "address" ||
       t === "date_range" ||
-      ((t === "radio" || t === "checkbox") && hasManyOptions)
+      isTermsAndConditionsField(f)
     );
   });
 
@@ -59,21 +79,16 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
 
   const computeSpan = (field: FormFieldLike, maxCols: 2 | 3) => {
     const t = normalizeFrontendType(field.type);
-    const opts = field.options || field.config?.options;
-    const optionsCount = Array.isArray(opts) ? opts.length : 0;
-
     if (t === "hidden") return "hidden";
     if (isContentType(t) || t === "address" || t === "signature") {
       return "col-span-full";
     }
+    if (isTermsAndConditionsField(field)) return "col-span-full";
     if (t === "date_range" || t === "image_upload") {
       return maxCols === 3 ? "col-span-1 md:col-span-2 lg:col-span-2" : "col-span-1 md:col-span-2";
     }
     if (t === "textarea" || t === "file") {
       return "col-span-1";
-    }
-    if ((t === "radio" || t === "checkbox") && optionsCount >= 3) {
-      return maxCols === 3 ? "col-span-1 md:col-span-2 lg:col-span-2" : "col-span-1 md:col-span-2";
     }
     return "col-span-1";
   };
