@@ -117,6 +117,17 @@ export function getFieldIcon(field: FieldIconLookup): LucideIcon {
   return Type;
 }
 
+export function FieldControlIcon({
+  field,
+  className = "",
+}: {
+  field: FieldIconLookup;
+  className?: string;
+}) {
+  const Icon = getFieldIcon(field);
+  return <Icon className={`size-4 shrink-0 text-primary ${className}`} aria-hidden="true" />;
+}
+
 export function FieldLabelHeader({
   field,
   htmlFor,
@@ -124,17 +135,12 @@ export function FieldLabelHeader({
   field: { label: string; type?: string; required?: boolean };
   htmlFor?: string;
 }) {
-  const Icon = getFieldIcon(field);
-
   return (
     <div className="flex flex-wrap items-center gap-1.5 mb-2">
       <label
         htmlFor={htmlFor}
-        className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-on-surface sm:text-[15px]"
+        className="inline-flex items-center text-sm font-semibold tracking-tight text-on-surface sm:text-[15px]"
       >
-        <span className="flex size-5 shrink-0 items-center justify-center text-primary">
-          <Icon className="size-4" aria-hidden="true" />
-        </span>
         <span className="min-w-0 wrap-break-word">{field.label}</span>
       </label>
 
