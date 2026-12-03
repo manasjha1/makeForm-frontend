@@ -372,7 +372,7 @@ export default function FormFieldRenderer({
       <>
         <div className="min-w-0">
           <FieldLabelHeader field={field} />
-          <div className="grid gap-2.5">
+          <div className="grid gap-1">
             {field.options?.map((option, index) => {
               const optLabel = getOptionLabel(option);
               const optVal = getOptionValue(option);
@@ -383,7 +383,7 @@ export default function FormFieldRenderer({
               return (
                 <label
                   key={index}
-                  className={`flex min-h-11.5 cursor-pointer items-center gap-3 bg-white px-2 py-2 text-sm sm:text-base text-on-surface ${
+                  className={`flex cursor-pointer items-center gap-2 bg-white text-sm sm:text-base text-on-surface ${
                     isChecked ? "font-medium" : ""
                   }`}
                 >
@@ -431,7 +431,7 @@ export default function FormFieldRenderer({
       <>
         <div className="min-w-0">
           <FieldLabelHeader field={field} htmlFor={id} />
-          <label className="flex min-h-12 cursor-pointer items-center gap-3 bg-white px-2 py-2 text-sm sm:text-base font-medium text-on-surface">
+          <label className="flex cursor-pointer items-center gap-2 bg-white text-sm sm:text-base font-medium text-on-surface">
             <input
               id={id}
               name={field.id}
