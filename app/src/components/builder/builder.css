@@ -533,6 +533,41 @@
   text-align: center;
   color: var(--studio-muted);
 }
+.studio-page-loading {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.studio-page-progress {
+  width: 160px;
+  height: 2px;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+.studio-page-progress span {
+  display: block;
+  width: 26px;
+  height: 100%;
+  background: #222;
+  animation: studio-progress-slide 1.4s ease-in-out infinite;
+}
+@keyframes studio-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(620%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-page-progress span {
+    width: 25%;
+    animation: none;
+  }
+}
 .studio-preview {
   width: 100%;
   max-width: none;
