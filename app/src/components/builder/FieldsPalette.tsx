@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ChevronDown,
   ChevronRight,
   AlignLeft,
   FileText,
@@ -21,6 +20,13 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../ui/collapsible";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 import { dropTargetIndex } from "../../lib/studio-model";
 
 const filterCategories = ["All", ...FIELD_CATEGORIES] as const;
@@ -174,20 +180,30 @@ export default function FieldsPalette({
         </div>
 
         {view === "fields" && (
-          <label className="studio-palette-context">
-            <span className="sr-only">Field category</span>
-            <select
-              value={categoryFilter}
-              onChange={(event) => setCategoryFilter(event.target.value)}
-            >
-              {filterCategories.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All" ? "All Categories (26)" : item}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={15} aria-hidden="true" />
-          </label>
+          <div className="studio-palette-context">
+            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+              <SelectTrigger
+                className="studio-palette-context-trigger"
+                aria-label="Field category"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent
+                className="studio-palette-context-content"
+                align="start"
+              >
+                {filterCategories.map((item) => (
+                  <SelectItem
+                    className="studio-select-item"
+                    key={item}
+                    value={item}
+                  >
+                    {item === "All" ? "All Categories (26)" : item}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         )}
 
         <div className="studio-palette-search">
