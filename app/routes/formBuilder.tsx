@@ -465,9 +465,11 @@ export default function FormBuilder() {
       )}
 
       {isLoadingRemote ? (
-        <main className="studio-empty" role="status">
-          <RefreshCw size={24} className="mx-auto mb-3 animate-spin text-primary" />
-          Loading saved form configuration…
+        <main className="studio-page-loading" role="status" aria-label="Loading form">
+          <div className="studio-page-progress" aria-hidden="true">
+            <span />
+          </div>
+          <span className="sr-only">Loading saved form configuration…</span>
         </main>
       ) : loadError ? (
         <main className="mx-auto max-w-lg px-6 py-16 text-center">
@@ -530,8 +532,11 @@ export default function FormBuilder() {
           </section>
         </main>
       ) : !form ? (
-        <main className="studio-empty" role="status">
-          Loading your form studio…
+        <main className="studio-page-loading" role="status" aria-label="Loading form">
+          <div className="studio-page-progress" aria-hidden="true">
+            <span />
+          </div>
+          <span className="sr-only">Loading your form studio…</span>
         </main>
       ) : preview ? (
         <main className="studio-preview">
