@@ -25,6 +25,11 @@ import { dropTargetIndex } from "../../lib/studio-model";
 
 const filterCategories = ["All", ...FIELD_CATEGORIES] as const;
 
+type LayerDropTarget = {
+  id: string | null;
+  position: "before" | "after";
+};
+
 export default function FieldsPalette({
   onAdd,
   formFields,
@@ -49,7 +54,7 @@ export default function FieldsPalette({
   const [expandedLayerSections, setExpandedLayerSections] = useState<Set<string>>(
     () => new Set()
   );
-  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
+  const [dropTarget, setDropTarget] = useState<LayerDropTarget | null>(null);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -102,19 +107,36 @@ export default function FieldsPalette({
     });
   };
 
+  const getDropPosition = (
+    event: React.DragEvent,
+    targetId: string | null
+  ): LayerDropTarget["position"] => {
+    if (targetId === null) return "after";
+    const bounds = event.currentTarget.getBoundingClientRect();
+    return event.clientY < bounds.top + bounds.height / 2 ? "before" : "after";
+  };
+
   const dragOverLayer = (event: React.DragEvent, targetId: string | null) => {
     if (!event.dataTransfer.types.includes("application/makeform-id")) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
-    setDropTargetId(targetId);
+    const position = getDropPosition(event, targetId);
+    setDropTarget({ id: targetId, position });
   };
 
-  const dropLayer = (event: React.DragEvent, index: number) => {
+  const dropLayer = (
+    event: React.DragEvent,
+    index: number,
+    targetId: string | null
+  ) => {
     event.preventDefault();
     event.stopPropagation();
-    setDropTargetId(null);
+    setDropTarget(null);
     const id = event.dataTransfer.getData("application/makeform-id");
-    if (id) onMove(id, dropTargetIndex(formFields, id, index));
+    if (!id) return;
+    const position = getDropPosition(event, targetId);
+    const slot = targetId === null ? index : index + (position === "after" ? 1 : 0);
+    onMove(id, dropTargetIndex(formFields, id, slot));
   };
 
   return (
@@ -283,7 +305,7 @@ export default function FieldsPalette({
           aria-label="Current form layers"
           onDragLeave={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-              setDropTargetId(null);
+              setDropTarget(null);
           }}
         >
           {visibleLayers.length ? (
@@ -310,14 +332,16 @@ export default function FieldsPalette({
               ];
               return (
                 <Collapsible
-                  className="studio-layer-entry"
+                  className={`studio-layer-entry ${
+                    dropTarget?.id === field.id ? `drop-${dropTarget.position}` : ""
+                  }`}
                   key={field.id}
                   open={expanded}
                   onOpenChange={() => toggleLayer(field.id)}
                   onDragOver={(event) => dragOverLayer(event, field.id)}
-                  onDrop={(event) => dropLayer(event, fieldIndex)}
+                  onDrop={(event) => dropLayer(event, fieldIndex, field.id)}
                 >
-                  <Card className={`studio-layer-card ${selected ? "selected" : ""} ${dropTargetId === field.id ? "drag-over" : ""}`}>
+                  <Card className={`studio-layer-card ${selected ? "selected" : ""}`}>
                     <div className={`studio-layer-heading ${selected ? "selected" : ""}`}>
                       <CollapsibleTrigger asChild>
                         <button
@@ -344,7 +368,7 @@ export default function FieldsPalette({
                           event.dataTransfer.setData("application/makeform-id", field.id);
                           event.dataTransfer.effectAllowed = "move";
                         }}
-                        onDragEnd={() => setDropTargetId(null)}
+                        onDragEnd={() => setDropTarget(null)}
                       >
                         <GripVertical size={14} aria-hidden="true" />
                       </button>
@@ -447,9 +471,11 @@ export default function FieldsPalette({
           )}
           {visibleLayers.length > 0 && !query && (
             <div
-              className={`studio-layer-drop-end ${dropTargetId === "end" ? "active" : ""}`}
-              onDragOver={(event) => dragOverLayer(event, "end")}
-              onDrop={(event) => dropLayer(event, formFields.length)}
+              className={`studio-layer-drop-end ${
+                dropTarget?.id === null ? "active" : ""
+              }`}
+              onDragOver={(event) => dragOverLayer(event, null)}
+              onDrop={(event) => dropLayer(event, formFields.length, null)}
             >
               Drop at end
             </div>
