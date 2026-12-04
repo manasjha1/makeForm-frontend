@@ -348,9 +348,8 @@ export default function FieldsPalette({
               ];
               return (
                 <Collapsible
-                  className={`studio-layer-entry ${
-                    dropTarget?.id === field.id ? `drop-${dropTarget.position}` : ""
-                  }`}
+                  className={`studio-layer-entry ${dropTarget?.id === field.id ? `drop-${dropTarget.position}` : ""
+                    }`}
                   key={field.id}
                   open={expanded}
                   onOpenChange={() => toggleLayer(field.id)}
@@ -487,9 +486,8 @@ export default function FieldsPalette({
           )}
           {visibleLayers.length > 0 && !query && (
             <div
-              className={`studio-layer-drop-end ${
-                dropTarget?.id === null ? "active" : ""
-              }`}
+              className={`studio-layer-drop-end ${dropTarget?.id === null ? "active" : ""
+                }`}
               onDragOver={(event) => dragOverLayer(event, null)}
               onDrop={(event) => dropLayer(event, formFields.length, null)}
             >
