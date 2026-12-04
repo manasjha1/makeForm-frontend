@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -14,6 +14,12 @@ import {
 import { fieldCatalog, fieldIcon } from "./field-catalog";
 import type { FieldType, FormField } from "../../lib/form-types";
 import { FIELD_CATEGORIES, type FieldCategory } from "../../lib/field-registry";
+import { Card } from "../ui/card";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../ui/collapsible";
 
 const filterCategories = ["All", ...FIELD_CATEGORIES] as const;
 
@@ -39,6 +45,11 @@ export default function FieldsPalette({
   const [expandedLayerSections, setExpandedLayerSections] = useState<Set<string>>(
     () => new Set()
   );
+
+  useEffect(() => {
+    if (!selectedId) return;
+    setExpandedLayers((current) => new Set(current).add(selectedId));
+  }, [selectedId]);
 
   const query = search.trim().toLowerCase();
 
@@ -247,11 +258,12 @@ export default function FieldsPalette({
           </p>
         </>
       ) : (
-        <div className="studio-palette-items" aria-label="Current form layers">
+        <div className="studio-palette-items studio-layer-list" aria-label="Current form layers">
           {visibleLayers.length ? (
             visibleLayers.map((field) => {
               const Icon = fieldIcon(field.type);
               const expanded = expandedLayers.has(field.id);
+              const selected = selectedId === field.id;
               const detailsId = `studio-layer-details-${field.id}`;
               const sections = [
                 { id: "label", title: "Label", value: field.label, icon: Type },
@@ -269,41 +281,46 @@ export default function FieldsPalette({
                 },
               ];
               return (
-                <div className="studio-layer-entry" key={field.id}>
-                  <div className={`studio-layer-heading ${selectedId === field.id ? "selected" : ""}`}>
-                    <button
-                      type="button"
-                      className="studio-layer-toggle"
-                      aria-label={`${expanded ? "Collapse" : "Expand"} ${field.label || "field"} details`}
-                      aria-expanded={expanded}
-                      aria-controls={detailsId}
-                      onClick={() => toggleLayer(field.id)}
-                    >
-                      <ChevronRight
-                        className={expanded ? "studio-layer-chevron expanded" : "studio-layer-chevron"}
-                        size={13}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    <button
-                      type="button"
-                      className="studio-palette-row"
-                      aria-pressed={selectedId === field.id}
-                      onClick={() => onSelect(field.id)}
-                    >
-                      <span className="studio-palette-row-icon layer">
-                        <Icon size={15} />
-                      </span>
-                      <span className="studio-palette-row-content">
-                        <span className="studio-palette-row-title">
-                          {field.label || "Untitled field"}
+                <Collapsible
+                  className="studio-layer-entry"
+                  key={field.id}
+                  open={expanded}
+                  onOpenChange={() => toggleLayer(field.id)}
+                >
+                  <Card className={`studio-layer-card ${selected ? "selected" : ""}`}>
+                    <div className={`studio-layer-heading ${selected ? "selected" : ""}`}>
+                      <CollapsibleTrigger asChild>
+                        <button
+                          type="button"
+                          className="studio-layer-toggle"
+                          aria-label={`${expanded ? "Collapse" : "Expand"} ${field.label || "field"} details`}
+                          aria-controls={detailsId}
+                        >
+                          <ChevronRight
+                            className={expanded ? "studio-layer-chevron expanded" : "studio-layer-chevron"}
+                            size={13}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </CollapsibleTrigger>
+                      <button
+                        type="button"
+                        className="studio-palette-row"
+                        aria-pressed={selected}
+                        onClick={() => onSelect(field.id)}
+                      >
+                        <span className="studio-palette-row-icon layer">
+                          <Icon size={15} aria-hidden="true" />
                         </span>
-                      </span>
-                    </button>
-                  </div>
-                  {expanded && (
-                    <div
-                      className={`studio-layer-details ${selectedId === field.id ? "selected" : ""}`}
+                        <span className="studio-palette-row-content">
+                          <span className="studio-palette-row-title">
+                            {field.label || "Untitled field"}
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                    <CollapsibleContent
+                      className={`studio-layer-details ${selected ? "selected" : ""}`}
                       id={detailsId}
                     >
                       {sections.map((section) => {
@@ -312,58 +329,64 @@ export default function FieldsPalette({
                         const sectionDetailsId = `${detailsId}-${section.id}`;
                         const SectionIcon = section.icon;
                         return (
-                          <div className="studio-layer-section" key={section.id}>
-                            <button
-                              type="button"
-                              className="studio-layer-section-toggle"
-                              aria-expanded={sectionExpanded}
-                              aria-controls={sectionDetailsId}
-                              onClick={() => toggleLayerSection(sectionKey)}
+                          <Collapsible
+                            className="studio-layer-section"
+                            key={section.id}
+                            open={sectionExpanded}
+                            onOpenChange={() => toggleLayerSection(sectionKey)}
+                          >
+                            <CollapsibleTrigger asChild>
+                              <button
+                                type="button"
+                                className="studio-layer-section-toggle"
+                                aria-controls={sectionDetailsId}
+                              >
+                                <ChevronRight
+                                  className={
+                                    sectionExpanded
+                                      ? "studio-layer-chevron expanded"
+                                      : "studio-layer-chevron"
+                                  }
+                                  size={12}
+                                  aria-hidden="true"
+                                />
+                                <SectionIcon
+                                  className="studio-layer-section-icon"
+                                  size={13}
+                                  aria-hidden="true"
+                                />
+                                <span>{section.title}</span>
+                              </button>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent
+                              className="studio-layer-section-value"
+                              id={sectionDetailsId}
                             >
-                              <ChevronRight
-                                className={
-                                  sectionExpanded
-                                    ? "studio-layer-chevron expanded"
-                                    : "studio-layer-chevron"
-                                }
-                                size={12}
-                                aria-hidden="true"
-                              />
-                              <SectionIcon
-                                className="studio-layer-section-icon"
-                                size={13}
-                                aria-hidden="true"
-                              />
-                              <span>{section.title}</span>
-                            </button>
-                            {sectionExpanded && (
-                              <div className="studio-layer-section-value" id={sectionDetailsId}>
-                                {section.id === "help-text" ? (
-                                  <textarea
-                                    className="studio-control"
-                                    aria-label={section.title}
-                                    rows={2}
-                                    readOnly
-                                    value={section.value}
-                                    placeholder="No help text set"
-                                  />
-                                ) : (
-                                  <input
-                                    className="studio-control"
-                                    aria-label={`${section.title} value`}
-                                    readOnly
-                                    value={section.value}
-                                    placeholder={`No ${section.title.toLowerCase()} set`}
-                                  />
-                                )}
-                              </div>
-                            )}
-                          </div>
+                              {section.id === "help-text" ? (
+                                <textarea
+                                  className="studio-control"
+                                  aria-label={section.title}
+                                  rows={2}
+                                  readOnly
+                                  value={section.value}
+                                  placeholder="No help text set"
+                                />
+                              ) : (
+                                <input
+                                  className="studio-control"
+                                  aria-label={`${section.title} value`}
+                                  readOnly
+                                  value={section.value}
+                                  placeholder={`No ${section.title.toLowerCase()} set`}
+                                />
+                              )}
+                            </CollapsibleContent>
+                          </Collapsible>
                         );
                       })}
-                    </div>
-                  )}
-                </div>
+                    </CollapsibleContent>
+                  </Card>
+                </Collapsible>
               );
             })
           ) : (

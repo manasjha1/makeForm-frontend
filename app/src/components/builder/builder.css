@@ -1134,21 +1134,36 @@
 .studio-layer-entry {
   flex: 0 0 auto;
 }
+.studio-layer-list {
+  gap: 8px;
+  padding: 8px 10px;
+}
+.studio-layer-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(25 28 29 / 5%);
+}
+.studio-layer-card.selected {
+  box-shadow: 0 1px 2px rgb(25 28 29 / 5%);
+}
 .studio-layer-heading {
   display: flex;
   align-items: center;
-  gap: 2px;
-  border-radius: 5px;
+  gap: 4px;
+  min-height: 40px;
+  padding: 3px 7px 3px 4px;
+  border-radius: 0;
   background: transparent;
   transition: background-color 120ms ease;
 }
 .studio-layer-heading:hover,
 .studio-layer-heading:focus-within {
-  background: #f3f3f5;
+  background: #f8f7fb;
 }
 .studio-layer-heading.selected {
-  border-radius: 8px;
-  background: #8950ff;
+  background: var(--studio-primary);
 }
 .studio-layer-heading.selected .studio-palette-row-title,
 .studio-layer-heading.selected .studio-palette-row-detail,
@@ -1159,6 +1174,10 @@
 .studio-layer-heading.selected .studio-palette-row-title {
   font-weight: 600;
 }
+.studio-layer-heading.selected:hover,
+.studio-layer-heading.selected:focus-within {
+  background: var(--studio-primary);
+}
 .studio-layer-heading:hover .studio-palette-row,
 .studio-layer-heading:focus-within .studio-palette-row {
   background: transparent;
@@ -1166,8 +1185,8 @@
 .studio-layer-toggle {
   display: grid;
   flex: 0 0 18px;
-  width: 18px;
-  height: 28px;
+  width: 22px;
+  height: 32px;
   place-items: center;
   border-radius: 4px;
   color: #a0a0a6;
@@ -1187,8 +1206,7 @@
   min-width: 0;
 }
 .studio-layer-details {
-  margin: 0 0 5px 25px;
-  padding: 5px 7px 7px 10px;
+  padding: 7px 10px 9px;
   background: transparent;
   color: #65656b;
 }
@@ -1201,16 +1219,16 @@
 .studio-layer-section-toggle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   width: 100%;
-  min-height: 31px;
-  padding: 5px 7px;
+  min-height: 34px;
+  padding: 6px 8px;
   border: 0;
   border-radius: 5px;
   background: transparent;
   color: #39344c;
   text-align: left;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   transition: background-color 120ms ease;
 }
@@ -1228,8 +1246,8 @@
   color: #7562bd;
 }
 .studio-layer-section-value {
-  margin-left: 14px;
-  padding: 3px 8px 8px 25px;
+  margin-left: 16px;
+  padding: 4px 8px 9px 28px;
   border-left: 1px solid #d8d0f4;
 }
 .studio-layer-section-value .studio-control {
