@@ -194,13 +194,13 @@ export default function FieldsPalette({
                       />
                       {category}
                     </span>
-                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-outline border border-surface-container-highest">
+                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-outline">
                       {items.length}
                     </span>
                   </button>
 
                   {isExpanded && (
-                    <div className="grid grid-cols-1 gap-0.5 p-1 bg-white rounded-b-lg border-t border-[#ececef]">
+                    <div className="grid grid-cols-1 gap-0.5 p-1 bg-white rounded-b-lg">
                       {items.map(({ type, label, description, icon: Icon }) => (
                         <button
                           key={type}
