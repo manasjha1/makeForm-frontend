@@ -1143,10 +1143,13 @@
   border: 0;
   border-radius: 9px;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(25 28 29 / 5%);
+  box-shadow: none;
 }
 .studio-layer-card.selected {
-  box-shadow: 0 1px 2px rgb(25 28 29 / 5%);
+  box-shadow: none;
+}
+.studio-layer-entry[data-state="closed"] .studio-layer-card {
+  box-shadow: none;
 }
 .studio-layer-heading {
   display: flex;
