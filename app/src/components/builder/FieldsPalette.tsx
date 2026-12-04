@@ -4,6 +4,7 @@ import {
   ChevronRight,
   AlignLeft,
   FileText,
+  GripVertical,
   Layers,
   Lightbulb,
   Plus,
@@ -20,6 +21,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../ui/collapsible";
+import { dropTargetIndex } from "../../lib/studio-model";
 
 const filterCategories = ["All", ...FIELD_CATEGORIES] as const;
 
@@ -28,11 +30,13 @@ export default function FieldsPalette({
   formFields,
   selectedId,
   onSelect,
+  onMove,
 }: {
   onAdd: (type: FieldType) => void;
   formFields: FormField[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onMove: (id: string, index: number) => void;
 }) {
   const searchInput = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
@@ -45,6 +49,7 @@ export default function FieldsPalette({
   const [expandedLayerSections, setExpandedLayerSections] = useState<Set<string>>(
     () => new Set()
   );
+  const [dropTargetId, setDropTargetId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -95,6 +100,21 @@ export default function FieldsPalette({
       else next.add(key);
       return next;
     });
+  };
+
+  const dragOverLayer = (event: React.DragEvent, targetId: string | null) => {
+    if (!event.dataTransfer.types.includes("application/makeform-id")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    setDropTargetId(targetId);
+  };
+
+  const dropLayer = (event: React.DragEvent, index: number) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDropTargetId(null);
+    const id = event.dataTransfer.getData("application/makeform-id");
+    if (id) onMove(id, dropTargetIndex(formFields, id, index));
   };
 
   return (
@@ -258,12 +278,20 @@ export default function FieldsPalette({
           </p>
         </>
       ) : (
-        <div className="studio-palette-items studio-layer-list" aria-label="Current form layers">
+        <div
+          className="studio-palette-items studio-layer-list"
+          aria-label="Current form layers"
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+              setDropTargetId(null);
+          }}
+        >
           {visibleLayers.length ? (
             visibleLayers.map((field) => {
               const Icon = fieldIcon(field.type);
               const expanded = expandedLayers.has(field.id);
               const selected = selectedId === field.id;
+              const fieldIndex = formFields.findIndex((item) => item.id === field.id);
               const detailsId = `studio-layer-details-${field.id}`;
               const sections = [
                 { id: "label", title: "Label", value: field.label, icon: Type },
@@ -286,8 +314,10 @@ export default function FieldsPalette({
                   key={field.id}
                   open={expanded}
                   onOpenChange={() => toggleLayer(field.id)}
+                  onDragOver={(event) => dragOverLayer(event, field.id)}
+                  onDrop={(event) => dropLayer(event, fieldIndex)}
                 >
-                  <Card className={`studio-layer-card ${selected ? "selected" : ""}`}>
+                  <Card className={`studio-layer-card ${selected ? "selected" : ""} ${dropTargetId === field.id ? "drag-over" : ""}`}>
                     <div className={`studio-layer-heading ${selected ? "selected" : ""}`}>
                       <CollapsibleTrigger asChild>
                         <button
@@ -303,6 +333,21 @@ export default function FieldsPalette({
                           />
                         </button>
                       </CollapsibleTrigger>
+                      <button
+                        type="button"
+                        className="studio-layer-drag-handle"
+                        draggable
+                        aria-label={`Drag to reorder ${field.label || "field"}`}
+                        title="Drag to reorder"
+                        onClick={() => onSelect(field.id)}
+                        onDragStart={(event) => {
+                          event.dataTransfer.setData("application/makeform-id", field.id);
+                          event.dataTransfer.effectAllowed = "move";
+                        }}
+                        onDragEnd={() => setDropTargetId(null)}
+                      >
+                        <GripVertical size={14} aria-hidden="true" />
+                      </button>
                       <button
                         type="button"
                         className="studio-palette-row"
@@ -398,6 +443,15 @@ export default function FieldsPalette({
                   ? "Try another search."
                   : "Add fields to your form to see them here."}
               </p>
+            </div>
+          )}
+          {visibleLayers.length > 0 && !query && (
+            <div
+              className={`studio-layer-drop-end ${dropTargetId === "end" ? "active" : ""}`}
+              onDragOver={(event) => dragOverLayer(event, "end")}
+              onDrop={(event) => dropLayer(event, formFields.length)}
+            >
+              Drop at end
             </div>
           )}
         </div>
