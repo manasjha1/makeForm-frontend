@@ -1072,11 +1072,12 @@
 }
 .studio-select-item[data-highlighted] {
   background: #f2f0ff;
-  color: var(--studio-primary);
+  color: #111;
 }
 .studio-select-item[data-state="checked"] {
-  background: var(--studio-primary);
-  color: #fff;
+  background: #e9e9ed;
+  color: #111;
+  font-weight: 600;
 }
 .studio-select-item-indicator {
   position: absolute;
