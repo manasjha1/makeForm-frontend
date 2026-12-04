@@ -565,6 +565,10 @@ export default function FormBuilder() {
             formFields={form.fields}
             selectedId={selectedId}
             onSelect={setSelectedId}
+            onMove={(id, index) => {
+              const next = moveField(form, id, index);
+              if (next !== form) change(next);
+            }}
           />
           <FormCanvas
             form={form}
