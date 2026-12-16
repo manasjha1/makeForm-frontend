@@ -6,6 +6,7 @@ const API_URLS = {
     VERIFY_OTP: `${BASE_URL}/auth/verify-email`,
     RESEND_OTP: `${BASE_URL}/auth/resend-verification`,
     LOGIN: `${BASE_URL}/auth/login`,
+    LOGOUT: `${BASE_URL}/auth/logout`,
     ME: `${BASE_URL}/auth/me`,
   },
   FORMS: {
