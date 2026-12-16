@@ -24,13 +24,15 @@ test("form layouts follow field-count thresholds", () => {
     }
     const wideLayout = inspectFormLayout(Array.from({ length: 9 }, (_, i) => field(String(i))));
     assert.equal(wideLayout.tier, "large");
-    assert.match(wideLayout.cardClass, /max-w-7xl/);
+    assert.match(wideLayout.cardClass, /max-w-6xl/);
+    assert.match(wideLayout.gridClass, /md:grid-cols-2/);
+    assert.doesNotMatch(wideLayout.gridClass, /lg:grid-cols-3/);
 });
-test("advanced fields occupy one column in multi-column layouts", () => {
+test("wide fields span full width in multi-column layouts", () => {
     for (const count of [5, 9]) {
         const layout = inspectFormLayout(Array.from({ length: count }, (_, i) => field(String(i))));
-        assert.equal(layout.getFieldSpanClass(field("description", { type: "textarea" })), "col-span-1");
-        assert.equal(layout.getFieldSpanClass(field("upload", { type: "file" })), "col-span-1");
+        assert.equal(layout.getFieldSpanClass(field("description", { type: "textarea" })), "col-span-full");
+        assert.equal(layout.getFieldSpanClass(field("upload", { type: "file" })), "col-span-full");
     }
 });
 
