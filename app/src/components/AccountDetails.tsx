@@ -12,6 +12,7 @@ import {
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { RippleButton } from "./ripple-button";
+import { logoutAccount } from "../services/auth";
 
 type Profile = { name: string; email: string };
 
@@ -55,7 +56,17 @@ export default function AccountDetails({
         };
     }, [location.key]);
 
-    const logout = () => {
+    const logout = async () => {
+        const refreshToken = localStorage.getItem("refreshToken");
+        let revocationFailed = false;
+        if (refreshToken) {
+            try {
+                await logoutAccount(refreshToken);
+            } catch {
+                revocationFailed = true;
+            }
+        }
+
         for (const key of [
             "token",
             "refreshToken",
@@ -68,6 +79,11 @@ export default function AccountDetails({
         setProfile(null);
         window.dispatchEvent(new Event("auth-change"));
         onNavigate?.();
+        if (revocationFailed) {
+            window.alert(
+                "You were signed out on this device, but the server could not confirm session revocation. The refresh token may remain valid until it expires.",
+            );
+        }
         navigate("/sign-in", { replace: true });
     };
 
