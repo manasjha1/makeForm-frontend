@@ -764,8 +764,8 @@ export default function Dashboard() {
                                                     ? `${val.start} → ${val.end}`
                                                     : "street" in val || "city" in val || "country" in val
                                                       ? [val.street, val.city, val.state, val.postalCode, val.country]
-                                                          .filter(Boolean)
-                                                          .join(", ")
+                                                        .filter(Boolean)
+                                                        .join(", ")
                                                       : JSON.stringify(val, null, 2)
                                                   : String(val)}
                                           </p>
@@ -821,8 +821,6 @@ export default function Dashboard() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
