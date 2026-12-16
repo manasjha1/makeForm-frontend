@@ -77,18 +77,20 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
   const tier: FormLayoutTier =
     fieldsCount < 5 ? "small" : fieldsCount > 8 ? "large" : "medium";
 
-  const computeSpan = (field: FormFieldLike, maxCols: 2 | 3) => {
+  const computeSpan = (field: FormFieldLike) => {
     const t = normalizeFrontendType(field.type);
     if (t === "hidden") return "hidden";
     if (isContentType(t) || t === "address" || t === "signature") {
       return "col-span-full";
     }
     if (isTermsAndConditionsField(field)) return "col-span-full";
-    if (t === "date_range" || t === "image_upload") {
-      return maxCols === 3 ? "col-span-1 md:col-span-2 lg:col-span-2" : "col-span-1 md:col-span-2";
-    }
-    if (t === "textarea" || t === "file") {
-      return "col-span-1";
+    if (
+      t === "date_range" ||
+      t === "image_upload" ||
+      t === "textarea" ||
+      t === "file"
+    ) {
+      return "col-span-full";
     }
     return "col-span-1";
   };
@@ -116,15 +118,15 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
       distinctTypesCount,
       hasWideFields,
       containerClass:
-        "mx-auto w-full max-w-7xl xl:max-w-screen-2xl px-2 sm:px-4 lg:px-6 transition-all duration-300",
+        "mx-auto w-full max-w-6xl px-2 sm:px-4 lg:px-6 transition-all duration-300",
       brandBarClass:
-        "mx-auto flex w-full max-w-7xl xl:max-w-screen-2xl items-center justify-between px-2 sm:px-4 lg:px-6 transition-all duration-300",
+        "mx-auto flex w-full max-w-6xl items-center justify-between px-2 sm:px-4 lg:px-6 transition-all duration-300",
       gridClass:
-        "grid min-w-0 grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3",
-      cardClass: "mx-auto w-full max-w-7xl xl:max-w-screen-2xl",
-      isFullScreen: true,
-      badgeLabel: "Full-Width Layout",
-      getFieldSpanClass: (field) => computeSpan(field, 3),
+        "grid min-w-0 grid-cols-1 gap-x-8 gap-y-7 md:grid-cols-2",
+      cardClass: "mx-auto w-full max-w-6xl",
+      isFullScreen: false,
+      badgeLabel: "Long Form Layout",
+      getFieldSpanClass: computeSpan,
     };
   }
 
@@ -139,6 +141,6 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
     cardClass: "mx-auto w-full max-w-4xl",
     isFullScreen: false,
     badgeLabel: "Standard Layout",
-    getFieldSpanClass: (field) => computeSpan(field, 2),
+    getFieldSpanClass: computeSpan,
   };
 }
