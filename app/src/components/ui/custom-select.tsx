@@ -74,12 +74,12 @@ export default function CustomSelect({
         aria-expanded={isOpen}
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
-        className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-xl border bg-surface py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
+        className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-lg border bg-white py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
           isOpen
-            ? "border-primary-container bg-white ring-3 ring-primary-container/20 shadow-xs"
+            ? "border-[#4b7560] ring-3 ring-[#4b7560]/15 shadow-xs"
             : error
               ? "border-error focus:ring-error/20"
-              : "border-surface-container-highest hover:border-outline-variant focus:border-primary-container focus:ring-primary-container/20"
+              : "border-[#d5ded8] hover:border-[#b8c9bc] focus:border-[#4b7560] focus:ring-[#4b7560]/15"
         } ${disabled ? "cursor-not-allowed opacity-60 bg-gray-100" : "cursor-pointer"}`}
       >
         {leadingIcon && <span className="pointer-events-none absolute left-4">{leadingIcon}</span>}
