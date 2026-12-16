@@ -294,3 +294,25 @@ body {
   border-color: #4f46e5 !important;
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2) !important;
 }
+
+.form-response input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+.form-response textarea,
+.form-response select {
+  border-color: #d5ded8;
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+.form-response input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):focus,
+.form-response textarea:focus,
+.form-response select:focus {
+  border-color: #4b7560;
+  box-shadow: 0 0 0 3px rgba(75, 117, 96, 0.14);
+  outline: none;
+}
+
+.form-response input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+.form-response textarea[aria-invalid="true"],
+.form-response select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
