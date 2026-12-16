@@ -56,3 +56,13 @@ export const loginAccount = async ({
   });
   return response.data;
 };
+
+export const logoutAccount = async (refreshToken: string) => {
+  const response = await apiHandler({
+    url: API_URLS.AUTH.LOGOUT,
+    method: "POST",
+    skipAuth: true,
+    body: { refreshToken },
+  });
+  return response.data;
+};
