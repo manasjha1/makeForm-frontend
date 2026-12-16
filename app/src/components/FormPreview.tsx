@@ -110,7 +110,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
       ref={formRef}
       tabIndex={-1}
       noValidate
-      className={`form-preview ${layout.cardClass} min-w-0 overflow-hidden rounded-3xl border border-surface-container-highest bg-white shadow-modal transition-all duration-300`}
+      className={`form-preview form-response ${layout.cardClass} min-w-0 overflow-hidden rounded-[28px] border border-[#e1e8e3] bg-white shadow-[0_24px_70px_-35px_rgba(27,54,39,0.28)] transition-all duration-300`}
       onSubmit={(event) => {
         event.preventDefault();
         setDemoErrors(false);
@@ -138,19 +138,23 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
         );
       }}
     >
-      <div className="border-b border-surface-container-highest bg-white px-6 py-6 sm:px-8 sm:py-7">
+      <div className="h-1.5 bg-linear-to-r from-primary via-primary-container to-[#0f766e]" />
+      <div className="border-b border-[#e8ede9] bg-[#fcfdfc] px-6 py-6 sm:px-9 sm:py-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed/70 border border-primary-fixed-dim text-primary shadow-2xs">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#d9e8dd] bg-[#edf7f0] text-[#356649] shadow-2xs">
               <SlidersHorizontal className="size-6" />
             </div>
             <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                Form preview
+              </p>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-heading text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
+                <h2 className="mt-1 font-heading text-xl font-bold tracking-tight text-on-surface sm:text-2xl">
                   {form.title || "Inspect Form States"}
                 </h2>
               </div>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-2 text-sm leading-6 text-on-surface-variant">
                 {form.description || "Preview and manage how your form looks and behaves."}
               </p>
             </div>
@@ -173,7 +177,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
         </div>
       </div>
 
-      <div className="space-y-6 p-6 sm:p-8 lg:p-10">
+      <div className="space-y-7 px-5 py-7 sm:px-9 sm:py-9">
         {visibleErrors.length > 0 && (
           <section
             aria-label="Validation summary"
@@ -213,7 +217,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
             return (
               <div
                 key={`${field.id}-${attempt}`}
-                className={`min-w-0 space-y-1.5 ${layout.getFieldSpanClass(field)}`}
+                className={`min-w-0 space-y-2 ${layout.getFieldSpanClass(field)}`}
               >
                 <FormFieldRenderer
                   field={field}
@@ -248,7 +252,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
             );
           })}
 
-          <div className="col-span-full flex flex-col gap-3 pt-6 border-t border-surface-container-highest sm:flex-row sm:items-center sm:gap-4">
+          <div className="col-span-full mt-2 flex flex-col gap-3 border-t border-[#e8ede9] pt-6 sm:flex-row sm:items-center sm:gap-4">
             <Button
               type="submit"
               className="rounded-xl bg-linear-to-r from-primary to-primary-container px-7 py-3 text-sm sm:text-base font-semibold text-white shadow-[0_8px_20px_-4px_rgba(53,37,205,0.35)] hover:shadow-[0_10px_24px_-4px_rgba(53,37,205,0.45)] hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer min-h-11.5"
