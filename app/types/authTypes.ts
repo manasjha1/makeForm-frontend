@@ -18,3 +18,18 @@ type loginType = {
   email: string;
   password: string;
 };
+
+type forgotPasswordType = {
+  email: string;
+};
+
+type verifyResetOtpType = {
+  email: string;
+  otp: string;
+};
+
+type resetPasswordType = {
+  email: string;
+  otp: string;
+  password: string;
+};
