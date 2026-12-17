@@ -236,6 +236,7 @@ export default function Register() {
                                             )}
                                         />
                                     </FieldGroup>
+                                    <Link to="/forgot-password" className="inline-block py-2 text-xs text-primary hover:text-primary-container underline underline-offset-4">Forgot password?</Link>
                                     <Link to="/verify-otp" className="inline-block py-2 text-xs text-primary hover:text-primary-container underline underline-offset-4">Already have a verification code?</Link>
                                 </form>
                             </section>
