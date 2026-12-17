@@ -192,6 +192,14 @@ export default function Login() {
                         </Field>
                       )}
                     />
+                    <div className="flex justify-end">
+                      <Link
+                        to="/forgot-password"
+                        className="text-xs font-medium text-primary hover:text-primary-container underline underline-offset-4"
+                      >
+                        Forgot password?
+                      </Link>
+                    </div>
                   </FieldGroup>
                 </form>
               </section>
