@@ -248,10 +248,10 @@ export default function Dashboard() {
             Sign in to your makeForm administrator account to track form creation metrics, monitor live submission counts, and inspect respondent entries.
           </p>
           <div className="mt-8 flex items-center justify-center gap-4">
-            <Button asChild className="bg-primary hover:bg-primary-container text-white px-6 py-2.5 shadow-[0_4px_14px_0_rgba(79,70,229,0.35)]">
+            <Button asChild className="bg-black hover:bg-primary text-white px-6 py-5 shadow-[0_4px_14px_0_rgba(79,70,229,0.35)]">
               <Link to="/sign-in">Sign In to Dashboard</Link>
             </Button>
-            <Button asChild variant="outline" className="border-surface-container-highest hover:bg-surface-container-low">
+            <Button asChild variant="outline" className="border-surface-container-highest hover:bg-surface-container-low px-6 py-5">
               <Link to="/create-account">Create Account</Link>
             </Button>
           </div>
