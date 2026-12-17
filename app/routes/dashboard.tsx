@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import Header from "~/src/components/Headers";
-import Footer from "~/src/components/Footer";
 import { Button } from "~/src/components/ui/button";
 import {
   Card,
@@ -257,7 +256,6 @@ export default function Dashboard() {
             </Button>
           </div>
         </main>
-        <Footer />
       </div>
     );
   }
