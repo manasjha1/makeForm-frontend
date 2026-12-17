@@ -378,7 +378,7 @@ export default function FormBuilder() {
     <div className="studio">
       <Toaster position="top-right" />
       <div className="studio-status border-b border-border">
-        <span role="status" className="flex items-center gap-2 text-sm">
+        {/* <span role="status" className="flex items-center gap-2 text-sm">
           {hasUnsavedChanges ? (
             <AlertCircle size={16} className="text-amber-600" />
           ) : (
@@ -392,7 +392,10 @@ export default function FormBuilder() {
                 : saveError
                   ? "Draft not saved"
                   : "Local starter draft")}
-        </span>
+        </span> */}
+        <div className="flex items-center gap-3">
+          
+        </div>
         <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
           {form?.title} {form?.category ? `(${form.category})` : ""}
         </span>
