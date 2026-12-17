@@ -11,4 +11,5 @@ export default [
   route("create-account", "./routes/register.tsx"),
   route("sign-in", "./routes/login.tsx"),
   route("verify-otp", "./routes/otpForm.tsx"),
+  route("forgot-password", "./routes/forgotPassword.tsx"),
 ] satisfies RouteConfig;
