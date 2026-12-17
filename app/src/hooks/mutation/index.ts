@@ -5,6 +5,9 @@ import {
   registerAccount,
   resendOTP,
   loginAccount,
+  forgotPassword,
+  verifyResetOtp,
+  resetPassword,
 } from "~/src/services/auth";
 
 export const useRegisterAccount = () => {
@@ -36,5 +39,26 @@ export const useLoginAccount = () => {
     mutationKey: [API_URLS.AUTH.LOGIN],
     mutationFn: ({ login }: { login: loginType }) =>
       loginAccount({ login }),
+  });
+};
+
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationKey: [API_URLS.AUTH.FORGOT_PASSWORD],
+    mutationFn: (input: forgotPasswordType) => forgotPassword(input),
+  });
+};
+
+export const useVerifyResetOtp = () => {
+  return useMutation({
+    mutationKey: [API_URLS.AUTH.VERIFY_RESET_OTP],
+    mutationFn: (input: verifyResetOtpType) => verifyResetOtp(input),
+  });
+};
+
+export const useResetPassword = () => {
+  return useMutation({
+    mutationKey: [API_URLS.AUTH.RESET_PASSWORD],
+    mutationFn: (input: resetPasswordType) => resetPassword(input),
   });
 };
