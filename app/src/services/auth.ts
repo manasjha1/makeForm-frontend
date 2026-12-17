@@ -57,6 +57,36 @@ export const loginAccount = async ({
   return response.data;
 };
 
+export const forgotPassword = async ({ email }: forgotPasswordType) => {
+  const response = await apiHandler({
+    url: API_URLS.AUTH.FORGOT_PASSWORD,
+    method: "POST",
+    skipAuth: true,
+    body: { email },
+  });
+  return response.data;
+};
+
+export const verifyResetOtp = async ({ email, otp }: verifyResetOtpType) => {
+  const response = await apiHandler({
+    url: API_URLS.AUTH.VERIFY_RESET_OTP,
+    method: "POST",
+    skipAuth: true,
+    body: { email, otp },
+  });
+  return response.data;
+};
+
+export const resetPassword = async ({ email, otp, password }: resetPasswordType) => {
+  const response = await apiHandler({
+    url: API_URLS.AUTH.RESET_PASSWORD,
+    method: "POST",
+    skipAuth: true,
+    body: { email, otp, password },
+  });
+  return response.data;
+};
+
 export const logoutAccount = async (refreshToken: string) => {
   const response = await apiHandler({
     url: API_URLS.AUTH.LOGOUT,
