@@ -13,6 +13,11 @@ import {
   Play,
   Save,
   AlertCircle,
+  Home,
+  LayoutDashboard,
+  LayoutList,
+  Undo,
+  Redo,
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
@@ -47,6 +52,7 @@ import {
   saveFormDraft,
   unpackBackendFormToTemplate,
 } from "~/src/services/forms";
+import makeFormLogo from "../assests/makeForm_lightLogo.png"
 import "~/src/components/builder/builder.css";
 import { Button } from "~/src/components/ui/button";
 import {
@@ -55,6 +61,14 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "~/src/components/ui/tooltip";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "~/src/components/ui/navigation-menu"
 
 export function meta() {
   return [
@@ -253,6 +267,21 @@ export default function FormBuilder() {
     setMessage("Edit reapplied.");
   };
 
+  const resetToDefault = () => {
+    if (!form) return;
+    change({
+      ...createForm(studioForm),
+      id: form.id,
+      userId: form.userId,
+      slug: form.slug,
+      status: form.status,
+    });
+    setSelectedId(studioForm.fields[0]?.id ?? null);
+    setGallery(false);
+    setPreview(false);
+    setMessage("Form reset to the default.");
+  };
+
   const handleSaveDraft = async () => {
     if (!form) return;
     const token = localStorage.getItem("token");
@@ -394,7 +423,70 @@ export default function FormBuilder() {
                   : "Local starter draft")}
         </span> */}
         <div className="flex items-center gap-3">
-          
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-26">
+                  <img
+                    className="h-6 w-auto"
+                    src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
+                    alt="makeForm"
+                  /> Canvas
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="">
+                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Home <Home className="text-gray-500 group-hover:text-black" /></NavigationMenuLink>
+                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Dashboard <LayoutDashboard className="text-gray-500 group-hover:text-black" /> </NavigationMenuLink>
+                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Templates <LayoutList className="text-gray-500 group-hover:text-black" /></NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+          <div className="flex items-center gap-2">
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                    aria-label="Undo Form"
+                    disabled={!history.length}
+                    onClick={undo}
+                  >
+                    <Undo size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Undo</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                    aria-label="Redo form"
+                    disabled={!future.length}
+                    onClick={redo}
+                  >
+                    <Redo size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Redo</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                    aria-label="Reset form to default"
+                    disabled={!form}
+                    onClick={resetToDefault}
+                  >
+                    <RefreshCw size={16} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Reset to default form</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </div>
         </div>
         <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
           {form?.title} {form?.category ? `(${form.category})` : ""}
