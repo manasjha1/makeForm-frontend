@@ -52,7 +52,7 @@ import {
   saveFormDraft,
   unpackBackendFormToTemplate,
 } from "~/src/services/forms";
-import makeFormLogo from "../assests/makeForm_lightLogo.png"
+import makeFormLogo from "../assests/makeForm_lightLogo.png";
 import "~/src/components/builder/builder.css";
 import { Button } from "~/src/components/ui/button";
 import {
@@ -68,7 +68,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "~/src/components/ui/navigation-menu"
+} from "~/src/components/ui/navigation-menu";
 
 export function meta() {
   return [
@@ -106,13 +106,12 @@ export default function FormBuilder() {
 
   const blocker = useBlocker(
     ({ currentLocation, nextLocation }) =>
-      hasUnsavedChanges &&
-      currentLocation.pathname !== nextLocation.pathname
+      hasUnsavedChanges && currentLocation.pathname !== nextLocation.pathname,
   );
 
   const previewLayout = useMemo(
     () => (form ? inspectFormLayout(form.fields) : null),
-    [form]
+    [form],
   );
 
   useEffect(() => {
@@ -122,7 +121,8 @@ export default function FormBuilder() {
       setLoadError(null);
 
       if (savedFormId) {
-        const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+        const token =
+          typeof window !== "undefined" ? localStorage.getItem("token") : null;
         if (!token) {
           setLoadError("Please sign in to reopen and edit your saved forms.");
           setForm(null);
@@ -144,7 +144,8 @@ export default function FormBuilder() {
         } catch (err: any) {
           if (!active) return;
           setLoadError(
-            err?.message || "Unable to load the requested form. Verify ownership or sign in again."
+            err?.message ||
+            "Unable to load the requested form. Verify ownership or sign in again.",
           );
           setForm(null);
         } finally {
@@ -166,7 +167,7 @@ export default function FormBuilder() {
           : createForm(template)
         : templateId
           ? null
-          : draft ?? createForm(studioForm);
+          : (draft ?? createForm(studioForm));
 
       if (!active) return;
       setForm(next);
@@ -177,7 +178,9 @@ export default function FormBuilder() {
       setFuture([]);
       setHasUnsavedChanges(false);
       setMessage(
-        templateId && !next ? "That template is unavailable. Choose one below." : ""
+        templateId && !next
+          ? "That template is unavailable. Choose one below."
+          : "",
       );
       if (next) setSaveError(!saveDraft(next));
     }
@@ -244,7 +247,7 @@ export default function FormBuilder() {
     setSelectedId((current) =>
       previous.fields.some((field) => field.id === current)
         ? current
-        : previous.fields[0]?.id ?? null
+        : (previous.fields[0]?.id ?? null),
     );
     setHasUnsavedChanges(true);
     setSaveError(!saveDraft(previous));
@@ -260,7 +263,7 @@ export default function FormBuilder() {
     setSelectedId((current) =>
       next.fields.some((field) => field.id === current)
         ? current
-        : next.fields[0]?.id ?? null
+        : (next.fields[0]?.id ?? null),
     );
     setHasUnsavedChanges(true);
     setSaveError(!saveDraft(next));
@@ -297,7 +300,9 @@ export default function FormBuilder() {
       const updated = unpackBackendFormToTemplate(savedBackend);
       setForm(updated);
       setSelectedId((curr) =>
-        updated.fields.some((f) => f.id === curr) ? curr : updated.fields[0]?.id ?? null
+        updated.fields.some((f) => f.id === curr)
+          ? curr
+          : (updated.fields[0]?.id ?? null),
       );
       setHasUnsavedChanges(false);
       clearDraft();
@@ -316,13 +321,17 @@ export default function FormBuilder() {
     if (!form) return;
     const token = localStorage.getItem("token");
     if (!token) {
-      toast.error("Please sign in to publish and generate a permanent public link!");
+      toast.error(
+        "Please sign in to publish and generate a permanent public link!",
+      );
       setTimeout(() => navigate("/sign-in"), 1200);
       return;
     }
 
     if (form.fields.length === 0) {
-      toast.error("Please add at least one element before generating a public link.");
+      toast.error(
+        "Please add at least one element before generating a public link.",
+      );
       return;
     }
 
@@ -332,7 +341,9 @@ export default function FormBuilder() {
       const updated = unpackBackendFormToTemplate(result);
       setForm(updated);
       setSelectedId((curr) =>
-        updated.fields.some((f) => f.id === curr) ? curr : updated.fields[0]?.id ?? null
+        updated.fields.some((f) => f.id === curr)
+          ? curr
+          : (updated.fields[0]?.id ?? null),
       );
       setHasUnsavedChanges(false);
       clearDraft();
@@ -359,10 +370,13 @@ export default function FormBuilder() {
       setPublicShareUrl(url);
       setShareModalOpen(true);
       setMessage("Form published.");
-      toast.success("Form published with your Admin ID! Public share link generated.");
+      toast.success(
+        "Form published with your Admin ID! Public share link generated.",
+      );
     } catch (err: any) {
       toast.error(
-        err?.message || "Failed to publish form. Please check your backend connection."
+        err?.message ||
+        "Failed to publish form. Please check your backend connection.",
       );
     } finally {
       setIsPublishing(false);
@@ -384,7 +398,8 @@ export default function FormBuilder() {
         !(event.ctrlKey || event.metaKey) ||
         event.altKey ||
         (target instanceof HTMLElement &&
-          (target.isContentEditable || target.closest("input, textarea, select")))
+          (target.isContentEditable ||
+            target.closest("input, textarea, select")))
       )
         return;
       const key = event.key.toLowerCase();
@@ -431,12 +446,29 @@ export default function FormBuilder() {
                     className="h-6 w-auto"
                     src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
                     alt="makeForm"
-                  /> Canvas
+                  />{" "}
+                  Canvas
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="">
-                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Home <Home className="text-gray-500 group-hover:text-black" /></NavigationMenuLink>
-                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Dashboard <LayoutDashboard className="text-gray-500 group-hover:text-black" /> </NavigationMenuLink>
-                  <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">Templates <LayoutList className="text-gray-500 group-hover:text-black" /></NavigationMenuLink>
+                  <Link to="/">
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
+                      Home{" "}
+                      <Home className="text-gray-500 group-hover:text-black" />
+                    </NavigationMenuLink>
+                  </Link>
+                  <Link to="/dashboard">
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
+                      Dashboard{" "}
+                      <LayoutDashboard className="text-gray-500 group-hover:text-black" />{" "}
+                    </NavigationMenuLink>
+                  </Link>
+                  <Link to="/templates">
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
+                      Templates{" "}
+                      <LayoutList className="text-gray-500 group-hover:text-black" />
+                    </NavigationMenuLink>
+                  </Link>
+
                 </NavigationMenuContent>
               </NavigationMenuItem>
             </NavigationMenuList>
@@ -483,7 +515,9 @@ export default function FormBuilder() {
                     <RefreshCw size={16} />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">Reset to default form</TooltipContent>
+                <TooltipContent side="bottom">
+                  Reset to default form
+                </TooltipContent>
               </Tooltip>
             </TooltipProvider>
           </div>
@@ -555,12 +589,17 @@ export default function FormBuilder() {
 
       {saveError && (
         <p role="alert" className="bg-red-50 px-6 py-3 text-sm text-red-800">
-          Your browser could not save this local recovery draft. Use Save Draft to persist to your account.
+          Your browser could not save this local recovery draft. Use Save Draft
+          to persist to your account.
         </p>
       )}
 
       {isLoadingRemote ? (
-        <main className="studio-page-loading" role="status" aria-label="Loading form">
+        <main
+          className="studio-page-loading"
+          role="status"
+          aria-label="Loading form"
+        >
           <div className="studio-page-progress" aria-hidden="true">
             <span />
           </div>
@@ -569,7 +608,9 @@ export default function FormBuilder() {
       ) : loadError ? (
         <main className="mx-auto max-w-lg px-6 py-16 text-center">
           <AlertCircle size={36} className="mx-auto mb-3 text-error" />
-          <h2 className="text-lg font-bold text-on-surface">Could not open form</h2>
+          <h2 className="text-lg font-bold text-on-surface">
+            Could not open form
+          </h2>
           <p className="mt-2 text-sm text-on-surface-variant">{loadError}</p>
           <div className="mt-6 flex justify-center gap-3">
             <Button asChild variant="outline">
@@ -627,7 +668,11 @@ export default function FormBuilder() {
           </section>
         </main>
       ) : !form ? (
-        <main className="studio-page-loading" role="status" aria-label="Loading form">
+        <main
+          className="studio-page-loading"
+          role="status"
+          aria-label="Loading form"
+        >
           <div className="studio-page-progress" aria-hidden="true">
             <span />
           </div>
@@ -635,7 +680,9 @@ export default function FormBuilder() {
         </main>
       ) : preview ? (
         <main className="studio-preview">
-          <div className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}>
+          <div
+            className={`${previewLayout?.brandBarClass || "mx-auto max-w-4xl"} mb-5`}
+          >
             <div className="flex w-full flex-wrap items-center justify-between gap-3">
               <button
                 className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
@@ -647,11 +694,14 @@ export default function FormBuilder() {
               <div className="flex items-center gap-2">
                 {previewLayout && (
                   <span className="studio-badge">
-                    {previewLayout.badgeLabel} &bull; {previewLayout.fieldsCount}{" "}
+                    {previewLayout.badgeLabel} &bull;{" "}
+                    {previewLayout.fieldsCount}{" "}
                     {previewLayout.fieldsCount === 1 ? "field" : "fields"}
                   </span>
                 )}
-                <span className="studio-muted text-xs">Test your form before sharing</span>
+                <span className="studio-muted text-xs">
+                  Test your form before sharing
+                </span>
               </div>
             </div>
           </div>
@@ -696,7 +746,8 @@ export default function FormBuilder() {
               change(next);
               if (selectedId === id)
                 setSelectedId(
-                  next.fields[Math.min(index, next.fields.length - 1)]?.id ?? null
+                  next.fields[Math.min(index, next.fields.length - 1)]?.id ??
+                  null,
                 );
               setMessage("Element removed. Use Undo to restore it.");
             }}
@@ -718,9 +769,12 @@ export default function FormBuilder() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
         >
           <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-white p-6 shadow-xl">
-            <h3 className="text-lg font-bold text-on-surface">Unsaved Form Changes</h3>
+            <h3 className="text-lg font-bold text-on-surface">
+              Unsaved Form Changes
+            </h3>
             <p className="mt-2 text-sm text-on-surface-variant">
-              You have unsaved edits in Form Studio. Are you sure you want to leave without saving?
+              You have unsaved edits in Form Studio. Are you sure you want to
+              leave without saving?
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <Button variant="outline" onClick={() => blocker.reset?.()}>
@@ -761,8 +815,9 @@ export default function FormBuilder() {
               Your Form is Live &amp; Ready to Share!
             </h3>
             <p className="mt-1 text-xs text-on-surface-variant">
-              Published with your unique Admin ID. Anyone with this link will navigate exclusively
-              to your form, preventing any other admin or candidate overlap.
+              Published with your unique Admin ID. Anyone with this link will
+              navigate exclusively to your form, preventing any other admin or
+              candidate overlap.
             </p>
 
             <div className="mt-5 space-y-3">
