@@ -246,7 +246,7 @@ export default function Home() {
               ))}
             </div>
           </section>
-          <section className="w-full border-t border-border bg-white">
+          <section className="w-full border-t border-b border-border bg-white">
             <div className="container mx-auto w-full border-x border-border px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
               <div className="flex items-end justify-between gap-6">
                 <div>
