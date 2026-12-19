@@ -52,7 +52,6 @@ export default function Header({
               ? "Home"
               : undefined);
   const links = [
-    { label: "Home", page: "Home", to: "/" },
     {
       label: "Templates",
       page: "Templates",
