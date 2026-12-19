@@ -83,14 +83,31 @@ export default function VerticalTabs() {
   };
 
   return (
-    <section className="w-full border-t border-border bg-white py-16 md:py-24">
-      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+    <section className="w-full border-t border-border bg-white">
+      <div className="container mx-auto w-full border-x border-border">
+        {/* Top Bordered Header Block */}
+        <div className="border-b border-border px-6 py-16 sm:px-10 lg:px-14 lg:py-20">
+          <p className="mb-4 text-xs font-medium tracking-wide text-primary">
+            How makeForm works
+          </p>
+          <h2 className="max-w-4xl text-3xl leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
+            <span className="font-semibold text-foreground">
+              One workspace for every form.{" "}
+            </span>
+            <span className="font-normal text-muted-foreground">
+              Build with drag-and-drop fields, customize every rule, publish a
+              live link, and track submissions in one place.
+            </span>
+          </h2>
+        </div>
+
+        {/* 2-Column Bordered Grid */}
+        <div className="grid grid-cols-1 items-start lg:grid-cols-12">
           {/* Sticky Left Navigation Rail */}
-          <div className="lg:sticky lg:top-24 lg:col-span-3">
+          <div className="border-b border-border px-6 py-6 lg:sticky lg:top-16 lg:col-span-3 lg:border-r lg:border-b-0 lg:px-8 lg:py-14">
             <nav
               aria-label="How makeForm works"
-              className="flex flex-row gap-4 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-border/70 lg:pb-0"
+              className="flex flex-row gap-4 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0"
             >
               {SERVICES.map((service, index) => {
                 const isActive = activeIndex === index;
@@ -100,7 +117,7 @@ export default function VerticalTabs() {
                     type="button"
                     onClick={() => scrollToSection(index)}
                     className={cn(
-                      "relative shrink-0 cursor-pointer py-2.5 pl-4 text-left text-sm transition-colors duration-200 lg:py-3 lg:pl-5 lg:text-[15px]",
+                      "relative shrink-0 cursor-pointer py-2.5 pl-4 text-left text-sm transition-colors duration-200 lg:py-3 lg:pl-4 lg:text-[15px]",
                       isActive
                         ? "font-medium text-foreground"
                         : "text-muted-foreground/60 hover:text-foreground"
@@ -108,7 +125,7 @@ export default function VerticalTabs() {
                   >
                     <span
                       className={cn(
-                        "absolute top-2 bottom-2 left-0 w-0.5 rounded-full transition-colors duration-200 lg:-left-px",
+                        "absolute top-2 bottom-2 left-0 w-0.5 rounded-full transition-colors duration-200",
                         isActive ? "bg-primary" : "bg-transparent"
                       )}
                       aria-hidden="true"
@@ -121,7 +138,7 @@ export default function VerticalTabs() {
           </div>
 
           {/* Right Stacked Scroll Sections */}
-          <div className="flex flex-col gap-24 lg:col-span-9 lg:gap-32">
+          <div className="flex flex-col gap-20 px-6 py-12 sm:px-10 lg:col-span-9 lg:gap-28 lg:px-14 lg:py-14">
             {SERVICES.map((service, index) => {
               const SvgComponent = service.Svg;
               return (
@@ -143,7 +160,7 @@ export default function VerticalTabs() {
                   </p>
 
                   {/* Showcase Card with Background Image & SVG */}
-                  <div className="relative overflow-hidden rounded-2xl border border-border/60 p-5 sm:p-8 lg:p-10 shadow-lg">
+                  <div className="relative overflow-hidden rounded-2xl border border-border/60 p-5 shadow-lg sm:p-8 lg:p-10">
                     <img
                       src={service.bg}
                       alt=""
