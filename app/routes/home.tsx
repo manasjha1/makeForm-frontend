@@ -200,7 +200,7 @@ export default function Home() {
               text: "Start building",
               url: "/form-builder",
               className:
-                "min-h-11 rounded-lg border border-gray-300 bg-white px-6 py-4 text-sm font-medium text-gray-900 hover:bg-white hover:text-primary",
+                "min-h-11 rounded-lg border border-gray-300 bg-white px-6 py-4 text-sm font-medium text-gray-900 hover:bg-black/5",
             },
             secondary: {
               text: "Explore prebuilt templates",
@@ -209,29 +209,6 @@ export default function Home() {
                 "min-h-11 rounded-lg border-black bg-black px-6 py-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
             },
           }}
-          tabs={[
-            {
-              title: "Studio",
-              image: {
-                src: "https://i.pinimg.com/736x/f5/e0/e4/f5e0e4ff62f03657cdfb60ca38dd6700.jpg",
-                alt: "makeForm studio with field palette, form canvas, and settings",
-              },
-            },
-            {
-              title: "Dashboard",
-              image: {
-                src: "https://i.pinimg.com/736x/8f/16/be/8f16bee430b64540ebbc2a07a86af146.jpg",
-                alt: "Dashboard preview",
-              },
-            },
-            {
-              title: "Live Preview",
-              image: {
-                src: "https://i.pinimg.com/736x/2b/67/15/2b671572c5d3a8542a53305d1a993bd4.jpg",
-                alt: "Live Preview",
-              },
-            },
-          ]}
         />
 
         <div className="">
