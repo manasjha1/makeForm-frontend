@@ -192,7 +192,7 @@ export default function Home() {
       <Header viewPage="Home" />
       <main className="home-content min-h-full mx-auto bg-white">
         <Hero195
-          className="bg-white"
+          className="bg-white border-b"
           heading="Build high-converting forms with effortless elegance."
           description="Design and customize forms with live validation, conditional logic, and an interactive preview—no code required."
           buttons={{
@@ -200,13 +200,13 @@ export default function Home() {
               text: "Start building",
               url: "/form-builder",
               className:
-                "min-h-11 rounded-lg border border-gray-300 bg-white px-6 py-4 text-sm font-medium text-gray-900 hover:bg-black/5",
+                "min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-900 hover:bg-black/5",
             },
             secondary: {
               text: "Explore prebuilt templates",
               url: "/templates",
               className:
-                "min-h-11 rounded-lg border-black bg-black px-6 py-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
+                "min-h-11 rounded-lg border-black bg-black px-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
             },
           }}
         />
