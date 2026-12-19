@@ -246,89 +246,92 @@ export default function Home() {
               ))}
             </div>
           </section>
-          <section className="mx-auto px-16.5 py-16 lg:py-28 w-fit h-full border-x border-border">
-            <div className="flex items-end justify-between gap-6 w-full max-w-6xl mx-auto">
-              <div>
-                <p className="text-sm font-medium text-primary">Templates</p>
-                <h2 className="mt-3 max-w-3xl text-3xl font-medium leading-[1.05] tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
-                  Start faster.{" "}
-                  <span className="text-[#7d8489]">
-                    Choose a ready-to-use form.
-                  </span>
-                </h2>
+          <section className="w-full border-t border-border bg-white">
+            <div className="container mx-auto w-full border-x border-border px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
+              <div className="flex items-end justify-between gap-6">
+                <div>
+                  <p className="text-xs font-medium tracking-wide text-primary">
+                    Templates
+                  </p>
+                  <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
+                    Start faster.{" "}
+                    <span className="font-normal text-[#7d8489]">
+                      Choose a ready-to-use form.
+                    </span>
+                  </h2>
+                </div>
+                <Link
+                  to="/templates"
+                  className="hidden shrink-0 items-center gap-1.5 pb-1 text-xs font-medium text-on-surface transition-colors hover:text-primary sm:flex"
+                >
+                  All templates <MoveRight className="size-3.5" />
+                </Link>
               </div>
-              <Link
-                to="/templates"
-                className="hidden lg:flex items-center gap-1 shrink-0 text-sm font-medium text-on-surface transition-colors hover:text-primary sm:block"
-              >
-                All templates <MoveRight className="size-4" />
-              </Link>
-            </div>
 
-            <div className="mt-10 flex flex-col gap-5 md:flex-row md:items-stretch w-full max-w-6xl mx-auto">
-              {featuredTemplates.slice(0, 3).map((featured) => {
-                const { template, description, image, imageAlt } = featured;
-                const CategoryIcon = categoryIcons[template.category];
+              <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+                {featuredTemplates.slice(0, 3).map((featured) => {
+                  const { template, description, image, imageAlt } = featured;
+                  const CategoryIcon = categoryIcons[template.category];
 
-                return (
-                  <Card
-                    key={template.id}
-                    className="group flex min-w-0 flex-1 overflow-hidden rounded-2xl border border-surface-container-highest bg-white transition-all duration-300 hover:scale-110"
-                  >
+                  return (
                     <Link
+                      key={template.id}
                       to={`/form-builder?template=${encodeURIComponent(template.id)}`}
-                      className="flex w-full flex-col"
+                      className="group flex min-w-0 flex-col rounded-2xl border border-border bg-white p-2.5 transition-shadow duration-200 hover:shadow-md"
                     >
-                      <div className="m-2.5 overflow-hidden rounded-xl bg-[#f1f3f4]">
+                      <div className="overflow-hidden rounded-xl bg-[#f1f3f4]">
                         <img
                           src={image}
                           alt={imageAlt}
-                          className="block aspect-[1.65/1] h-full w-full object-cover transition-all duration-300"
+                          className="block aspect-[1.55/1] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                           loading="lazy"
                           decoding="async"
                         />
                       </div>
 
-                      <CardContent className="flex flex-1 flex-col px-4 pb-4 pt-2">
+                      <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="flex items-center gap-1.5 text-md font-medium text-on-surface">
+                          <span className="flex items-center gap-1.5 text-xs font-medium text-on-surface">
                             <CategoryIcon
                               aria-hidden="true"
-                              className="size-5"
+                              className="size-3.5 text-on-surface"
                             />
                             {template.title}
                           </span>
-                          <span className="shrink-0 rounded-full px-2.5 py-1 text-sm font-medium text-[#687177]">
+                          <span className="shrink-0 text-xs text-[#7d8489]">
                             {template.category}
                           </span>
                         </div>
 
-                        <p className="mt-4 text-sm leading-6 text-[#505254]">
+                        <p className="mt-3 text-[15px] font-medium leading-snug text-on-surface">
                           {description}
                         </p>
-                        <hr className="mt-5" />
-                        <p className="mt-auto px-0 pt-5 text-sm font-medium text-primary">
-                          {template.fields.length} fields
-                          <span className="text-[#7d8489]">
-                            {" "}
-                            · {template.category} form
-                          </span>
-                        </p>
-                      </CardContent>
-                    </Link>
-                  </Card>
-                );
-              })}
-            </div>
 
-            <div className="mt-8 flex justify-center sm:hidden">
-              <Button
-                asChild
-                variant="outline"
-                className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface"
-              >
-                <Link to="/templates">Browse all templates</Link>
-              </Button>
+                        <div className="mt-auto pt-5">
+                          <div className="border-t border-border/70 pt-3.5">
+                            <p className="text-xs text-[#7d8489]">
+                              <span className="text-sm font-medium text-primary">
+                                {template.fields.length} fields
+                              </span>{" "}
+                              {template.category} form
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="mt-8 flex justify-center sm:hidden">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface"
+                >
+                  <Link to="/templates">Browse all templates</Link>
+                </Button>
+              </div>
             </div>
           </section>
         </div>
