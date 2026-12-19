@@ -109,10 +109,9 @@ export default function AccountDetails({
                 >
                     <DropdownMenuLabel className="space-y-1 px-3 py-2">
                         <div className="flex items-center justify-between gap-2">
-                            <UserRound
-                                aria-hidden="true"
-                                className="size-8 shrink-0 rounded-full bg-primary-fixed p-1.5 text-primary"
-                            />
+                            <span className="max-w-40 truncate text-sm text-center font-semibold capitalize size-8 shrink-0 rounded-full bg-accent p-1.5 text-black">
+                                {profile.name[0]}
+                            </span>
                             <div className="flex-1 items-center">
                                 <p className="wrap-break-word text-sm font-semibold text-on-surface capitalize">
                                     {profile.name}
@@ -143,9 +142,9 @@ export default function AccountDetails({
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                         onSelect={logout}
-                        className="cursor-pointer gap-2 px-3 py-2 hover:bg-red-500/50"
+                        className="cursor-pointer gap-2 px-3 py-2 group hover:bg-red-500/50 hover:text-red-500"
                     >
-                        <LogOut aria-hidden="true" className="size-4" />
+                        <LogOut aria-hidden="true" className="size-4 group-hover:text-red-500" />
                         Log out
                     </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -163,7 +162,7 @@ export default function AccountDetails({
             <Link to="/create-account" onClick={onNavigate}>
 
                 <RippleButton
-                    className="rounded-lg bg-gray-900 hover:bg-primary font-medium text-white text-sm shadow-xs transition-all"
+                    className="rounded-lg bg-gray-900 hover:bg-primary font-medium text-white text-[12px] shadow-xs transition-all"
                 >
                     Start for free
                 </RippleButton>
