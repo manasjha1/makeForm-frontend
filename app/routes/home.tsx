@@ -39,6 +39,7 @@ import Footer from "~/src/components/Footer";
 import { findTemplate } from "~/src/data/form-templates";
 import { Logos19 } from "~/src/components/logos19";
 import { Hero195 } from "~/src/components/hero195";
+import { CtaBanner } from "~/src/components/CtaBanner";
 import VerticalTabs from "~/src/components/vertical-tabs";
 
 const HomeVerticalTabs = VerticalTabs as (props: {
@@ -275,17 +276,14 @@ export default function Home() {
                     return (
                       <article
                         key={title}
-                        className={`flex flex-col justify-between bg-white p-6 transition-colors duration-200 hover:bg-muted/20 sm:p-8 lg:p-10 ${
-                          isFeatured
-                            ? "md:col-span-2 lg:col-span-2 lg:flex-row lg:items-center lg:gap-10"
-                            : ""
-                        } ${
-                          index >= 2 ? "lg:border-t lg:border-border" : ""
-                        } ${
-                          index === 1 || index === 3 || index === 4 || index === 5
+                        className={`flex flex-col justify-between bg-white p-6 transition-colors duration-200 hover:bg-muted/20 sm:p-8 lg:p-10 ${isFeatured
+                          ? "md:col-span-2 lg:col-span-2 lg:flex-row lg:items-center lg:gap-10"
+                          : ""
+                          } ${index >= 2 ? "lg:border-t lg:border-b lg:border-border" : ""
+                          } ${index === 1 || index === 3 || index === 4 || index === 5
                             ? "lg:border-l lg:border-border"
                             : ""
-                        }`}
+                          }`}
                       >
                         <div className={isFeatured ? "min-w-0 flex-1" : ""}>
                           <span className="inline-block rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
@@ -300,16 +298,15 @@ export default function Home() {
                         </div>
 
                         <div
-                          className={`mt-6 flex items-center justify-center overflow-hidden rounded-xl bg-muted/30 p-4 ${
-                            isFeatured
-                              ? "lg:mt-0 lg:w-72 lg:shrink-0"
-                              : "h-44 w-full"
-                          }`}
+                          className={`mt-6 flex items-center justify-center overflow-hidden rounded-xl bg-muted/30 p-4 ${isFeatured
+                            ? "lg:mt-0 lg:w-72 lg:shrink-0"
+                            : "h-44 w-full"
+                            }`}
                         >
                           <img
                             src={image}
                             alt={imageAlt}
-                            className="h-full max-h-40 w-auto object-contain mix-blend-multiply"
+                            className="h-full max-h-40 w-auto rounded-lg object-contain mix-blend-multiply"
                             loading="lazy"
                             decoding="async"
                           />
@@ -542,6 +539,7 @@ export default function Home() {
               </div>
             </div>
           </section>
+          <CtaBanner />
         </div>
       </main>
       <Footer />
