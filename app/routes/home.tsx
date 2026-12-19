@@ -215,7 +215,7 @@ export default function Home() {
           <div className="my-5">
             <Logos19 className="w-full md:w-[80%] mx-auto" />
           </div>
-          <div className="w-full mx-auto border-y border-surface-container-highest">
+          <div className="w-full mx-auto">
             <VerticalTabs />
           </div>
         </div>
