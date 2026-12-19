@@ -197,23 +197,23 @@ export default function Home() {
           description="Design and customize forms with live validation, conditional logic, and an interactive preview—no code required."
           buttons={{
             primary: {
-              text: "Launch your form",
+              text: "Start building",
               url: "/form-builder",
               className:
-                "min-h-11 rounded-full border border-gray-300 bg-white px-6 py-4 text-sm font-medium text-gray-900 hover:bg-white hover:text-primary",
+                "min-h-11 rounded-lg border border-gray-300 bg-white px-6 py-4 text-sm font-medium text-gray-900 hover:bg-white hover:text-primary",
             },
             secondary: {
               text: "Explore prebuilt templates",
               url: "/templates",
               className:
-                "min-h-11 rounded-full border-black bg-black px-6 py-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
+                "min-h-11 rounded-lg border-black bg-black px-6 py-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
             },
           }}
           tabs={[
             {
               title: "Studio",
               image: {
-                src: "https://in.pinterest.com/f62d262b-9b7b-4a78-a749-ca22a1aee9ff",
+                src: "https://i.pinimg.com/736x/f5/e0/e4/f5e0e4ff62f03657cdfb60ca38dd6700.jpg",
                 alt: "makeForm studio with field palette, form canvas, and settings",
               },
             },
@@ -227,7 +227,7 @@ export default function Home() {
             {
               title: "Live Preview",
               image: {
-                src: "https://in.pinterest.com/3d28b983-c348-44fa-a582-8abd3a01f587",
+                src: "https://i.pinimg.com/736x/2b/67/15/2b671572c5d3a8542a53305d1a993bd4.jpg",
                 alt: "Live Preview",
               },
             },
