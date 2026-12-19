@@ -1,247 +1,165 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../lib/utils";
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  AdminDashboardSvg,
+  FormBuilderMiniSvg,
+  FormPreviewSvg,
+  PublishModalSvg,
+} from "./VerticalTabSvgs";
 
-// Change Here
 const SERVICES = [
   {
     id: "01",
     title: "Create your form",
     description:
       "Start with a blank canvas or choose from ready-to-use templates. Build your form easily with an intuitive drag-and-drop editor.",
-    image:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200",
+    bg: "https://i.pinimg.com/736x/5a/0d/3a/5a0d3a60b71f0c23dfb3814e368da8ff.jpg",
+    Svg: FormPreviewSvg,
   },
   {
     id: "02",
     title: "Customize everything",
-    description: "Add and configure fields, personalize layouts, set validation rules, and use conditional logic to create forms that fit your needs.",
-    image:
-      "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=1200",
+    description:
+      "Add and configure fields, personalize layouts, set validation rules, and use conditional logic to create forms that fit your needs.",
+    bg: "https://i.pinimg.com/736x/db/39/d1/db39d1ea9a57224db4baef629838dbdb.jpg",
+    Svg: FormBuilderMiniSvg,
   },
   {
     id: "03",
     title: "Publish your form",
     description:
       "Preview your form in real time, test its functionality, and publish it when everything looks right. Your form is ready to share.",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200",
+    bg: "https://i.pinimg.com/736x/c0/e9/96/c0e996da57937095ca628dfc15e48329.jpg",
+    Svg: PublishModalSvg,
   },
   {
     id: "04",
     title: "Collect responses",
     description:
       "Receive submissions in one place, review collected information, and manage responses with ease.",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200",
+    bg: "https://i.pinimg.com/1200x/fb/0c/fc/fb0cfc24404544fb2c51ebd679665e9e.jpg",
+    Svg: AdminDashboardSvg,
   },
 ];
 
-const AUTO_PLAY_DURATION = 5000;
-
-const slideTransition = {
-  duration: 0.34,
-  ease: [0.32, 0.72, 0, 1] as const,
-};
-
-const slideVariants = {
-  enter: { y: "-100%" },
-  center: { y: 0 },
-  exit: { y: "100%" },
-};
-
 export default function VerticalTabs() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isTabsHovered, setIsTabsHovered] = useState(false);
-  const [isGalleryHovered, setIsGalleryHovered] = useState(false);
-  const isPaused = isTabsHovered || isGalleryHovered;
-
-  const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % SERVICES.length);
-  }, []);
-
-  const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + SERVICES.length) % SERVICES.length);
-  }, []);
-
-  const handleTabClick = (index: number) => {
-    if (index === activeIndex) return;
-    setActiveIndex(index);
-  };
+  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    if (isPaused) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          const idx = Number(visible[0].target.getAttribute("data-index"));
+          if (!Number.isNaN(idx)) {
+            setActiveIndex(idx);
+          }
+        }
+      },
+      {
+        rootMargin: "-20% 0px -45% 0px",
+        threshold: [0.2, 0.5, 0.8],
+      }
+    );
 
-    const interval = setInterval(() => {
-      handleNext();
-    }, AUTO_PLAY_DURATION);
+    sectionRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
 
-    return () => clearInterval(interval);
-  }, [activeIndex, isPaused, handleNext]);
+    return () => observer.disconnect();
+  }, []);
 
-  const active = SERVICES[activeIndex]!;
+  const scrollToSection = (index: number) => {
+    setActiveIndex(index);
+    const el = sectionRefs.current[index];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <section className="@container w-full bg-white py-8 md:py-16">
-      <div className="mx-auto w-full px-6 sm:px-10 md:px-16 lg:px-24 xl:px-28">
-        <div className="grid grid-cols-1 items-start gap-10 @min-[720px]:grid-cols-12 @min-[720px]:gap-12">
-          <div
-            className="flex flex-col justify-center order-2 pt-4 @min-[720px]:col-span-5 @min-[720px]:order-1"
-            onMouseEnter={() => setIsTabsHovered(true)}
-            onMouseLeave={() => setIsTabsHovered(false)}
-          >
-            <div className="space-y-1 mb-12">
-              <h2 className="tracking-tighter text-balance text-3xl font-medium md:text-4xl lg:text-5xl text-foreground">
-                How make<span className="text-primary">Form</span> works
-              </h2>
-              <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-[0.3em] block ml-0.5">
-                sorted guide
-              </span>
-            </div>
-
-            <div className="flex flex-col space-y-0">
+    <section className="w-full border-t border-border bg-white py-16 md:py-24">
+      <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Sticky Left Navigation Rail */}
+          <div className="lg:sticky lg:top-24 lg:col-span-3">
+            <nav
+              aria-label="How makeForm works"
+              className="flex flex-row gap-4 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-border/70 lg:pb-0"
+            >
               {SERVICES.map((service, index) => {
                 const isActive = activeIndex === index;
                 return (
                   <button
                     key={service.id}
-                    onClick={() => handleTabClick(index)}
+                    type="button"
+                    onClick={() => scrollToSection(index)}
                     className={cn(
-                      "group relative flex cursor-pointer items-start gap-4 border-t border-border/50 py-6 text-left transition-[color] duration-150 ease-out first:border-0 md:py-8",
+                      "relative shrink-0 cursor-pointer py-2.5 pl-4 text-left text-sm transition-colors duration-200 lg:py-3 lg:pl-5 lg:text-[15px]",
                       isActive
-                        ? "text-foreground"
+                        ? "font-medium text-foreground"
                         : "text-muted-foreground/60 hover:text-foreground"
                     )}
                   >
-                    <div className="absolute -left-4 md:-left-6 top-0 bottom-0 w-0.5 bg-muted">
-                      {isActive && (
-                        <motion.div
-                          key={`progress-${index}-${isPaused}`}
-                          className="absolute top-0 left-0 w-full bg-foreground origin-top"
-                          initial={{ height: "0%" }}
-                          animate={
-                            isPaused ? { height: "0%" } : { height: "100%" }
-                          }
-                          transition={{
-                            duration: AUTO_PLAY_DURATION / 1000,
-                            ease: "linear",
-                          }}
-                        />
+                    <span
+                      className={cn(
+                        "absolute top-2 bottom-2 left-0 w-0.5 rounded-full transition-colors duration-200 lg:-left-px",
+                        isActive ? "bg-primary" : "bg-transparent"
                       )}
-                    </div>
-
-                    <span className="text-[9px] md:text-[10px] font-medium mt-1 tabular-nums opacity-50">
-                      /{service.id}
-                    </span>
-
-                    <div className="flex flex-col gap-2 flex-1">
-                      <span
-                        className={cn(
-                          "text-2xl font-normal tracking-tight transition-colors duration-150 ease-out md:text-3xl @min-[720px]:text-4xl",
-                          isActive ? "text-foreground" : ""
-                        )}
-                      >
-                        {service.title}
-                      </span>
-
-                      <AnimatePresence mode="wait">
-                        {isActive && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{
-                              duration: 0.3,
-                              ease: [0.23, 1, 0.32, 1],
-                            }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-muted-foreground text-sm md:text-base font-normal leading-relaxed max-w-sm pb-2">
-                              {service.description}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                      aria-hidden="true"
+                    />
+                    {service.title}
                   </button>
                 );
               })}
-            </div>
+            </nav>
           </div>
 
-          <div className="flex h-full flex-col justify-end order-1 @min-[720px]:col-span-7 @min-[720px]:order-2">
-            <div
-              className="relative group/gallery"
-              onMouseEnter={() => setIsGalleryHovered(true)}
-              onMouseLeave={() => setIsGalleryHovered(false)}
-            >
-              <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-border/40 bg-muted/30 md:aspect-4/3 md:rounded-[2.5rem] @min-[720px]:aspect-16/11">
-                <AnimatePresence initial={false}>
-                  <GallerySlide
-                    key={active.id}
-                    service={active}
-                    onClick={handleNext}
-                  />
-                </AnimatePresence>
+          {/* Right Stacked Scroll Sections */}
+          <div className="flex flex-col gap-24 lg:col-span-9 lg:gap-32">
+            {SERVICES.map((service, index) => {
+              const SvgComponent = service.Svg;
+              return (
+                <div
+                  key={service.id}
+                  ref={(el) => {
+                    sectionRefs.current[index] = el;
+                  }}
+                  data-index={index}
+                  className="scroll-mt-24 space-y-8"
+                >
+                  <p className="max-w-3xl text-2xl leading-snug tracking-tight sm:text-3xl lg:text-[32px]">
+                    <span className="font-semibold text-foreground">
+                      {service.title}.{" "}
+                    </span>
+                    <span className="font-normal text-muted-foreground">
+                      {service.description}
+                    </span>
+                  </p>
 
-                <div className="absolute bottom-6 right-6 md:bottom-8 md:right-8 flex gap-2 md:gap-3 z-20">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handlePrev();
-                    }}
-                    className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
-                    aria-label="Previous"
-                  >
-                    <HugeiconsIcon icon={ArrowLeft01Icon} size={20} />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleNext();
-                    }}
-                    className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-background/80 backdrop-blur-md border border-border/50 flex items-center justify-center text-foreground hover:bg-background transition-all active:scale-90"
-                    aria-label="Next"
-                  >
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={20} />
-                  </button>
+                  {/* Showcase Card with Background Image & SVG */}
+                  <div className="relative overflow-hidden rounded-2xl border border-border/60 p-5 sm:p-8 lg:p-10 shadow-lg">
+                    <img
+                      src={service.bg}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xl">
+                      <SvgComponent />
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function GallerySlide({
-  service,
-  onClick,
-}: {
-  service: (typeof SERVICES)[number];
-  onClick: () => void;
-}) {
-  return (
-    <motion.div
-      variants={slideVariants}
-      initial="enter"
-      animate="center"
-      exit="exit"
-      transition={slideTransition}
-      className="absolute inset-0 h-full w-full cursor-pointer"
-      onClick={onClick}
-    >
-      <img
-        src={service.image}
-        alt={service.title}
-        className="m-0! block size-full object-cover p-0!"
-      />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-60" />
-    </motion.div>
   );
 }
