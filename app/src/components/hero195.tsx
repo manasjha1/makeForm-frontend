@@ -141,6 +141,8 @@ const Hero195 = (props: Props) => {
               )}
             </div>
           </div>
+          <span className="text-xs text-center text-gray-500 font-medium">Free for all  ·  No card needed</span>
+
           <div className="px-4 sm:px-6">
             <FormBuilderMockup />
           </div>
