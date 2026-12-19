@@ -9,6 +9,7 @@ import {
   UsersRound,
   ShieldCheck,
   ArrowBigRight,
+  MoveRight,
 } from "lucide-react";
 
 import Header from "~/src/components/Headers";
@@ -212,21 +213,21 @@ export default function Home() {
             {
               title: "Studio",
               image: {
-                src: formImage,
+                src: "https://in.pinterest.com/f62d262b-9b7b-4a78-a749-ca22a1aee9ff",
                 alt: "makeForm studio with field palette, form canvas, and settings",
               },
             },
             {
               title: "Dashboard",
               image: {
-                src: onboardingFormImage,
+                src: "https://i.pinimg.com/736x/8f/16/be/8f16bee430b64540ebbc2a07a86af146.jpg",
                 alt: "Dashboard preview",
               },
             },
             {
               title: "Live Preview",
               image: {
-                src: eventFormImage,
+                src: "https://in.pinterest.com/3d28b983-c348-44fa-a582-8abd3a01f587",
                 alt: "Live Preview",
               },
             },
@@ -250,8 +251,12 @@ export default function Home() {
               {homeMetrics.map((metric, index) => (
                 <article
                   key={metric.value}
-                  className={`flex min-h-36 flex-col justify-center px-6 py-8 sm:min-h-44 sm:px-10 lg:min-h-48 lg:px-12 ${index % 2 !== 0 ? "border-l border-surface-container-highest" : ""
-                    } ${index >= 2 ? "border-t border-surface-container-highest lg:border-t-0" : ""
+                  className={`flex min-h-36 flex-col justify-center px-6 py-8 sm:min-h-44 sm:px-10 lg:min-h-48 lg:px-12 ${index % 2 !== 0
+                    ? "border-l border-surface-container-highest"
+                    : ""
+                    } ${index >= 2
+                      ? "border-t border-surface-container-highest lg:border-t-0"
+                      : ""
                     } ${index > 0 ? "lg:border-l lg:border-l-surface-container-highest" : ""}`}
                 >
                   <p className="text-4xl font-medium leading-none tracking-tight text-on-surface sm:text-5xl">
@@ -279,7 +284,7 @@ export default function Home() {
                 to="/templates"
                 className="hidden lg:flex items-center gap-1 shrink-0 text-sm font-medium text-on-surface transition-colors hover:text-primary sm:block"
               >
-                All templates <ArrowBigRight className="size-4" />
+                All templates <MoveRight className="size-4" />
               </Link>
             </div>
 
@@ -328,7 +333,8 @@ export default function Home() {
                         <p className="mt-auto px-0 pt-5 text-sm font-medium text-primary">
                           {template.fields.length} fields
                           <span className="text-[#7d8489]">
-                            {" "}· {template.category} form
+                            {" "}
+                            · {template.category} form
                           </span>
                         </p>
                       </CardContent>
@@ -339,10 +345,12 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex justify-center sm:hidden">
-              <Button asChild variant="outline" className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface">
-                <Link to="/templates">
-                  Browse all templates
-                </Link>
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface"
+              >
+                <Link to="/templates">Browse all templates</Link>
               </Button>
             </div>
           </section>
