@@ -80,7 +80,7 @@ export default function Header({
     links.map(({ label, page, to, action }) => {
       const active = current === page;
       const className =
-        "justify-center rounded-md text-sm transition-colors duration-200 " +
+        "justify-center rounded-md text-[13px] transition-colors duration-200 " +
         (active
           ? "bg-transparent hover:bg-transparent hover:text-primary text-primary"
           : "hover:bg-transparent text-gray-900 hover:text-gray-500");
@@ -161,31 +161,28 @@ export default function Header({
     </>
   );
   return (
-    <header
-      className={`app-header sticky top-0 z-40 w-full border-b border-surface-container-highest bg-white px-3 py-2 backdrop-blur sm:px-5 ${pathname === "/" ? "" : "shadow-2xs"
-        }`}
-    >
+    <header className="app-header sticky top-0 z-40 w-full border-b border-border bg-white backdrop-blur">
       <nav
         aria-label="Main navigation"
-        className="relative mx-auto flex min-h-14 w-full items-center justify-between gap-3 lg:w-[80%]"
+        className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
       >
         <Link
           to="/"
-          className="shrink-0"
+          className="flex shrink-0 items-center gap-2"
           aria-label="makeForm home"
         >
           <img
-            className="h-12 w-28 object-contain sm:h-14 sm:w-40"
+            className="h-9 w-auto object-contain sm:h-10"
             src={makeFormLogo}
             alt="makeForm"
           />
         </Link>
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex">
           {navigation()}
         </div>
-        <div className="ml-auto flex items-center gap-2">{actions}</div>
+        <div className="ml-auto flex items-center gap-2.5">{actions}</div>
       </nav>
-      <div className="mx-auto grid w-full grid-cols-5 gap-1 border-t border-surface-container-highest pt-2 lg:hidden">
+      <div className="mx-auto grid w-full grid-cols-5 gap-1 border-t border-border px-3 py-2 lg:hidden">
         {navigation()}
       </div>
     </header>
