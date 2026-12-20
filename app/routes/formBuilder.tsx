@@ -205,6 +205,42 @@ export default function FormBuilder() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [hasUnsavedChanges]);
 
+  // Debounced auto-save to backend when signed in and the user has edited the form
+  useEffect(() => {
+    if (!form || !hasUnsavedChanges || isSavingDraft || isPublishing || isLoadingRemote) {
+      return;
+    }
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    if (!token) return;
+
+    const timer = window.setTimeout(async () => {
+      setIsSavingDraft(true);
+      try {
+        const savedBackend = await saveFormDraft(form);
+        const updated = unpackBackendFormToTemplate(savedBackend);
+        setForm(updated);
+        setSelectedId((curr) =>
+          updated.fields.some((f) => f.id === curr)
+            ? curr
+            : (updated.fields[0]?.id ?? null),
+        );
+        setHasUnsavedChanges(false);
+        setSaveError(!saveDraft(updated));
+        if (savedFormId !== updated.id) {
+          setParams({ id: updated.id }, { replace: true });
+        }
+        setMessage("Draft auto-saved to your account.");
+      } catch {
+        setSaveError(true);
+      } finally {
+        setIsSavingDraft(false);
+      }
+    }, 2000);
+
+    return () => window.clearTimeout(timer);
+  }, [form, hasUnsavedChanges, isSavingDraft, isPublishing, isLoadingRemote, savedFormId, setParams]);
+
   const change = (next: FormTemplate) => {
     if (form) setHistory((current) => [...current.slice(-29), form]);
     setFuture([]);
