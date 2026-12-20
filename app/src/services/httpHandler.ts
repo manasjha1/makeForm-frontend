@@ -14,6 +14,7 @@ import axios, {
   type AxiosRequestConfig,
   type Method,
 } from "axios";
+import API_URLS from "../config/apiBook";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -92,11 +93,99 @@ export const apiClient = axios.create({
 // Runs after EVERY response — success and error
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Single-flight token refresh
+// ─────────────────────────────────────────────────────────────────────────────
+
+let refreshPromise: Promise<string | null> | null = null;
+
+async function refreshAccessToken(): Promise<string | null> {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    let refreshToken: string | null = null;
+    try {
+      refreshToken = globalThis.localStorage?.getItem("refreshToken") ?? null;
+    } catch {
+      return null;
+    }
+    if (!refreshToken) return null;
+
+    try {
+      const res = await axios.post(
+        API_URLS.AUTH.REFRESH,
+        { refreshToken },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          timeout: 15_000,
+        },
+      );
+      const data = res.data?.data ?? res.data;
+      const newAccessToken: string | undefined = data?.accessToken;
+      const newRefreshToken: string | undefined = data?.refreshToken;
+
+      if (!newAccessToken) return null;
+
+      try {
+        globalThis.localStorage?.setItem("token", newAccessToken);
+        if (newRefreshToken) {
+          globalThis.localStorage?.setItem("refreshToken", newRefreshToken);
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return newAccessToken;
+    } catch {
+      try {
+        globalThis.localStorage?.removeItem("token");
+        globalThis.localStorage?.removeItem("refreshToken");
+        globalThis.localStorage?.removeItem("user");
+      } catch {
+        // ignore storage errors
+      }
+      return null;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+
+  return refreshPromise;
+}
+
 apiClient.interceptors.response.use(
   (response) => {
     return response;
   },
   async (error: AxiosError<ApiError>) => {
+    const originalRequest = error.config as (AxiosRequestConfig & { _retry?: boolean }) | undefined;
+    const status = error.response?.status;
+    const isAuthEndpoint =
+      typeof originalRequest?.url === "string" &&
+      (originalRequest.url.includes("/auth/login") ||
+        originalRequest.url.includes("/auth/register") ||
+        originalRequest.url.includes("/auth/refresh"));
+
+    if (
+      status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !isAuthEndpoint &&
+      originalRequest.headers?.Authorization
+    ) {
+      originalRequest._retry = true;
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        originalRequest.headers = {
+          ...originalRequest.headers,
+          Authorization: `Bearer ${newToken}`,
+        };
+        return apiClient.request(originalRequest);
+      }
+    }
+
     return Promise.reject(error);
   },
 );
