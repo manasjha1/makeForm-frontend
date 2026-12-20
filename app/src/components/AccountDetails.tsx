@@ -95,10 +95,10 @@ export default function AccountDetails({
                 <DropdownMenuTrigger asChild>
                     <Button
                         variant="ghost"
-                        className="h-auto min-w-0 gap-2 px-2 py-1 text-on-surface hover:bg-accent rounded-lg transition-colors"
+                        className="h-auto min-w-0 gap-2 px-2 py-1 text-on-surface hover:bg-transparent rounded-lg transition-colors"
                         aria-label={`Open profile menu for ${profile.name}`}
                     >
-                        <span className="max-w-40 truncate text-sm font-semibold capitalize size-8 shrink-0 rounded-full bg-accent p-1.5 text-black">
+                        <span className="max-w-40 truncate text-sm font-semibold capitalize size-8 shrink-0 rounded-full bg-black p-1.5 text-white">
                             {profile.name[0]}
                         </span>
                     </Button>
