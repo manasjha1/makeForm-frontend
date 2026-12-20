@@ -60,6 +60,7 @@ export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStatsResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
 
@@ -91,19 +92,20 @@ export default function Dashboard() {
 
   const loadDashboard = async () => {
     setIsRefreshing(true);
+    setLoadError(null);
     try {
       const data = await fetchDashboardStats();
       setStats(data);
     } catch (err: any) {
-      // In case backend is offline or empty, create local empty/fallback state so UI is resilient
-      console.warn("Could not load remote dashboard stats:", err?.message);
-      setStats({
-        totalForms: 0,
-        totalSubmissions: 0,
-        formsByStatus: { published: 0, draft: 0, closed: 0 },
-        forms: [],
-        recentSubmissions: [],
-      });
+      if (err?.statusCode === 401) {
+        setUser(null);
+        setStats(null);
+        setLoadError("Your session has expired. Please sign in again.");
+      } else {
+        setLoadError(
+          err?.message || "Unable to load your forms and submissions from the server."
+        );
+      }
     } finally {
       setIsLoading(false);
       setIsRefreshing(false);
@@ -266,6 +268,24 @@ export default function Dashboard() {
       <Header viewPage="Dashboard" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        {loadError && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="size-4 shrink-0 text-red-600" />
+              <span>{loadError}</span>
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={loadDashboard}
+              disabled={isRefreshing}
+              className="border-red-300 bg-white text-red-700 hover:bg-red-100"
+            >
+              <RefreshCw className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+              Retry
+            </Button>
+          </div>
+        )}
         {/* Top Header & Actions */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-surface-container-highest pb-6">
           <div>
