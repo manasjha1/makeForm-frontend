@@ -23,7 +23,7 @@ export function CtaBanner() {
       <div className="container mx-auto w-full border-x border-border px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
         <motion.div
           style={{ scale }}
-          className="relative flex min-h-[22rem] w-full flex-col items-center justify-center overflow-hidden rounded-3xl px-6 py-16 text-center shadow-sm sm:min-h-[26rem] sm:px-10 lg:py-24"
+          className="relative flex min-h-88 w-full flex-col items-center justify-center overflow-hidden rounded-3xl px-6 py-16 text-center shadow-sm sm:min-h-104 sm:px-10 lg:py-24"
         >
           {/* Soft blue-to-pink sky gradient matching reference */}
           <div
@@ -52,7 +52,7 @@ export function CtaBanner() {
               </Button>
               <Button
                 asChild
-                className="h-10 rounded-lg bg-slate-950 px-5 text-sm font-medium text-white shadow-sm hover:bg-slate-900"
+                className="h-10 rounded-lg bg-slate-950 px-5 text-sm font-medium text-white shadow-sm hover:bg-primary-container"
               >
                 <Link to="/form-builder">Start for free</Link>
               </Button>
