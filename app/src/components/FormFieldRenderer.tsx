@@ -1,7 +1,6 @@
 import type { FormField } from "../lib/form-types";
 import { FieldControlIcon, FieldLabelHeader } from "../lib/field-icons";
 import {
-  isContentType,
   normalizeFrontendType,
   PHONE_COUNTRIES,
 } from "../lib/field-registry";
@@ -16,7 +15,6 @@ import {
   ThumbsUp,
   Check,
   ChevronDown,
-  Image as ImageIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -249,113 +247,6 @@ export default function FormFieldRenderer({
   onSignatureFile: (file: File, previewUrl: string) => void;
 }) {
   const type = normalizeFrontendType(field.type);
-
-  if (type === "hidden") {
-    return null;
-  }
-
-  // Layout & Content elements
-  if (type === "heading") {
-    const alignClass =
-      field.textAlign === "center"
-        ? "text-center"
-        : field.textAlign === "right"
-          ? "text-right"
-          : "text-left";
-    const HeadingTag = field.headingLevel || "h2";
-    const sizeClass =
-      HeadingTag === "h4"
-        ? "text-base sm:text-lg font-bold"
-        : HeadingTag === "h3"
-          ? "text-lg sm:text-xl font-bold"
-          : "text-xl sm:text-2xl font-extrabold";
-    return (
-      <div className={`pt-2 pb-1 border-b border-surface-containerontainer ${alignClass}`}>
-        <HeadingTag className={`font-heading tracking-tight text-on-surface ${sizeClass}`}>
-          {field.content || field.label}
-        </HeadingTag>
-        {field.helpText && (
-          <p className="mt-1 text-sm text-on-surface-variant">{field.helpText}</p>
-        )}
-      </div>
-    );
-  }
-
-  if (type === "paragraph") {
-    const alignClass =
-      field.textAlign === "center"
-        ? "text-center"
-        : field.textAlign === "right"
-          ? "text-right"
-          : "text-left";
-    const sizeClass =
-      field.fontSize === "lg"
-        ? "text-base sm:text-lg"
-        : field.fontSize === "base"
-          ? "text-sm sm:text-base"
-          : "text-xs sm:text-sm";
-    return (
-      <div className={`py-1 leading-relaxed text-on-surface-variant whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
-        {field.content || field.helpText || field.label}
-      </div>
-    );
-  }
-
-  if (type === "divider") {
-    return (
-      <div className="py-2">
-        <hr
-          style={{
-            borderTopStyle: field.dividerStyle ?? "solid",
-            borderTopWidth: `${field.dividerThickness ?? 1}px`,
-          }}
-          className="border-surface-container-highest"
-        />
-      </div>
-    );
-  }
-
-  if (type === "image") {
-    const justifyClass =
-      field.imageAlign === "left"
-        ? "justify-start"
-        : field.imageAlign === "right"
-          ? "justify-end"
-          : "justify-center";
-    const widthClass =
-      field.imageWidth === "sm"
-        ? "max-w-[240px]"
-        : field.imageWidth === "md"
-          ? "max-w-[420px]"
-          : field.imageWidth === "auto"
-            ? "max-w-full w-auto"
-            : "w-full";
-    return (
-      <div className="space-y-2 py-1">
-        {field.imageUrl ? (
-          <div className={`flex ${justifyClass}`}>
-            <img
-              src={field.imageUrl}
-              alt={field.altText || field.label || "Form graphic"}
-              className={`${widthClass} max-h-96 rounded-2xl border border-surface-container-highest object-contain shadow-xs`}
-            />
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-outline-variant bg-surface py-8 text-xs text-outline">
-            <ImageIcon size={24} className="mb-2" />
-            <span>No image configured</span>
-          </div>
-        )}
-        {field.helpText && (
-          <p className="text-center text-xs text-on-surface-variant">{field.helpText}</p>
-        )}
-      </div>
-    );
-  }
-
-  if (isContentType(type)) {
-    return null;
-  }
 
   const invalid = Boolean(error);
   const describedBy =
