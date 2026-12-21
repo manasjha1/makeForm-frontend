@@ -7,7 +7,7 @@ import {
   type UploadInfo,
   type UploadValue,
 } from "../lib/form-validation";
-import { isContentType, normalizeFrontendType } from "../lib/field-registry";
+import { normalizeFrontendType } from "../lib/field-registry";
 import { Button } from "./ui/button";
 import PreviewSuccess from "./builder/PreviewSuccess";
 import FormFieldRenderer from "./FormFieldRenderer";
@@ -37,10 +37,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
     }
   }, [answers, files, form.fields, validationStarted]);
 
-  const inputVisible = visible.filter((f) => {
-    const t = normalizeFrontendType(f.type);
-    return !isContentType(t) && t !== "hidden";
-  });
+  const inputVisible = visible;
 
   const displayedErrors: Record<string, string> = demoErrors
     ? Object.fromEntries(
@@ -62,10 +59,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
   useEffect(() => {
     if (!restartFocus.current) return;
     restartFocus.current = false;
-    const first = visibleFields(form.fields, initialAnswers(form.fields)).find((f) => {
-      const t = normalizeFrontendType(f.type);
-      return !isContentType(t) && t !== "hidden";
-    });
+    const first = visibleFields(form.fields, initialAnswers(form.fields))[0];
     if (first) focusField(first.id);
     else formRef.current?.focus();
   }, [attempt]);
@@ -124,9 +118,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
         }
         setSubmitted(
           Object.fromEntries(
-            visible
-              .filter((field) => !isContentType(field.type))
-              .map((field) => {
+            visible.map((field) => {
                 const t = normalizeFrontendType(field.type);
                 const isUpload = t === "file" || t === "image_upload" || t === "signature";
                 return [
