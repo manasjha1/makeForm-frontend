@@ -71,22 +71,6 @@ export type FormField = {
   maxDateTime?: string;
   addressFields?: AddressFieldsConfig;
 
-  // Content & Layout settings
-  content?: string;
-  headingLevel?: "h2" | "h3" | "h4";
-  textAlign?: "left" | "center" | "right";
-  fontSize?: "sm" | "base" | "lg";
-  dividerStyle?: "solid" | "dashed" | "dotted";
-  dividerThickness?: number;
-  imageUrl?: string;
-  imageAssetId?: string;
-  altText?: string;
-  imageAlign?: "left" | "center" | "right";
-  imageWidth?: "auto" | "sm" | "md" | "full";
-
-  // System / Hidden field settings
-  fieldKey?: string;
-  allowUrlPrefill?: boolean;
 };
 
 export type FormTemplate = {
