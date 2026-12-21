@@ -792,7 +792,6 @@ export default function FormBuilder() {
             key={selectedId}
             field={form.fields.find((field) => field.id === selectedId)}
             fields={form.fields}
-            formId={form.id}
             onChange={updateField}
           />
         </div>
