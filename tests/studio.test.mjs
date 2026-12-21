@@ -90,18 +90,19 @@ test("new option labels remain unique after deletion and reordering", () => {
     assert.equal(nextOptionLabel(["Option 1", "Option 2", "Option 3"]), "Option 4");
 });
 
-test("the field catalog contains exactly the 26 supported elements", async () => {
+test("the field catalog excludes layout, content, and system elements", async () => {
     const { fieldCatalog } = await import("../app/src/components/builder/field-catalog.ts");
+    const { FRONTEND_FIELD_TYPES } = await import("../app/src/lib/field-registry.ts");
     const types = fieldCatalog.map((item) => item.type);
-    assert.equal(fieldCatalog.length, 26);
-    assert.equal(new Set(types).size, 26);
+    assert.equal(fieldCatalog.length, 21);
+    assert.equal(new Set(types).size, 21);
+    assert.ok(!types.some((type) => ["heading", "paragraph", "divider", "image", "hidden"].includes(type)));
+    assert.ok(!FRONTEND_FIELD_TYPES.some((type) => ["heading", "paragraph", "divider", "image", "hidden"].includes(type)));
     assert.deepEqual([...new Set(fieldCatalog.map((item) => item.category))], [
         "Basic",
         "Choice",
         "Date & Time",
         "Advanced",
-        "Layout & Content",
-        "System",
     ]);
 });
 
