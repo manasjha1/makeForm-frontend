@@ -2,7 +2,6 @@ import type { FormField } from "./form-types";
 import type { Answers } from "./studio-model";
 import {
   DEFAULT_IMAGE_EXTENSIONS,
-  isContentType,
   normalizeFrontendType,
   PHONE_COUNTRIES,
 } from "./field-registry";
@@ -101,7 +100,6 @@ export function validateAnswers(
 
   for (const field of fields) {
     const type = normalizeFrontendType(field.type);
-    if (isContentType(type) || type === "hidden") continue;
 
     const value = answers[field.id];
     const text = typeof value === "string" ? value : "";
