@@ -197,6 +197,12 @@
   padding-left: max(12px, env(safe-area-inset-left));
   padding-right: max(12px, env(safe-area-inset-right));
 }
+.mobile-bottom-nav {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.mobile-bottom-nav-spacer {
+  height: calc(68px + env(safe-area-inset-bottom));
+}
 @media (prefers-reduced-motion: reduce) {
   .app-shell *,
   .app-shell *::before,
