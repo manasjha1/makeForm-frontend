@@ -66,15 +66,10 @@ export function visibleFields(fields: FormField[], answers: Answers): FormField[
   });
 }
 
-export function initialAnswers(
-  fields: FormField[],
-  searchParams?: URLSearchParams
-): Answers {
+export function initialAnswers(fields: FormField[]): Answers {
   const entries: Array<[string, any]> = [];
   for (const field of fields) {
     const type = normalizeFrontendType(field.type);
-    const meta = getFieldMeta(type);
-    if (meta.isContent) continue;
 
     if (type === "checkbox") {
       entries.push([
@@ -95,16 +90,6 @@ export function initialAnswers(
       entries.push([field.id, {}]);
     } else if (type === "file" || type === "image_upload" || type === "signature") {
       entries.push([field.id, ""]);
-    } else if (type === "hidden") {
-      let val = field.defaultValue ?? "";
-      if (field.allowUrlPrefill && searchParams) {
-        const key = field.fieldKey?.trim() || field.id;
-        const fromUrl = searchParams.get(key);
-        if (fromUrl !== null) {
-          val = fromUrl.slice(0, 500);
-        }
-      }
-      entries.push([field.id, val]);
     } else {
       entries.push([field.id, field.defaultValue ?? ""]);
     }
