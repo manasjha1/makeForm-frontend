@@ -1592,11 +1592,6 @@
 }
 
 @media (max-width: 767px) {
-  .studio-workspace {
-    display: block;
-    height: auto;
-    min-height: 0;
-  }
   .studio-route-menu,
   .studio-panel-nav,
   .studio-palette,
@@ -1605,8 +1600,5 @@
   }
   .studio-canvas {
     padding: 12px;
-  }
-  .studio-canvas .studio-card:not([aria-current="true"]) {
-    display: none;
   }
 }
