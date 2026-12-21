@@ -474,7 +474,7 @@ export default function FormBuilder() {
                   : "Local starter draft")}
         </span> */}
         <div className="flex items-center gap-3">
-          <NavigationMenu>
+          <NavigationMenu className="studio-route-menu">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-26">
