@@ -17,8 +17,6 @@ import {
   CalendarRange,
   ImagePlus,
   PenTool,
-  EyeOff,
-  Image as ImageIcon,
 } from "lucide-react";
 import type { FormField } from "../../lib/form-types";
 import { useEffect, useRef } from "react";
@@ -32,102 +30,6 @@ import { getOptionLabel, getOptionValue } from "../../lib/field-options";
 
 export function FieldSample({ field }: { field: FormField }) {
   const type = normalizeFrontendType(field.type);
-
-  if (type === "heading") {
-    const alignClass =
-      field.textAlign === "center"
-        ? "text-center"
-        : field.textAlign === "right"
-          ? "text-right"
-          : "text-left";
-    const sizeClass =
-      field.headingLevel === "h4"
-        ? "text-base font-semibold"
-        : field.headingLevel === "h3"
-          ? "text-lg font-bold"
-          : "text-xl font-extrabold";
-    return (
-      <div className={`py-1 ${alignClass}`}>
-        <p className={`font-heading text-on-surface ${sizeClass}`}>
-          {field.content || field.label || "Section Heading"}
-        </p>
-        {field.helpText && (
-          <p className="mt-1 text-xs text-on-surface-variant">{field.helpText}</p>
-        )}
-      </div>
-    );
-  }
-
-  if (type === "paragraph") {
-    const alignClass =
-      field.textAlign === "center"
-        ? "text-center"
-        : field.textAlign === "right"
-          ? "text-right"
-          : "text-left";
-    const sizeClass =
-      field.fontSize === "lg"
-        ? "text-sm"
-        : field.fontSize === "base"
-          ? "text-xs"
-          : "text-[11px]";
-    return (
-      <p className={`leading-relaxed text-on-surface-variant whitespace-pre-wrap ${alignClass} ${sizeClass}`}>
-        {field.content || "Add explanatory instructions or paragraph text."}
-      </p>
-    );
-  }
-
-  if (type === "divider") {
-    return (
-      <div className="py-2">
-        <hr
-          style={{
-            borderTopStyle: field.dividerStyle ?? "solid",
-            borderTopWidth: `${field.dividerThickness ?? 1}px`,
-          }}
-          className="border-outline-variant"
-        />
-      </div>
-    );
-  }
-
-  if (type === "image") {
-    const justifyClass =
-      field.imageAlign === "left"
-        ? "justify-start"
-        : field.imageAlign === "right"
-          ? "justify-end"
-          : "justify-center";
-    return field.imageUrl ? (
-      <div className={`flex ${justifyClass}`}>
-        <img
-          src={field.imageUrl}
-          alt={field.altText || field.label || "Form image"}
-          className="max-h-36 rounded-lg border border-surface-container-highest object-contain"
-        />
-      </div>
-    ) : (
-      <div className="studio-upload">
-        <ImageIcon size={20} />
-        <span>Image Element — set a URL or upload in settings</span>
-      </div>
-    );
-  }
-
-  if (type === "hidden") {
-    return (
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-dashed border-outline-variant bg-surface px-3 py-2 text-[11px] text-on-surface-variant">
-        <span className="flex items-center gap-1.5 font-mono">
-          <EyeOff size={13} className="text-primary" />
-          key: <strong>{field.fieldKey || field.id}</strong>
-        </span>
-        <span className="truncate font-mono text-outline">
-          value: {field.defaultValue ? `"${field.defaultValue}"` : "(empty)"}
-        </span>
-      </div>
-    );
-  }
 
   if (type === "radio" || type === "checkbox") {
     return (
@@ -437,16 +339,6 @@ export default function FieldCard({
           <Icon size={13} />
           {meta.label}
           <span className="opacity-60">#{index + 1}</span>
-          {meta.isContent && (
-            <span className="ml-1 rounded bg-surface-container px-1.5 py-0.5 text-[9px] font-semibold text-on-surface-variant normal-case">
-              Content
-            </span>
-          )}
-          {meta.isSystem && (
-            <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-900 normal-case">
-              System Hidden
-            </span>
-          )}
         </span>
         <div className="studio-card-actions flex" onClick={(event) => event.stopPropagation()}>
           <button
@@ -486,13 +378,11 @@ export default function FieldCard({
         </div>
       </div>
 
-      {!meta.isContent && (
-        <span className="studio-card-label">
-          {field.label || "Untitled field"}
-          {field.required && <span className="studio-required">*</span>}
-        </span>
-      )}
-      {!meta.isContent && field.helpText && <p className="studio-muted">{field.helpText}</p>}
+      <span className="studio-card-label">
+        {field.label || "Untitled field"}
+        {field.required && <span className="studio-required">*</span>}
+      </span>
+      {field.helpText && <p className="studio-muted">{field.helpText}</p>}
       <FieldSample field={field} />
       {field.condition && (
         <p className="studio-muted mt-2">
