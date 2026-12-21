@@ -17,9 +17,10 @@ import {
   CalendarRange,
   ImagePlus,
   PenTool,
+  Pencil,
 } from "lucide-react";
 import type { FormField } from "../../lib/form-types";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fieldIcon } from "./field-catalog";
 import {
   getFieldMeta,
@@ -74,20 +75,18 @@ export function FieldSample({ field }: { field: FormField }) {
     return (
       <div className="grid grid-cols-2 gap-2">
         <div
-          className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${
-            field.defaultValue === "yes"
-              ? "border-primary-container bg-primary-fixed/50 text-primary"
-              : "border-surface-container-highest bg-surface text-on-surface-variant"
-          }`}
+          className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${field.defaultValue === "yes"
+            ? "border-primary-container bg-primary-fixed/50 text-primary"
+            : "border-surface-container-highest bg-surface text-on-surface-variant"
+            }`}
         >
           {field.yesLabel || "Yes"}
         </div>
         <div
-          className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${
-            field.defaultValue === "no"
-              ? "border-primary-container bg-primary-fixed/50 text-primary"
-              : "border-surface-container-highest bg-surface text-on-surface-variant"
-          }`}
+          className={`rounded-lg border px-3 py-2 text-center text-xs font-medium ${field.defaultValue === "no"
+            ? "border-primary-container bg-primary-fixed/50 text-primary"
+            : "border-surface-container-highest bg-surface text-on-surface-variant"
+            }`}
         >
           {field.noLabel || "No"}
         </div>
@@ -109,11 +108,10 @@ export function FieldSample({ field }: { field: FormField }) {
         {Array.from({ length: maxRating }, (_, idx) => (
           <span
             key={idx}
-            className={`inline-flex size-7 items-center justify-center rounded-md border ${
-              idx + 1 <= activeVal
-                ? "border-primary-container bg-primary-fixed/50 text-primary"
-                : "border-surface-container-highest bg-surface text-outline"
-            }`}
+            className={`inline-flex size-7 items-center justify-center rounded-md border ${idx + 1 <= activeVal
+              ? "border-primary-container bg-primary-fixed/50 text-primary"
+              : "border-surface-container-highest bg-surface text-outline"
+              }`}
           >
             <RatingIcon size={14} />
           </span>
@@ -276,6 +274,7 @@ type Props = {
   selected: boolean;
   dropTarget: boolean;
   onSelect: () => void;
+  onUpdate: (patch: Partial<FormField>) => void;
   onMove: (target: number) => void;
   onDuplicate: () => void;
   onDelete: () => void;
@@ -290,6 +289,7 @@ export default function FieldCard({
   selected,
   dropTarget,
   onSelect,
+  onUpdate,
   onMove,
   onDuplicate,
   onDelete,
@@ -299,6 +299,21 @@ export default function FieldCard({
   const Icon = fieldIcon(field.type);
   const meta = getFieldMeta(field.type);
   const card = useRef<HTMLElement>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<{
+    label: string;
+    helpText: string;
+    placeholder: string;
+  }>({ label: field.label, helpText: field.helpText ?? "", placeholder: field.placeholder ?? "" });
+
+  const startEditing = () => {
+    setDraft({
+      label: field.label,
+      helpText: field.helpText ?? "",
+      placeholder: field.placeholder ?? "",
+    });
+    setEditing(true);
+  };
 
   useEffect(() => {
     if (!selected || !card.current || !window.matchMedia("(min-width:1280px)").matches) return;
@@ -342,24 +357,20 @@ export default function FieldCard({
         </span>
         <div className="studio-card-actions flex" onClick={(event) => event.stopPropagation()}>
           <button
+            type="button"
             className="studio-icon-button"
-            aria-label={`Move ${field.label} up`}
-            title="Move Up"
-            disabled={index === 0}
-            onClick={() => onMove(index - 1)}
+            aria-label={`Edit ${field.label || meta.label}`}
+            aria-expanded={editing}
+            title="Edit field details"
+            onClick={() => {
+              if (editing) setEditing(false);
+              else startEditing();
+            }}
           >
-            <ArrowUp size={14} />
+            <Pencil size={14} />
           </button>
           <button
-            className="studio-icon-button"
-            aria-label={`Move ${field.label} down`}
-            title="Move Down"
-            disabled={index === count - 1}
-            onClick={() => onMove(index + 1)}
-          >
-            <ArrowDown size={14} />
-          </button>
-          <button
+            type="button"
             className="studio-icon-button"
             aria-label={`Duplicate ${field.label}`}
             title="Duplicate Field"
@@ -368,6 +379,7 @@ export default function FieldCard({
             <Copy size={14} />
           </button>
           <button
+            type="button"
             className="studio-icon-button danger"
             aria-label={`Delete ${field.label}`}
             title="Delete Field"
@@ -378,11 +390,71 @@ export default function FieldCard({
         </div>
       </div>
 
-      <span className="studio-card-label">
-        {field.label || "Untitled field"}
-        {field.required && <span className="studio-required">*</span>}
-      </span>
-      {field.helpText && <p className="studio-muted">{field.helpText}</p>}
+      {editing ? (
+        <div
+          className="studio-inline-field-editor"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <label className="studio-label">
+            Field title
+            <input
+              className="studio-control"
+              value={draft.label}
+              onChange={(event) =>
+                setDraft((current) => ({ ...current, label: event.target.value }))
+              }
+            />
+          </label>
+          <label className="studio-label">
+            Description
+            <textarea
+              className="studio-control"
+              rows={2}
+              value={draft.helpText}
+              onChange={(event) =>
+                setDraft((current) => ({ ...current, helpText: event.target.value }))
+              }
+            />
+          </label>
+          <label className="studio-label">
+            Placeholder
+            <input
+              className="studio-control"
+              value={draft.placeholder}
+              onChange={(event) =>
+                setDraft((current) => ({ ...current, placeholder: event.target.value }))
+              }
+            />
+          </label>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              className="studio-button"
+              onClick={() => setEditing(false)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="studio-button primary"
+              onClick={() => {
+                onUpdate(draft);
+                setEditing(false);
+              }}
+            >
+              Save changes
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <span className="studio-card-label">
+            {field.label || "Untitled field"}
+            {field.required && <span className="studio-required">*</span>}
+          </span>
+          {field.helpText && <p className="studio-muted">{field.helpText}</p>}
+        </>
+      )}
       <FieldSample field={field} />
       {field.condition && (
         <p className="studio-muted mt-2">
