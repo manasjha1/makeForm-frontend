@@ -6,27 +6,24 @@ import ValidationSettings from "./ValidationSettings";
 import OptionsSettings from "./OptionsSettings";
 import LogicSettings from "./LogicSettings";
 import { fieldIcon } from "./field-catalog";
-import { getFieldMeta, normalizeFrontendType } from "../../lib/field-registry";
+import { getFieldMeta } from "../../lib/field-registry";
 
 export default function FieldSettings({
   field,
   fields,
-  formId,
   onChange,
 }: {
   field?: FormField;
   fields: FormField[];
-  formId?: string;
   onChange: (patch: Partial<FormField>) => void;
 }) {
   const [tab, setTab] = useState("General");
   const tabId = useId();
   const Icon = field ? fieldIcon(field.type) : MousePointer2;
   const meta = field ? getFieldMeta(field.type) : null;
-  const type = field ? normalizeFrontendType(field.type) : null;
 
   const choice = Boolean(meta?.supportsOptions);
-  const showRules = Boolean(field && !meta?.isContent && type !== "hidden");
+  const showRules = Boolean(field);
   const tabs = [
     "General",
     ...(showRules ? ["Rules"] : []),
@@ -110,7 +107,7 @@ export default function FieldSettings({
             tabIndex={0}
           >
             {activeTab === "General" && (
-              <GeneralSettings field={field} formId={formId} onChange={onChange} />
+              <GeneralSettings field={field} onChange={onChange} />
             )}
             {activeTab === "Rules" && showRules && (
               <ValidationSettings field={field} onChange={onChange} />
