@@ -164,6 +164,16 @@ export default function FormCanvas({
               selected={field.id === selectedId}
               dropTarget={dropIndex === index}
               onSelect={() => onSelect(field.id)}
+              onUpdate={(patch) =>
+                onChange({
+                  ...form,
+                  fields: form.fields.map((candidate) =>
+                    candidate.id === field.id
+                      ? { ...candidate, ...patch }
+                      : candidate,
+                  ),
+                })
+              }
               onMove={(target) => onMove(field.id, target)}
               onDuplicate={() => onDuplicate(field.id)}
               onDelete={() => onDelete(field.id)}
