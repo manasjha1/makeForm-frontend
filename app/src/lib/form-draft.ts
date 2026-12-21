@@ -73,19 +73,6 @@ const draftSchema = z.object({
             country: addressSubSchema.optional(),
           })
           .optional(),
-        content: z.string().optional(),
-        headingLevel: z.enum(["h2", "h3", "h4"]).optional(),
-        textAlign: z.enum(["left", "center", "right"]).optional(),
-        fontSize: z.enum(["sm", "base", "lg"]).optional(),
-        dividerStyle: z.enum(["solid", "dashed", "dotted"]).optional(),
-        dividerThickness: z.number().positive().optional(),
-        imageUrl: z.string().optional(),
-        imageAssetId: z.string().optional(),
-        altText: z.string().optional(),
-        imageAlign: z.enum(["left", "center", "right"]).optional(),
-        imageWidth: z.enum(["auto", "sm", "md", "full"]).optional(),
-        fieldKey: z.string().optional(),
-        allowUrlPrefill: z.boolean().optional(),
         condition: z
           .object({
             fieldId: z.string(),
