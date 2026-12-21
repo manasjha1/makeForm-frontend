@@ -173,29 +173,29 @@ export default function Header({
     </>
   );
   return (
-    <header className="app-header sticky top-0 z-40 w-full border-b border-border bg-white backdrop-blur">
-      <div
-        className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
-      >
-        <Link
-          to="/"
-          className="flex shrink-0 items-center gap-2"
-          aria-label="makeForm home"
-        >
-          <img
-            className="h-9 w-auto object-contain sm:h-10"
-            src={makeFormLogo}
-            alt="makeForm"
-          />
-        </Link>
-        <nav
-          aria-label="Main navigation"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex"
-        >
-          {navigation()}
-        </nav>
-        <div className="ml-auto flex items-center gap-2.5">{actions}</div>
-      </div>
+    <>
+      <header className="app-header sticky top-0 z-40 w-full border-b border-border bg-white backdrop-blur">
+        <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link
+            to="/"
+            className="flex shrink-0 items-center gap-2"
+            aria-label="makeForm home"
+          >
+            <img
+              className="h-9 w-auto object-contain sm:h-10"
+              src={makeFormLogo}
+              alt="makeForm"
+            />
+          </Link>
+          <nav
+            aria-label="Main navigation"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex"
+          >
+            {navigation()}
+          </nav>
+          <div className="ml-auto flex items-center gap-2.5">{actions}</div>
+        </div>
+      </header>
       <nav
         aria-label="Mobile main navigation"
         className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 gap-1 border-t border-border bg-white/95 px-3 pt-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden"
@@ -203,6 +203,6 @@ export default function Header({
         {navigation(true)}
       </nav>
       <div aria-hidden="true" className="mobile-bottom-nav-spacer lg:hidden" />
-    </header>
+    </>
   );
 }
