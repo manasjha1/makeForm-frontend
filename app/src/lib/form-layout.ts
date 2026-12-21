@@ -1,4 +1,4 @@
-import { isContentType, normalizeFrontendType } from "./field-registry";
+import { normalizeFrontendType } from "./field-registry";
 
 export type FormLayoutTier = "small" | "medium" | "large";
 
@@ -48,16 +48,11 @@ function isTermsAndConditionsField(field: FormFieldLike): boolean {
 
 /**
  * Inspects a form's fields to determine its optimal responsive layout.
- * Content/layout elements do not inflate respondent field counts and span cleanly across grid columns.
  */
 export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfig {
-  const inputFields = fields.filter((f) => {
-    const t = normalizeFrontendType(f.type);
-    return !isContentType(t) && t !== "hidden";
-  });
-  const fieldsCount = inputFields.length > 0 || fields.length === 0 ? inputFields.length : fields.length;
+  const fieldsCount = fields.length;
 
-  const normalizedTypes = inputFields.map((f) => normalizeFrontendType(f.type));
+  const normalizedTypes = fields.map((f) => normalizeFrontendType(f.type));
   const distinctTypes = new Set(normalizedTypes.filter(Boolean));
   const distinctTypesCount = distinctTypes.size;
 
@@ -79,8 +74,7 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
 
   const computeSpan = (field: FormFieldLike) => {
     const t = normalizeFrontendType(field.type);
-    if (t === "hidden") return "hidden";
-    if (isContentType(t) || t === "address" || t === "signature") {
+    if (t === "address" || t === "signature") {
       return "col-span-full";
     }
     if (isTermsAndConditionsField(field)) return "col-span-full";
@@ -107,7 +101,7 @@ export function inspectFormLayout(fields: FormFieldLike[] = []): FormLayoutConfi
       cardClass: "mx-auto w-full max-w-xl",
       isFullScreen: false,
       badgeLabel: "Compact Layout",
-      getFieldSpanClass: (field) => (normalizeFrontendType(field.type) === "hidden" ? "hidden" : "col-span-1"),
+      getFieldSpanClass: () => "col-span-1",
     };
   }
 
