@@ -54,7 +54,7 @@ export default function FieldsPalette({
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [view, setView] = useState<"fields" | "layers">("fields");
   const [expandedCategories, setExpandedCategories] = useState<Set<FieldCategory>>(
-    () => new Set(["Basic", "Choice", "Date & Time", "Advanced", "Layout & Content", "System"])
+    () => new Set(FIELD_CATEGORIES)
   );
   const [expandedLayers, setExpandedLayers] = useState<Set<string>>(() => new Set());
   const [expandedLayerSections, setExpandedLayerSections] = useState<Set<string>>(
@@ -162,7 +162,7 @@ export default function FieldsPalette({
           >
             Fields
             <span className="ml-1 rounded-full bg-primary-fixed px-1.5 py-0.5 text-[9px] font-bold text-primary">
-              26
+              {fieldCatalog.length}
             </span>
           </button>
           <button
