@@ -216,19 +216,6 @@ export function unpackBackendFieldToFrontend(field: {
     ...(cfg.minDateTime ? { minDateTime: cfg.minDateTime } : {}),
     ...(cfg.maxDateTime ? { maxDateTime: cfg.maxDateTime } : {}),
     ...(cfg.addressFields ? { addressFields: cfg.addressFields } : {}),
-    ...(cfg.content !== undefined ? { content: cfg.content } : {}),
-    ...(cfg.headingLevel ? { headingLevel: cfg.headingLevel } : {}),
-    ...(cfg.textAlign ? { textAlign: cfg.textAlign } : {}),
-    ...(cfg.fontSize ? { fontSize: cfg.fontSize } : {}),
-    ...(cfg.dividerStyle ? { dividerStyle: cfg.dividerStyle } : {}),
-    ...(cfg.dividerThickness !== undefined ? { dividerThickness: cfg.dividerThickness } : {}),
-    ...(cfg.imageUrl !== undefined ? { imageUrl: cfg.imageUrl } : {}),
-    ...(cfg.imageAssetId ? { imageAssetId: cfg.imageAssetId } : {}),
-    ...(cfg.altText !== undefined ? { altText: cfg.altText } : {}),
-    ...(cfg.imageAlign ? { imageAlign: cfg.imageAlign } : {}),
-    ...(cfg.imageWidth ? { imageWidth: cfg.imageWidth } : {}),
-    ...(cfg.fieldKey ? { fieldKey: cfg.fieldKey } : {}),
-    ...(cfg.allowUrlPrefill !== undefined ? { allowUrlPrefill: cfg.allowUrlPrefill } : {}),
     ...(cfg.condition ? { condition: cfg.condition } : {}),
   };
 
@@ -267,19 +254,6 @@ export function packFieldForBackend(f: FormField, i: number) {
     "minDateTime",
     "maxDateTime",
     "addressFields",
-    "content",
-    "headingLevel",
-    "textAlign",
-    "fontSize",
-    "dividerStyle",
-    "dividerThickness",
-    "imageUrl",
-    "imageAssetId",
-    "altText",
-    "imageAlign",
-    "imageWidth",
-    "fieldKey",
-    "allowUrlPrefill",
     "condition",
   ];
 
@@ -295,7 +269,7 @@ export function packFieldForBackend(f: FormField, i: number) {
   return {
     id: f.id,
     type: mapFrontendTypeToBackend(f.type),
-    label: f.label || (f.type === "divider" ? "Divider" : "Untitled Question"),
+    label: f.label || "Untitled Question",
     description: f.helpText || null,
     placeholder: f.placeholder || null,
     required: Boolean(f.required),
@@ -396,41 +370,6 @@ export const uploadPublicFormFile = async (
     size: data.size,
     mimeType: data.mimeType || file.type || "application/octet-stream",
     previewToken: data.previewToken,
-  };
-};
-
-export const uploadFormAsset = async (
-  file: File,
-  formId?: string
-): Promise<{
-  fileId: string;
-  name: string;
-  size: number;
-  mimeType: string;
-  url: string;
-}> => {
-  const persistedFormId = formId && !isUnsavedTemplateId(formId) ? formId : undefined;
-  const response = await apiHandler<{
-    success: boolean;
-    data: { fileId: string; name: string; size: number; mimeType: string; url: string };
-  }>({
-    url: API_URLS.FORMS.UPLOAD_ASSET(persistedFormId),
-    method: "POST",
-    body: file,
-    headers: {
-      "Content-Type": "application/octet-stream",
-      "X-File-Name": encodeURIComponent(file.name),
-      ...(file.type ? { "X-File-Type": file.type } : {}),
-    },
-    timeout: 60_000,
-  });
-  const data = (response.data as any)?.data || response.data;
-  return {
-    fileId: data.fileId,
-    name: data.name,
-    size: data.size,
-    mimeType: data.mimeType,
-    url: API_URLS.PUBLIC.UPLOADED_FILE(data.fileId),
   };
 };
 
