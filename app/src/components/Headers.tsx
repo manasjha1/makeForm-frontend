@@ -1,5 +1,4 @@
 import {
-  Eye,
   Files,
   LayoutDashboard,
   LayoutFreeform,
@@ -84,15 +83,14 @@ export default function Header({
     links.map(({ label, page, to, action, Icon }) => {
       const active = current === page;
       const className = mobile
-        ? `flex h-14 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-medium leading-none transition-colors ${
-            active
-              ? "bg-primary-fixed text-primary"
-              : "text-gray-600 hover:bg-gray-100"
-          }`
+        ? `flex h-14 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-medium leading-none transition-colors ${active
+          ? "bg-primary-fixed text-primary"
+          : "text-gray-600 hover:bg-gray-100"
+        }`
         : "justify-center rounded-md text-[13px] transition-colors duration-200 " +
-          (active
-            ? "bg-transparent hover:bg-transparent hover:text-primary text-primary"
-            : "hover:bg-transparent text-gray-900 hover:text-gray-500");
+        (active
+          ? "bg-transparent hover:bg-transparent hover:text-primary text-primary"
+          : "hover:bg-transparent text-gray-900 hover:text-gray-500");
       const content = (
         <>
           {mobile && <Icon aria-hidden="true" className="size-5" />}
