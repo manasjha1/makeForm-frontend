@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useParams, useSearchParams, Link } from "react-router";
+import { useParams, Link } from "react-router";
 import {
   CheckCircle2,
   AlertCircle,
@@ -28,7 +28,7 @@ import {
 import makeFormLogo from "~/assests/makeForm_indigo_logo.png";
 import { inspectFormLayout } from "~/src/lib/form-layout";
 import type { FormField } from "~/src/lib/form-types";
-import { isContentType, normalizeFrontendType } from "~/src/lib/field-registry";
+import { normalizeFrontendType } from "~/src/lib/field-registry";
 import { initialAnswers, visibleFields, type Answers } from "~/src/lib/studio-model";
 import { validateAnswers, type UploadInfo } from "~/src/lib/form-validation";
 import FormFieldRenderer from "~/src/components/FormFieldRenderer";
@@ -70,7 +70,6 @@ function formatSummaryAnswer(value: any): string {
 
 export default function PublicForm() {
   const { adminId, slug } = useParams<{ adminId?: string; slug?: string }>();
-  const [searchParams] = useSearchParams();
   const idPrefix = useId();
   const [form, setForm] = useState<PublicFormDetail | null>(null);
   const [fields, setFields] = useState<FormField[]>([]);
@@ -95,7 +94,7 @@ export default function PublicForm() {
   const visible = useMemo(() => visibleFields(fields, answers), [fields, answers]);
 
   const isFormDirty = useMemo(() => {
-    const init = initialAnswers(fields, searchParams);
+    const init = initialAnswers(fields);
     return Object.entries(answers).some(([key, val]) => {
       const def = init[key];
       if (val === null || val === undefined || val === "" || val === false) return false;
@@ -103,7 +102,7 @@ export default function PublicForm() {
       if (typeof val === "object") return JSON.stringify(val) !== JSON.stringify(def);
       return val !== def && String(val).trim().length > 0;
     });
-  }, [answers, fields, searchParams]);
+  }, [answers, fields]);
 
   useEffect(() => {
     if (!slug) {
@@ -123,15 +122,13 @@ export default function PublicForm() {
       setForm(data);
       setFields(unpackedFields);
 
-      const defaults = initialAnswers(unpackedFields, searchParams);
+      const defaults = initialAnswers(unpackedFields);
       try {
         const savedDraft = sessionStorage.getItem(`makeform-public-draft:${data.id}`);
         if (savedDraft) {
           const parsedDraft = JSON.parse(savedDraft);
           if (parsedDraft && typeof parsedDraft === "object" && !Array.isArray(parsedDraft)) {
             for (const field of unpackedFields) {
-              const type = normalizeFrontendType(field.type);
-              if (type === "hidden" || isContentType(type)) continue;
               const savedVal = (parsedDraft as Record<string, any>)[field.id];
               if (savedVal !== undefined && savedVal !== null) {
                 defaults[field.id] = savedVal;
@@ -300,9 +297,7 @@ export default function PublicForm() {
 
     setIsSubmitting(true);
     try {
-      const payloadAnswers = visible
-        .filter((f) => !isContentType(f.type))
-        .map((field) => {
+      const payloadAnswers = visible.map((field) => {
           const val = answers[field.id];
           return {
             fieldId: field.id,
@@ -326,12 +321,7 @@ export default function PublicForm() {
       await submitPublicFormResponse(slug, payloadAnswers, effectiveAdminId);
 
       setSubmittedAnswers(
-        visible
-          .filter((f) => {
-            const t = normalizeFrontendType(f.type);
-            return !isContentType(t) && t !== "hidden";
-          })
-          .map((f) => ({
+        visible.map((f) => ({
             label: f.label,
             value: answers[f.id],
           }))
@@ -365,7 +355,7 @@ export default function PublicForm() {
       }
     }
     formElementRef.current?.reset();
-    setAnswers(initialAnswers(fields, searchParams));
+    setAnswers(initialAnswers(fields));
     setFieldErrors({});
     setIsSubmitted(false);
     setResetCounter((c) => c + 1);
