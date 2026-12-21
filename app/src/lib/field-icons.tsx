@@ -16,7 +16,6 @@ import {
   CalendarRange,
   Clock,
   Paperclip,
-  Image as ImageIcon,
   ImagePlus,
   Link as LinkIcon,
   ListChecks,
@@ -24,10 +23,7 @@ import {
   PenTool,
   MapPin,
   SlidersHorizontal,
-  Heading,
   AlignLeft,
-  Minus,
-  EyeOff,
   type LucideIcon,
 } from "lucide-react";
 import { normalizeFrontendType } from "./field-registry";
@@ -41,11 +37,6 @@ export function getFieldIcon(field: FieldIconLookup): LucideIcon {
   const t = normalizeFrontendType(field.type);
   const label = (field.label || "").toLowerCase();
 
-  if (t === "heading") return Heading;
-  if (t === "paragraph") return AlignLeft;
-  if (t === "divider") return Minus;
-  if (t === "image") return ImageIcon;
-  if (t === "hidden") return EyeOff;
   if (t === "signature") return PenTool;
   if (t === "address") return MapPin;
   if (t === "slider") return SlidersHorizontal;
