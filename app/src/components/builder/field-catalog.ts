@@ -20,10 +20,6 @@ import {
   PenTool,
   MapPin,
   SlidersHorizontal,
-  Heading,
-  Minus,
-  Image as ImageIcon,
-  EyeOff,
 } from "lucide-react";
 import type { FieldType, FormField } from "../../lib/form-types";
 import {
@@ -71,14 +67,6 @@ export const fieldCatalog: CatalogItem[] = [
   { type: "address", label: "Address", category: "Advanced", icon: MapPin, description: "Structured street, city, state, postal, and country fields" },
   { type: "slider", label: "Slider", category: "Advanced", icon: SlidersHorizontal, description: "Range slider with min, max, and step increments" },
 
-  // E. Layout & Content Elements (4)
-  { type: "heading", label: "Heading", category: "Layout & Content", icon: Heading, description: "Section title or header banner (non-input)" },
-  { type: "paragraph", label: "Paragraph", category: "Layout & Content", icon: AlignLeft, description: "Formatted explanatory copy or instructions (non-input)" },
-  { type: "divider", label: "Divider", category: "Layout & Content", icon: Minus, description: "Visual section separator line (non-input)" },
-  { type: "image", label: "Image", category: "Layout & Content", icon: ImageIcon, description: "Display a banner or reference image (non-input)" },
-
-  // F. System Field (1)
-  { type: "hidden", label: "Hidden Field", category: "System", icon: EyeOff, description: "Hidden metadata field with server-enforced value" },
 ];
 
 export function fieldIcon(type: FieldType | string) {
@@ -195,56 +183,6 @@ export function newField(rawType: FieldType): FormField {
         max: 100,
         step: 1,
         defaultValue: "50",
-      };
-    case "heading":
-      return {
-        id,
-        type,
-        required: false,
-        label: "Section Heading",
-        content: "Section Heading",
-        headingLevel: "h2",
-        textAlign: "left",
-      };
-    case "paragraph":
-      return {
-        id,
-        type,
-        required: false,
-        label: "Information Block",
-        content: "Add instructions or helpful context for respondents.",
-        textAlign: "left",
-        fontSize: "sm",
-      };
-    case "divider":
-      return {
-        id,
-        type,
-        required: false,
-        label: "Divider",
-        dividerStyle: "solid",
-        dividerThickness: 1,
-      };
-    case "image":
-      return {
-        id,
-        type,
-        required: false,
-        label: "Image Banner",
-        imageUrl: "",
-        altText: "Form visual",
-        imageAlign: "center",
-        imageWidth: "full",
-      };
-    case "hidden":
-      return {
-        id,
-        type,
-        required: false,
-        label: "Hidden Field",
-        fieldKey: "source",
-        defaultValue: "",
-        allowUrlPrefill: false,
       };
     default:
       return {
