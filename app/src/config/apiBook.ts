@@ -22,10 +22,6 @@ const API_URLS = {
     RESPONSES: (id: string) => `${BASE_URL}/forms/${id}/responses`,
     DELETE_RESPONSE: (formId: string, responseId: string) =>
       `${BASE_URL}/forms/${formId}/responses/${responseId}`,
-    UPLOAD_ASSET: (formId?: string) =>
-      formId
-        ? `${BASE_URL}/forms/assets/upload?formId=${encodeURIComponent(formId)}`
-        : `${BASE_URL}/forms/assets/upload`,
     OWNED_UPLOAD: (formId: string, fileId: string, inline?: boolean) =>
       `${BASE_URL}/forms/${formId}/uploads/${encodeURIComponent(fileId)}${inline ? "?inline=1" : ""}`,
   },
