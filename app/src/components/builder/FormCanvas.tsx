@@ -4,7 +4,7 @@ import type { FieldType, FormTemplate } from "../../lib/form-types";
 import FieldCard from "./FieldCard";
 import { fieldCatalog } from "./field-catalog";
 import { dropTargetIndex } from "../../lib/studio-model";
-import { isContentType, normalizeFrontendType } from "../../lib/field-registry";
+import { normalizeFrontendType } from "../../lib/field-registry";
 
 type Props = {
   form: FormTemplate;
@@ -68,8 +68,6 @@ export default function FormCanvas({
     }
   };
 
-  const inputFieldsCount = form.fields.filter((f) => !isContentType(f.type)).length;
-
   return (
     <main
       id="studio-canvas"
@@ -87,9 +85,7 @@ export default function FormCanvas({
             <span className="studio-eyebrow text-xs">
               Form header{" "}
               <span className="ml-2 text-gray-500 text-xs">
-                {inputFieldsCount} Input {inputFieldsCount === 1 ? "Field" : "Fields"}
-                {form.fields.length > inputFieldsCount &&
-                  ` · ${form.fields.length - inputFieldsCount} Layout`}
+                {form.fields.length} {form.fields.length === 1 ? "Field" : "Fields"}
               </span>
             </span>
             <div className="flex items-center gap-2">
