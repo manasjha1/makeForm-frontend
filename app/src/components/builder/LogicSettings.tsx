@@ -16,6 +16,7 @@ export default function LogicSettings({
     .filter((item) => getFieldMeta(item.type).supportsConditionalParent);
 
   const rule = field.condition;
+  const conditionHelpId = `condition-help-${field.id}`;
   const source = preceding.find((item) => item.id === rule?.fieldId);
   const sourceType = source ? normalizeFrontendType(source.type) : null;
 
@@ -52,12 +53,19 @@ export default function LogicSettings({
           Show or hide this element when a preceding field matches your rule.
         </p>
       </div>
+      {!preceding.length && (
+        <p id={conditionHelpId} className="studio-muted">
+          Add a field before this one that supports conditions to enable this
+          toggle.
+        </p>
+      )}
       <label className="studio-toggle-row">
         <span className="studio-label">Enable condition</span>
         <input
           className="studio-toggle"
           type="checkbox"
           disabled={!preceding.length}
+          aria-describedby={!preceding.length ? conditionHelpId : undefined}
           checked={!!rule}
           onChange={(event) =>
             onChange({
@@ -68,11 +76,6 @@ export default function LogicSettings({
           }
         />
       </label>
-      {!preceding.length && (
-        <p className="studio-muted">
-          Add an input field before this element to use it as a condition.
-        </p>
-      )}
       {rule && (
         <>
           <label className="studio-label">
