@@ -29,11 +29,11 @@ export default function FieldSettings({
   const tabs = mobile
     ? ["Rules", "Logic"]
     : [
-        "General",
-        ...(showRules ? ["Rules"] : []),
-        ...(choice ? ["Options"] : []),
-        "Logic",
-      ];
+      "General",
+      ...(showRules ? ["Rules"] : []),
+      ...(choice ? ["Options"] : []),
+      "Logic",
+    ];
   const activeTab = tabs.includes(tab) ? tab : (tabs[0] ?? "General");
 
   return (
@@ -65,7 +65,7 @@ export default function FieldSettings({
               <span className="text-gray-900 uppercase tracking-wider text-[9px] font-semibold">
                 {meta?.category} &bull; {meta?.label}
               </span>
-              <h2 className="truncate">{field.label || meta?.label || "Untitled element"}</h2>
+              <h2 className="truncate font-medium">{field.label || meta?.label || "Untitled element"}</h2>
               <p className="studio-muted truncate" title={field.id}>
                 ID: {field.id}
               </p>
