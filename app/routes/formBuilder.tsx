@@ -23,6 +23,7 @@ import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
 import TemplateGallery from "~/src/components/TemplateGallery";
 import FieldsPalette from "~/src/components/builder/FieldsPalette";
+import MobileFieldSettingsDrawer from "~/src/components/builder/MobileFieldSettingsDrawer";
 import FormCanvas from "~/src/components/builder/FormCanvas";
 import FieldSettings from "~/src/components/builder/FieldSettings";
 import MobileFieldPicker from "~/src/components/builder/MobileFieldPicker";
@@ -90,6 +91,7 @@ export default function FormBuilder() {
 
   const [form, setForm] = useState<FormTemplate | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mobileSettingsOpen, setMobileSettingsOpen] = useState(false);
   const [preview, setPreview] = useState(false);
   const [gallery, setGallery] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -761,6 +763,10 @@ export default function FormBuilder() {
             form={form}
             selectedId={selectedId}
             onSelect={setSelectedId}
+            onOpenSettings={(id) => {
+              setSelectedId(id);
+              setMobileSettingsOpen(true);
+            }}
             onChange={change}
             onAdd={add}
             onMove={(id, index) => {
@@ -791,6 +797,13 @@ export default function FormBuilder() {
           />
           <FieldSettings
             key={selectedId}
+            field={form.fields.find((field) => field.id === selectedId)}
+            fields={form.fields}
+            onChange={updateField}
+          />
+          <MobileFieldSettingsDrawer
+            open={mobileSettingsOpen}
+            onOpenChange={setMobileSettingsOpen}
             field={form.fields.find((field) => field.id === selectedId)}
             fields={form.fields}
             onChange={updateField}
