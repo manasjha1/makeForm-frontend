@@ -843,6 +843,11 @@
 .studio-card-actions {
   flex-shrink: 0;
 }
+@media (min-width: 1280px) {
+  .studio-card-edit-button {
+    display: none;
+  }
+}
 .studio-card
   :is(.studio-control, .studio-muted, .studio-mock-choice, .studio-upload) {
   overflow-wrap: anywhere;
