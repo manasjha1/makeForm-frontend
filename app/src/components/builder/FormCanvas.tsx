@@ -10,6 +10,7 @@ type Props = {
   form: FormTemplate;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onOpenSettings: (id: string) => void;
   onChange: (form: FormTemplate) => void;
   onAdd: (type: FieldType, index?: number) => void;
   onMove: (id: string, index: number) => void;
@@ -21,6 +22,7 @@ export default function FormCanvas({
   form,
   selectedId,
   onSelect,
+  onOpenSettings,
   onChange,
   onAdd,
   onMove,
@@ -164,6 +166,7 @@ export default function FormCanvas({
               selected={field.id === selectedId}
               dropTarget={dropIndex === index}
               onSelect={() => onSelect(field.id)}
+              onOpenSettings={() => onOpenSettings(field.id)}
               onUpdate={(patch) =>
                 onChange({
                   ...form,
