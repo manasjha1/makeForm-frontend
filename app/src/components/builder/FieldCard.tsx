@@ -491,7 +491,7 @@ export default function FieldCard({
             )}
             <button
               type="button"
-              className=""
+              className="flex lg:hidden"
               aria-label={`Open rules and logic for ${field.label || meta.label}`}
               title="Rules and logic"
               onClick={(event) => {
