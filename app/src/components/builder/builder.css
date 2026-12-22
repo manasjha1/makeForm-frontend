@@ -644,7 +644,8 @@
 @media (max-width: 1279px) {
   .studio-workspace {
     grid-template-columns: 220px minmax(0, 1fr) 280px;
-    height: auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - 64px);
     min-height: 0;
   }
   .studio-settings {
@@ -652,7 +653,7 @@
   }
   .studio-panel,
   .studio-canvas {
-    overflow: visible;
+    min-height: 0;
   }
   .studio-settings-body {
     max-width: 700px;
