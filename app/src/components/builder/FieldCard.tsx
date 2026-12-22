@@ -18,6 +18,8 @@ import {
   ImagePlus,
   PenTool,
   Pencil,
+  SlidersHorizontal,
+  Settings,
 } from "lucide-react";
 import type { FormField } from "../../lib/form-types";
 import { useEffect, useRef, useState } from "react";
@@ -274,6 +276,7 @@ type Props = {
   selected: boolean;
   dropTarget: boolean;
   onSelect: () => void;
+  onOpenSettings: () => void;
   onUpdate: (patch: Partial<FormField>) => void;
   onMove: (target: number) => void;
   onDuplicate: () => void;
@@ -289,6 +292,7 @@ export default function FieldCard({
   selected,
   dropTarget,
   onSelect,
+  onOpenSettings,
   onUpdate,
   onMove,
   onDuplicate,
@@ -462,9 +466,23 @@ export default function FieldCard({
         </p>
       )}
       {selected && (
-        <div className="studio-selected-note">
-          <CheckCircle2 size={12} />
-          Selected Element
+        <div className="studio-card-footer">
+          <div className="studio-selected-note">
+            <CheckCircle2 size={12} />
+            Selected Question
+          </div>
+          <button
+            type="button"
+            className=""
+            aria-label={`Open rules and logic for ${field.label || meta.label}`}
+            title="Rules and logic"
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpenSettings();
+            }}
+          >
+            <Settings size={16} aria-hidden="true" />
+          </button>
         </div>
       )}
     </article>
