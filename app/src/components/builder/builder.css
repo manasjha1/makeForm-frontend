@@ -1534,7 +1534,22 @@
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  overflow: auto;
+  overflow: hidden;
+}
+.studio-mobile-field-settings .studio-settings-reference-header,
+.studio-mobile-field-settings .studio-settings-reference-tabs {
+  flex: 0 0 auto;
+}
+.studio-mobile-field-settings .studio-settings-reference-tabs {
+  min-height: 44px;
+}
+.studio-mobile-field-settings .studio-settings-reference-tabs button {
+  flex: 1 1 0;
+}
+.studio-mobile-field-settings .studio-settings-reference-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
 }
 .studio-settings-reference-header {
   display: flex;
