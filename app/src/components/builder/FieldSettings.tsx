@@ -12,31 +12,39 @@ export default function FieldSettings({
   field,
   fields,
   onChange,
+  mobile = false,
 }: {
   field?: FormField;
   fields: FormField[];
   onChange: (patch: Partial<FormField>) => void;
+  mobile?: boolean;
 }) {
-  const [tab, setTab] = useState("General");
+  const [tab, setTab] = useState(mobile ? "Rules" : "General");
   const tabId = useId();
   const Icon = field ? fieldIcon(field.type) : MousePointer2;
   const meta = field ? getFieldMeta(field.type) : null;
 
   const choice = Boolean(meta?.supportsOptions);
   const showRules = Boolean(field);
-  const tabs = [
-    "General",
-    ...(showRules ? ["Rules"] : []),
-    ...(choice ? ["Options"] : []),
-    "Logic",
-  ];
-  const activeTab = tabs.includes(tab) ? tab : "General";
+  const tabs = mobile
+    ? ["Rules", "Logic"]
+    : [
+        "General",
+        ...(showRules ? ["Rules"] : []),
+        ...(choice ? ["Options"] : []),
+        "Logic",
+      ];
+  const activeTab = tabs.includes(tab) ? tab : (tabs[0] ?? "General");
 
   return (
     <aside
-      id="studio-settings"
+      id={mobile ? "studio-mobile-field-settings" : "studio-settings"}
       tabIndex={-1}
-      className="studio-panel studio-settings studio-settings-reference"
+      className={
+        mobile
+          ? "studio-mobile-field-settings studio-settings-reference"
+          : "studio-panel studio-settings studio-settings-reference"
+      }
       aria-label="Field settings"
     >
       {!field ? (
