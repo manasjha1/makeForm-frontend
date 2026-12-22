@@ -358,7 +358,7 @@ export default function FieldCard({
         <div className="studio-card-actions flex" onClick={(event) => event.stopPropagation()}>
           <button
             type="button"
-            className="studio-icon-button"
+            className="studio-icon-button studio-card-edit-button"
             aria-label={`Edit ${field.label || meta.label}`}
             aria-expanded={editing}
             title="Edit field details"
