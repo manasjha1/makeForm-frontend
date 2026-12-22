@@ -467,22 +467,41 @@ export default function FieldCard({
       )}
       {selected && (
         <div className="studio-card-footer">
-          <div className="studio-selected-note">
+          {/* <div className="flex items-center gap-1 text-xs text-primary-container">
             <CheckCircle2 size={12} />
             Selected Question
+          </div> */}
+          <div className="studio-card-footer-actions">
+            {meta.supportsRequired && (
+              <label
+                className="studio-mobile-required-toggle"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <span>Required</span>
+                <input
+                  type="checkbox"
+                  className="studio-toggle"
+                  aria-label={`Required ${field.label || meta.label}`}
+                  checked={field.required}
+                  onChange={(event) =>
+                    onUpdate({ required: event.target.checked })
+                  }
+                />
+              </label>
+            )}
+            <button
+              type="button"
+              className=""
+              aria-label={`Open rules and logic for ${field.label || meta.label}`}
+              title="Rules and logic"
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpenSettings();
+              }}
+            >
+              <Settings size={16} aria-hidden="true" />
+            </button>
           </div>
-          <button
-            type="button"
-            className=""
-            aria-label={`Open rules and logic for ${field.label || meta.label}`}
-            title="Rules and logic"
-            onClick={(event) => {
-              event.stopPropagation();
-              onOpenSettings();
-            }}
-          >
-            <Settings size={16} aria-hidden="true" />
-          </button>
         </div>
       )}
     </article>
