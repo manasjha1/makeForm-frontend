@@ -1674,6 +1674,10 @@
 }
 
 @media (max-width: 768px) {
+  .studio-label,
+  .studio-settings-reference .studio-label {
+    font-size: 13px;
+  }
   .studio-card-footer {
     flex-wrap: wrap;
   }
