@@ -272,7 +272,7 @@ export default function Home() {
               <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-2 lg:grid-cols-3 lg:divide-y-0">
                 {featureStats.map(
                   ({ image, imageAlt, stat, title, description }, index) => {
-                    const isFeatured = index === 0 || index === 5;
+                    const isFeatured = index === 0 || index === 3;
                     return (
                       <article
                         key={title}
@@ -281,7 +281,7 @@ export default function Home() {
                           : ""
                           } ${index >= 2 ? "lg:border-t lg:border-b lg:border-border" : ""
                           } ${index === 1 || index === 3 || index === 4 || index === 5
-                            ? "lg:border-l lg:border-border"
+                            ? "lg:border lg:border-border"
                             : ""
                           }`}
                       >
