@@ -42,7 +42,7 @@ export default function StudioFooter({
 
           {/* 3 Link Columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 w-fit">
               <h3 className="text-xs font-semibold text-on-surface">Product</h3>
               <Link
                 to="/"
@@ -84,7 +84,7 @@ export default function StudioFooter({
               )}
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 w-fit">
               <h3 className="text-xs font-semibold text-on-surface">
                 Developer Resources
               </h3>
@@ -106,7 +106,7 @@ export default function StudioFooter({
               </a>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 w-fit">
               <h3 className="text-xs font-semibold text-on-surface">Connect</h3>
               <a
                 href="https://github.com/manasjha1"
