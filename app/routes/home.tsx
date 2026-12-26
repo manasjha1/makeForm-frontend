@@ -198,13 +198,13 @@ export default function Home() {
           description="Design and customize forms with live validation, conditional logic, and an interactive preview—no code required."
           buttons={{
             primary: {
-              text: "Start building",
+              text: "Start creating",
               url: "/form-builder",
               className:
                 "min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-900 hover:bg-black/5",
             },
             secondary: {
-              text: "Explore prebuilt templates",
+              text: "Explore templates",
               url: "/templates",
               className:
                 "min-h-11 rounded-lg border-black bg-black px-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
