@@ -97,14 +97,6 @@ export default function StudioFooter({
                 Studio Guide <ArrowUpRight size={12} className="inline" />
               </a>
               <a
-                href="https://github.com/manasjha1/makeForm-frontend"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-[#687177] transition-colors hover:text-on-surface"
-              >
-                Source Code <ArrowUpRight size={12} className="inline" />
-              </a>
-              <a
                 href="https://github.com/manasjha1/makeForm-frontend/issues"
                 target="_blank"
                 rel="noreferrer"
