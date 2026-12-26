@@ -110,19 +110,21 @@ export default function TemplateGallery({
             A head start for every form.
           </h2>
         </div>
-        <label className="relative block w-full lg:w-72 lg:shrink-0">
+        <label className="">
           <span className="sr-only">Search templates</span>
-          <Search
-            aria-hidden="true"
-            className="absolute top-3 left-3 size-4 text-gray-400"
-          />
-          <input
-            className={`${formControlClass} pl-9`}
-            type="search"
-            placeholder="Search templates…"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
+          <div className={`${formControlClass} flex items-center gap-1 bg-amber-500 relative w-full lg:w-72 lg:shrink-0`}>
+            <Search
+              aria-hidden="true"
+              className="size-6 text-gray-400"
+            />
+            <input
+              // className={`${formControlClass} pl-9`}
+              type="search"
+              placeholder="Search templates…"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </div>
         </label>
       </div>
       <div className="flex flex-wrap gap-2" aria-label="Template categories">
