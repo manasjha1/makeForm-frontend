@@ -159,20 +159,20 @@ const featureStats = [
 
 const homeMetrics = [
   {
-    value: "4,000+",
-    label: "product teams plan in Ondrel",
+    value: "10+",
+    label: "ready-to-use templates in makeForm",
   },
   {
-    value: "38%",
-    label: "fewer status meetings in the first quarter",
+    value: "0%",
+    label: "of code needed to built any form",
   },
   {
     value: "2.4x",
     label: "faster from request to release",
   },
   {
-    value: "99.99%",
-    label: "uptime over the last 12 months",
+    value: "100%",
+    label: "secure to share anywhere",
   },
 ];
 
