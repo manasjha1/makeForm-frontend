@@ -164,13 +164,14 @@ export default function FormBuilder() {
           : templateId === blankForm.id
             ? blankForm
             : findTemplate(templateId);
-      const next = template
-        ? draft?.id === template.id
-          ? draft
-          : createForm(template)
-        : templateId
-          ? null
-          : (draft ?? createForm(studioForm));
+      const next =
+        !templateId || templateId === blankForm.id
+          ? createForm(blankForm)
+          : template
+            ? draft?.id === template.id
+              ? draft
+              : createForm(template)
+            : null;
 
       if (!active) return;
       setForm(next);
