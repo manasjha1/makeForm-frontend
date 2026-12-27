@@ -199,7 +199,7 @@ export default function Home() {
           buttons={{
             primary: {
               text: "Start creating",
-              url: "/form-builder",
+              url: "/form-builder?template=studio-blank",
               className:
                 "min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-900 hover:bg-black/5",
             },
