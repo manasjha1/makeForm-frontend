@@ -25,9 +25,9 @@ export default function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#ffffff] p-0 md:flex md:items-center md:justify-center md:p-6">
-      <main className="mx-auto grid min-h-screen w-full max-w-310 overflow-hidden bg-white md:min-h-170 md:grid-cols-[1.02fr_0.98fr] md:rounded-[28px] md:shadow-[0_32px_100px_-35px_rgba(0,0,0,0.65)]">
-        <aside className="relative isolate flex min-h-62.5 flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#312e81_0%,#5145dc_48%,#38bdf8_115%)] p-6 text-white sm:p-8 md:min-h-170 md:p-10 lg:p-12">
+    <div className="min-h-screen w-full bg-white">
+      <main className="grid min-h-screen w-full overflow-hidden bg-white md:grid-cols-[1.02fr_0.98fr]">
+        <aside className="relative isolate flex min-h-62.5 flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#312e81_0%,#5145dc_48%,#38bdf8_115%)] p-6 text-white sm:p-8 md:min-h-screen md:p-10 lg:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-28 -z-10 size-96 rounded-full bg-violet-300/30 blur-3xl"
