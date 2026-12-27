@@ -3,11 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
 
 import { Button } from "~/src/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "~/src/components/ui/card";
+import { Card, CardContent } from "~/src/components/ui/card";
 import {
   Field,
   FieldError,
@@ -19,13 +15,11 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "~/src/components/ui/input-group";
-import makeForm_png from "~/assests/makeForm_login.png";
+import makeFormLogo from "~/assests/makeForm_indigo_logo.png";
 import toast, { Toaster } from "react-hot-toast";
-import Header from "~/src/components/Headers";
 import { useState } from "react";
-import { Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Mail } from "lucide-react";
 import { Link, useNavigate } from "react-router";
-import { FaGoogle } from "react-icons/fa";
 import { useLoginAccount } from "~/src/hooks/mutation";
 
 const formSchema = z.object({
@@ -96,129 +90,140 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-page min-h-screen bg-surface">
-      <Toaster position="top-right" />
-      <Header />
-      <main className="mx-auto grid w-full max-w-xl gap-4 px-3 py-6 sm:px-6 sm:py-10">
-        {/* logo section */}
-        <img
-          className="mx-auto h-auto w-full max-w-56 object-contain sm:max-w-[18rem]"
-          src={makeForm_png}
-          alt="makeForm"
-        />
-        <section className="w-full">
-          <Card className="mx-auto w-full max-w-lg overflow-hidden shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] border border-surface-container-highest bg-white rounded-2xl">
-            <CardContent className="p-4 sm:p-6">
-              <section className="mb-5">
-                <div className="mb-4 flex w-full items-center rounded-lg border border-surface-container-highest bg-surface-container-low p-1">
-                  <Button asChild variant="ghost" className="min-w-0 flex-1 rounded-md text-xs bg-white text-primary shadow-xs font-semibold">
-                    <Link to="/sign-in" aria-current="page">Sign In</Link>
-                  </Button>
-                  <Button asChild variant="ghost" className="min-w-0 flex-1 rounded-md text-xs text-on-surface-variant hover:text-on-surface">
-                    <Link to="/create-account">Create Account</Link>
-                  </Button>
-                </div>
-                <Button disabled type="button" title="Google sign-in is not configured" className="flex w-full items-center justify-center gap-2 rounded-lg border border-surface-container-highest bg-white text-sm font-medium text-on-surface-variant hover:bg-surface-container-low">
-                  <FaGoogle /> Google sign-in unavailable
-                </Button>
-              </section>
+    <div className="auth-page relative min-h-screen overflow-hidden bg-[#f7f8fc]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(79,70,229,0.11),transparent_55%)]"
+      />
+      <Toaster position="top-center" />
+      <main className="relative mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-12">
+        <Link
+          to="/"
+          className="mb-8 self-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          aria-label="makeForm home"
+        >
+          <img
+            className="h-auto w-40 object-contain"
+            src={makeFormLogo}
+            alt="makeForm"
+          />
+        </Link>
+        <Card className="w-full overflow-hidden rounded-3xl border border-white bg-white/90 shadow-[0_24px_70px_-28px_rgba(26,31,54,0.22)] backdrop-blur">
+          <CardContent className="p-6 sm:p-9">
+            <div className="mb-8">
+              <h1 className="font-heading text-2xl font-semibold tracking-tight text-on-surface sm:text-[28px]">
+                Welcome back
+              </h1>
+              <p className="mt-2 text-sm leading-6 text-on-surface-variant">
+                Sign in to continue building your forms.
+              </p>
+            </div>
 
-              <div className="relative my-6 text-center">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-surface-container-highest" />
-                </div>
-                <span className="relative bg-white px-3 text-[11px] font-semibold uppercase text-on-surface-variant">
-                  Or with work email
-                </span>
-              </div>
-
-              <section>
-                <form id="login-form" onSubmit={form.handleSubmit(onSubmit)}>
-                  <FieldGroup>
-                    <Controller
-                      name="email"
-                      control={form.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="login-form-email">
-                            Email Address
-                          </FieldLabel>
-                          <InputGroup className="rounded-lg border-surface-container-highest focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20">
-                            <InputGroupInput
-                              {...field}
-                              id="login-form-email"
-                              type="email"
-                              autoCapitalize="none"
-                              spellCheck={false}
-                              aria-invalid={fieldState.invalid}
-                              placeholder="enter your email"
-                              autoComplete="email"
-                            />
-                            <InputGroupAddon>
-                              <Mail />
-                            </InputGroupAddon>
-                          </InputGroup>
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]} />
-                          )}
-                        </Field>
+            <form id="login-form" onSubmit={form.handleSubmit(onSubmit)}>
+              <FieldGroup className="gap-5">
+                <Controller
+                  name="email"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="login-form-email">
+                        Email address
+                      </FieldLabel>
+                      <InputGroup className="rounded-xl border-surface-container-highest bg-white focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                        <InputGroupInput
+                          {...field}
+                          id="login-form-email"
+                          type="email"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          aria-invalid={fieldState.invalid}
+                          placeholder="you@example.com"
+                          autoComplete="email"
+                        />
+                        <InputGroupAddon className="border-l-0 text-on-surface-variant">
+                          <Mail aria-hidden="true" className="size-4" />
+                        </InputGroupAddon>
+                      </InputGroup>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
                       )}
-                    />
+                    </Field>
+                  )}
+                />
 
-                    <Controller
-                      name="password"
-                      control={form.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="login-form-password">
-                            Password
-                          </FieldLabel>
-                          <InputGroup className="rounded-lg border-surface-container-highest focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20">
-                            <InputGroupInput
-                              type={viewPassword ? "text" : "password"}
-                              {...field}
-                              id="login-form-password"
-                              aria-invalid={fieldState.invalid}
-                              placeholder="••••••••"
-                              autoComplete="current-password"
-                            />
-                            <InputGroupAddon>
-                              <button type="button" className="rounded p-1 focus-visible:outline-2 focus-visible:outline-primary-container" aria-label={viewPassword ? "Hide password" : "Show password"} aria-pressed={viewPassword} onClick={() => setViewPassword((visible) => !visible)}>{viewPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}</button>
-                            </InputGroupAddon>
-                          </InputGroup>
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]} />
-                          )}
-                        </Field>
+                <Controller
+                  name="password"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="login-form-password">
+                        Password
+                      </FieldLabel>
+                      <InputGroup className="rounded-xl border-surface-container-highest bg-white focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                        <InputGroupInput
+                          type={viewPassword ? "text" : "password"}
+                          {...field}
+                          id="login-form-password"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="Enter your password"
+                          autoComplete="current-password"
+                        />
+                        <InputGroupAddon>
+                          <button
+                            type="button"
+                            className="rounded p-1 text-on-surface-variant focus-visible:outline-2 focus-visible:outline-primary-container"
+                            aria-label={
+                              viewPassword ? "Hide password" : "Show password"
+                            }
+                            aria-pressed={viewPassword}
+                            onClick={() =>
+                              setViewPassword((visible) => !visible)
+                            }
+                          >
+                            {viewPassword ? (
+                              <EyeOff aria-hidden="true" className="size-4" />
+                            ) : (
+                              <Eye aria-hidden="true" className="size-4" />
+                            )}
+                          </button>
+                        </InputGroupAddon>
+                      </InputGroup>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
                       )}
-                    />
-                    <div className="flex justify-end">
-                      <Link
-                        to="/forgot-password"
-                        className="text-xs font-medium text-primary hover:text-primary-container underline underline-offset-4"
-                      >
-                        Forgot password?
-                      </Link>
-                    </div>
-                  </FieldGroup>
-                </form>
-              </section>
-            </CardContent>
+                    </Field>
+                  )}
+                />
 
-            <CardFooter className="p-4 pt-0 sm:p-6 sm:pt-0">
-              <Field orientation="horizontal" className="w-full">
+                <div className="-mt-1 flex justify-end">
+                  <Link
+                    to="/forgot-password"
+                    className="text-sm font-medium text-primary hover:text-primary-container hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+
                 <Button
-                  className="rounded-lg w-full bg-primary text-white hover:bg-primary-container disabled:opacity-60 shadow-[0_4px_14px_0_rgba(79,70,229,0.35)] font-semibold py-2.5"
+                  className="h-12 w-full rounded-xl bg-primary text-white shadow-[0_8px_20px_-8px_rgba(53,37,205,0.65)] hover:bg-primary-container disabled:opacity-60"
                   type="submit"
-                  form="login-form"
                   disabled={isPending}
                 >
-                  {isPending ? "Signing In..." : "Sign In"}
+                  {isPending ? "Signing in..." : "Sign in"}
                 </Button>
-              </Field>
-            </CardFooter>
-          </Card>
-        </section>
+              </FieldGroup>
+            </form>
+          </CardContent>
+        </Card>
+        <p className="mt-7 text-center text-sm text-on-surface-variant">
+          New to makeForm?{" "}
+          <Link
+            to="/create-account"
+            className="font-semibold text-primary hover:text-primary-container hover:underline"
+          >
+            Create an account
+          </Link>
+        </p>
       </main>
     </div>
   );
