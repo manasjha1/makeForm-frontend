@@ -18,6 +18,7 @@ import {
   LayoutList,
   Undo,
   Redo,
+  ArrowUpRight,
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
@@ -491,21 +492,36 @@ export default function FormBuilder() {
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="">
                   <Link to="/">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
-                      Home{" "}
-                      <Home className="text-gray-500 group-hover:text-black" />
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                      <div className="flex items-center justify-start gap-2">
+                        <Home className="text-gray-500 group-hover:text-black" />
+                        Home{" "}
+                      </div>
+                      <span className="hidden group-hover:flex">
+                        <ArrowUpRight />
+                      </span>
                     </NavigationMenuLink>
                   </Link>
                   <Link to="/dashboard">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
-                      Dashboard{" "}
-                      <LayoutDashboard className="text-gray-500 group-hover:text-black" />{" "}
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                      <div className="flex items-center justify-start gap-2">
+                        <LayoutDashboard className="text-gray-500 group-hover:text-black" />
+                        Dashboard{" "}
+                      </div>
+                      <span className="hidden group-hover:flex">
+                        <ArrowUpRight />
+                      </span>
                     </NavigationMenuLink>
                   </Link>
                   <Link to="/templates">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs cursor-pointer">
-                      Templates{" "}
-                      <LayoutList className="text-gray-500 group-hover:text-black" />
+                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                      <div className="flex items-center justify-start gap-2">
+                        <LayoutList className="text-gray-500 group-hover:text-black" />
+                        Templates{" "}
+                      </div>
+                      <span className="hidden group-hover:flex">
+                        <ArrowUpRight />
+                      </span>
                     </NavigationMenuLink>
                   </Link>
 
@@ -577,7 +593,7 @@ export default function FormBuilder() {
                     setPreview(false);
                   }}
                 >
-                  <LayoutGrid size={16} />
+                  <LayoutList size={16} />
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom">Choose a template</TooltipContent>
