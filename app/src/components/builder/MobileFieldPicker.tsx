@@ -6,6 +6,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetDescription,
   SheetTitle,
 } from "../ui/sheet";
 import { fieldCatalog } from "./field-catalog";
@@ -41,7 +42,8 @@ export default function MobileFieldPicker({
         aria-label="Add a field"
         onClick={() => setOpen(true)}
       >
-        <Plus size={24} aria-hidden="true" />
+        <Plus size={19} aria-hidden="true" />
+        <span>Add field</span>
       </Button>
 
       <Sheet
@@ -56,9 +58,17 @@ export default function MobileFieldPicker({
           showCloseButton={false}
           className="studio-field-drawer"
         >
+          <div className="studio-field-drawer-grab" aria-hidden="true">
+            <span />
+          </div>
           <div className="studio-field-drawer-header">
             <div className="studio-field-drawer-title-row">
-              <SheetTitle>Add a question</SheetTitle>
+              <div>
+                <SheetTitle>Add a field</SheetTitle>
+                <SheetDescription className="studio-field-drawer-description">
+                  Tap a field type to add it to your form.
+                </SheetDescription>
+              </div>
               <SheetClose asChild>
                 <Button
                   type="button"
@@ -95,7 +105,12 @@ export default function MobileFieldPicker({
                   className="studio-field-drawer-category"
                   aria-label={category}
                 >
-                  <h3>{category}</h3>
+                  <h3>
+                    <span>{category}</span>
+                    <span className="studio-field-drawer-category-count">
+                      {fields.length}
+                    </span>
+                  </h3>
                   {fields.map(({ type, label, description, icon: Icon }) => (
                     <button
                       key={type}
