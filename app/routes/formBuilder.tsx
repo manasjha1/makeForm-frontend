@@ -472,7 +472,7 @@ export default function FormBuilder() {
       <Toaster position="top-right" />
       <div className="studio-status border-b border-border">
         <div className="studio-desktop-header">
-        {/* <span role="status" className="flex items-center gap-2 text-sm">
+          {/* <span role="status" className="flex items-center gap-2 text-sm">
           {hasUnsavedChanges ? (
             <AlertCircle size={16} className="text-amber-600" />
           ) : (
@@ -487,169 +487,169 @@ export default function FormBuilder() {
                   ? "Draft not saved"
                   : "Local starter draft")}
         </span> */}
-        <div className="flex items-center gap-3">
-          <NavigationMenu className="studio-route-menu">
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-26">
-                  <img
-                    className="h-6 w-auto"
-                    src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
-                    alt="makeForm"
-                  />{" "}
-                  Canvas
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="">
-                  <Link to="/">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
-                      <div className="flex items-center justify-start gap-2">
-                        <Home className="text-gray-500 group-hover:text-black" />
-                        Home{" "}
-                      </div>
-                      <span className="hidden group-hover:flex">
-                        <ArrowUpRight />
-                      </span>
-                    </NavigationMenuLink>
-                  </Link>
-                  <Link to="/dashboard">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
-                      <div className="flex items-center justify-start gap-2">
-                        <LayoutDashboard className="text-gray-500 group-hover:text-black" />
-                        Dashboard{" "}
-                      </div>
-                      <span className="hidden group-hover:flex">
-                        <ArrowUpRight />
-                      </span>
-                    </NavigationMenuLink>
-                  </Link>
-                  <Link to="/templates">
-                    <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
-                      <div className="flex items-center justify-start gap-2">
-                        <LayoutList className="text-gray-500 group-hover:text-black" />
-                        Templates{" "}
-                      </div>
-                      <span className="hidden group-hover:flex">
-                        <ArrowUpRight />
-                      </span>
-                    </NavigationMenuLink>
-                  </Link>
+          <div className="flex items-center gap-3">
+            <NavigationMenu className="studio-route-menu">
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-26">
+                    <img
+                      className="h-6 w-auto"
+                      src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
+                      alt="makeForm"
+                    />{" "}
+                    Canvas
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent className="">
+                    <Link to="/">
+                      <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                        <div className="flex items-center justify-start gap-2">
+                          <Home className="text-gray-500 group-hover:text-black" />
+                          Home{" "}
+                        </div>
+                        <span className="hidden group-hover:flex">
+                          <ArrowUpRight />
+                        </span>
+                      </NavigationMenuLink>
+                    </Link>
+                    <Link to="/dashboard">
+                      <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                        <div className="flex items-center justify-start gap-2">
+                          <LayoutDashboard className="text-gray-500 group-hover:text-black" />
+                          Dashboard{" "}
+                        </div>
+                        <span className="hidden group-hover:flex">
+                          <ArrowUpRight />
+                        </span>
+                      </NavigationMenuLink>
+                    </Link>
+                    <Link to="/templates">
+                      <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
+                        <div className="flex items-center justify-start gap-2">
+                          <LayoutList className="text-gray-500 group-hover:text-black" />
+                          Templates{" "}
+                        </div>
+                        <span className="hidden group-hover:flex">
+                          <ArrowUpRight />
+                        </span>
+                      </NavigationMenuLink>
+                    </Link>
 
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-          <div className="flex items-center gap-2">
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            <div className="flex items-center gap-2">
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                      aria-label="Undo Form"
+                      disabled={!history.length}
+                      onClick={undo}
+                    >
+                      <Undo size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">Undo</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                      aria-label="Redo form"
+                      disabled={!future.length}
+                      onClick={redo}
+                    >
+                      <Redo size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">Redo</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
+                      aria-label="Reset form to default"
+                      disabled={!form}
+                      onClick={resetToDefault}
+                    >
+                      <RefreshCw size={16} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">
+                    Reset to default form
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+          </div>
+          <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
+            {form?.title} {form?.category ? `(${form.category})` : ""}
+          </span>
+          <div className="studio-actions">
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
-                    aria-label="Undo Form"
-                    disabled={!history.length}
-                    onClick={undo}
+                  <button
+                    className="studio-button"
+                    aria-label="Choose a template"
+                    onClick={() => {
+                      setGallery(true);
+                      setPreview(false);
+                    }}
                   >
-                    <Undo size={16} />
-                  </Button>
+                    <LayoutList size={16} />
+                  </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">Undo</TooltipContent>
+                <TooltipContent side="bottom">Choose a template</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
-                    aria-label="Redo form"
-                    disabled={!future.length}
-                    onClick={redo}
-                  >
-                    <Redo size={16} />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="bottom">Redo</TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className="studio-button border-border bg-transparent text-foreground hover:bg-white/10 hover:text-foreground"
-                    aria-label="Reset form to default"
+                  <button
+                    className="studio-button"
+                    aria-label="Preview form"
                     disabled={!form}
-                    onClick={resetToDefault}
+                    onClick={showPreview}
                   >
-                    <RefreshCw size={16} />
-                  </Button>
+                    <Play size={16} />
+                  </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  Reset to default form
-                </TooltipContent>
+                <TooltipContent side="bottom">Preview form</TooltipContent>
               </Tooltip>
             </TooltipProvider>
+
+            <Button
+              type="button"
+              variant="outline"
+              className="studio-button border-outline-variant bg-white text-on-surface hover:bg-surface-container-low text-sm inline-flex font-semibold gap-1.5"
+              disabled={!form || isSavingDraft || isPublishing}
+              onClick={handleSaveDraft}
+            >
+              {isSavingDraft ? (
+                <RefreshCw size={13} className="animate-spin" />
+              ) : (
+                <Save size={13} />
+              )}
+              Save Draft
+            </Button>
+
+            <Button
+              className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
+              disabled={!form || isPublishing || isSavingDraft}
+              onClick={handlePublishAndShare}
+            >
+              {isPublishing ? (
+                <RefreshCw size={12} className="animate-spin" />
+              ) : (
+                <Share2 size={12} />
+              )}
+              Publish &amp; Share
+            </Button>
           </div>
-        </div>
-        <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
-          {form?.title} {form?.category ? `(${form.category})` : ""}
-        </span>
-        <div className="studio-actions">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  className="studio-button"
-                  aria-label="Choose a template"
-                  onClick={() => {
-                    setGallery(true);
-                    setPreview(false);
-                  }}
-                >
-                  <LayoutList size={16} />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Choose a template</TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  className="studio-button"
-                  aria-label="Preview form"
-                  disabled={!form}
-                  onClick={showPreview}
-                >
-                  <Play size={16} />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Preview form</TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-
-          <Button
-            type="button"
-            variant="outline"
-            className="studio-button border-outline-variant bg-white text-on-surface hover:bg-surface-container-low text-sm inline-flex font-semibold gap-1.5"
-            disabled={!form || isSavingDraft || isPublishing}
-            onClick={handleSaveDraft}
-          >
-            {isSavingDraft ? (
-              <RefreshCw size={13} className="animate-spin" />
-            ) : (
-              <Save size={13} />
-            )}
-            Save Draft
-          </Button>
-
-          <Button
-            className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
-            disabled={!form || isPublishing || isSavingDraft}
-            onClick={handlePublishAndShare}
-          >
-            {isPublishing ? (
-              <RefreshCw size={12} className="animate-spin" />
-            ) : (
-              <Share2 size={12} />
-            )}
-            Publish &amp; Share
-          </Button>
-        </div>
         </div>
         <div className="studio-mobile-header">
           <div className="studio-mobile-nav">
@@ -718,18 +718,26 @@ export default function FormBuilder() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-56">
-                  <DropdownMenuItem
-                    onSelect={() => {
-                      setGallery(true);
-                      setPreview(false);
-                    }}
-                  >
-                    <LayoutList />
-                    Choose a template
-                  </DropdownMenuItem>
+
                   <DropdownMenuItem disabled={!form} onSelect={resetToDefault}>
                     <RefreshCw />
                     Reset form
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    aria-label="Save draft"
+                    disabled={!form || isSavingDraft || isPublishing}
+                    onClick={handleSaveDraft}
+                  >
+                    <Save />
+                    Save draft
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    aria-label="Publish and share"
+                    disabled={!form || isPublishing || isSavingDraft}
+                    onClick={handlePublishAndShare}
+                  >
+                    <Share2 />
+                    Publish & Share
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
@@ -754,7 +762,7 @@ export default function FormBuilder() {
               </DropdownMenu>
             </div>
           </div>
-          <div className="studio-mobile-actions">
+          <div className="hidden lg:flex">
             <Button
               type="button"
               variant="outline"
