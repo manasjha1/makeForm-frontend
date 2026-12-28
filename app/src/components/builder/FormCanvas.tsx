@@ -82,28 +82,32 @@ export default function FormCanvas({
       }}
     >
       <div className="studio-canvas-inner">
-        <section className="studio-form-header">
-          <div className="flex items-center justify-between">
+        <section className="studio-form-header" aria-label="Form header">
+          <div className="studio-form-header-top">
             <span className="studio-eyebrow text-xs">
-              Form header{" "}
-              <span className="ml-2 text-gray-500 text-xs">
-                {form.fields.length} {form.fields.length === 1 ? "Field" : "Fields"}
+              Form header
+              <span className="studio-field-count">
+                {form.fields.length}{" "}
+                {form.fields.length === 1 ? "field" : "fields"}
               </span>
             </span>
             <div className="flex items-center gap-2">
               {editingHeader ? (
                 <button
-                  className="studio-icon-button"
+                  type="button"
+                  className="studio-icon-button studio-form-header-edit"
                   aria-label="Close form header editor"
+                  aria-expanded={editingHeader}
                   onClick={() => setEditingHeader(false)}
                 >
                   <X size={14} />
                 </button>
               ) : (
                 <button
-                  className="studio-icon-button"
+                  type="button"
+                  className="studio-icon-button studio-form-header-edit"
                   aria-label="Edit form header"
-                  aria-expanded={false}
+                  aria-expanded={editingHeader}
                   onClick={() => setEditingHeader(true)}
                 >
                   <Pencil size={14} />
@@ -145,7 +149,16 @@ export default function FormCanvas({
           ) : (
             <>
               <h1>{form.title || "Untitled form"}</h1>
-              <p>{form.description}</p>
+              <p
+                className={
+                  form.description
+                    ? undefined
+                    : "studio-form-description-placeholder"
+                }
+              >
+                {form.description ||
+                  "Add a description to introduce your form."}
+              </p>
             </>
           )}
         </section>
