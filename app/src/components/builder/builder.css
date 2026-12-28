@@ -741,38 +741,7 @@
 .studio {
   font-family: "Inter", sans-serif;
 }
-.studio-panel-nav {
-  display: none;
-}
 @media (max-width: 1279px) {
-  .studio-panel-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    grid-column: 1/-1;
-    width: 100%;
-    padding: 6px 12px;
-    gap: 8px;
-    background: white;
-    border-bottom: 1px solid var(--studio-border);
-    box-shadow: 0 2px 6px rgba(25, 28, 29, 0.05);
-  }
-  .studio-panel-nav button {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 10px;
-    border-radius: 7px;
-    color: var(--studio-primary);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .studio-panel-nav button:hover {
-    background: #e2dfff;
-  }
   #studio-palette,
   #studio-canvas,
   #studio-settings {
@@ -996,9 +965,6 @@
   .studio-quick-add .studio-button {
     min-height: 44px;
     white-space: normal;
-  }
-  .studio-panel-nav button {
-    min-height: 44px;
   }
 }
 
@@ -1695,7 +1661,6 @@
     background: white;
   }
   .studio-route-menu,
-  .studio-panel-nav,
   .studio-palette,
   .studio-settings {
     display: none;
