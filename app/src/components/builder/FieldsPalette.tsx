@@ -312,7 +312,7 @@ export default function FieldsPalette({
           </p>
           <p className="studio-palette-tip">
             <Lightbulb size={15} aria-hidden="true" />
-            Click or drag any element onto the canvas to configure it
+            Tap a field to add it, or drag it onto the canvas
           </p>
         </>
       ) : (
