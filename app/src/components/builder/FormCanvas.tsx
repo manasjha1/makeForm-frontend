@@ -222,19 +222,28 @@ export default function FormCanvas({
               <Plus size={24} className="mx-auto mb-3 text-indigo-600" />
               <h2 className="mb-2 font-semibold">Your form starts here</h2>
               <p className="studio-muted mb-4">
-                Drag an element here, or choose one from the palette.
+                Tap Add field to choose a question type, or pick a quick add
+                below.
               </p>
             </>
           )}
-          <span className="studio-muted">Quick Add Field:</span>
-          <div className="studio-actions">
-            {(["text", "email", "select", "date", "textarea"] as FieldType[]).map((type) => (
+          <span className="studio-muted">Quick add:</span>
+          <div
+            className="studio-actions studio-quick-add-options"
+            role="group"
+            aria-label="Quick add a field"
+          >
+            {(
+              ["text", "email", "select", "date", "textarea"] as FieldType[]
+            ).map((type) => (
               <button
+                type="button"
                 className="studio-button"
                 key={type}
+                aria-label={`Add ${type} field`}
                 onClick={() => onAdd(type)}
               >
-                + {type}
+                + {type.charAt(0).toUpperCase() + type.slice(1)}
               </button>
             ))}
           </div>
