@@ -1823,52 +1823,51 @@
 @media (max-width: 768px) {
   .studio-mobile-action-bar {
     position: fixed;
-    inset-inline: 0;
-    bottom: 0;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
     z-index: 40;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 6px;
-    padding:
-      6px max(12px, env(safe-area-inset-left))
-      calc(6px + env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-right));
-    border-top: 1px solid var(--studio-border);
-    background: white;
-    box-shadow: 0 -2px 8px rgb(25 28 29 / 5%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    width: min(
+      640px,
+      calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px)
+    );
+    height: 54px;
+    padding: 4px;
+    transform: translateX(-50%);
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 9999px;
+    background: #000;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 24%);
   }
-  .studio-mobile-action-button {
+  .studio-mobile-action-bar .studio-mobile-action-button {
     display: inline-flex;
     min-width: 0;
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     padding: 0 6px;
-    border-radius: 10px;
+    border: 0;
+    border-radius: 9999px;
+    background: rgb(0, 0, 0);
+    color: #ffffff;
     font-size: 11px;
     font-weight: 650;
     white-space: nowrap;
-  }
-  .studio-mobile-save,
-  .studio-mobile-add-button {
-    border-color: var(--studio-border);
-    background: white;
-    color: var(--studio-ink);
     box-shadow: none;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 160ms ease;
   }
-  .studio-mobile-save:hover:not(:disabled),
-  .studio-mobile-add-button:hover:not(:disabled) {
-    background: var(--studio-paper);
+  .studio-mobile-action-bar .studio-mobile-action-button:hover:not(:disabled) {
+    background: #eee;
+    color: #000;
   }
-  .studio-mobile-publish {
-    border: 1px solid var(--studio-primary);
-    background: var(--studio-primary);
-    color: white;
-    box-shadow: 0 1px 3px rgb(53 37 205 / 14%);
-  }
-  .studio-mobile-publish:hover:not(:disabled) {
-    background: var(--studio-primary-container);
+  .studio-mobile-action-bar .studio-mobile-action-button:active {
+    transform: scale(0.96);
   }
 }
 
