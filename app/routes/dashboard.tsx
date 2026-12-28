@@ -237,9 +237,9 @@ export default function Dashboard() {
   // If user is not signed in
   if (!user && !isLoading) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="dashboard-page min-h-screen min-w-0 bg-surface">
         <Header viewPage="Dashboard" />
-        <main className="mx-auto max-w-4xl px-4 py-16 text-center">
+        <main className="dashboard-content mx-auto max-w-4xl px-4 py-16 text-center">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-fixedixed text-on-primary-fixed shadow-[0_4px_12px_rgba(79,70,229,0.15)]">
             <BarChart2 className="size-8" />
           </div>
@@ -263,11 +263,11 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface">
+    <div className="dashboard-page min-h-screen min-w-0 bg-surface text-on-surface">
       <Toaster position="top-right" />
       <Header viewPage="Dashboard" />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <main className="dashboard-content mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
         {loadError && (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
             <div className="flex items-center gap-2">
@@ -473,15 +473,15 @@ export default function Dashboard() {
                   return (
                     <div
                       key={form.id}
-                      className={`group relative rounded-xl border p-4 bg-white transition-all ${isSelected
+                      className={`dashboard-form-card group relative min-w-0 w-full rounded-xl border p-4 bg-white transition-all ${isSelected
                         ? "border-primary-container ring-2 ring-primary-container/25 shadow-[0_10px_15px_-3px_rgba(79,70,229,0.15)]"
                         : "border-surface-container-highest shadow-DEFAULT hover:border-outline-variant hover:shadow-floating"
                         }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div className="space-y-1 flex-1">
-                          <div className="flex items-center gap-2">
-                            <h2 className="font-bold text-base text-on-surface leading-tight group-hover:text-primary transition-colors font-heading">
+                          <div className="dashboard-form-title-row flex min-w-0 items-center gap-2">
+                            <h2 className="dashboard-form-title min-w-0 font-bold text-base text-on-surface leading-tight group-hover:text-primary transition-colors font-heading">
                               {form.title}
                             </h2>
                             <span
@@ -504,7 +504,7 @@ export default function Dashboard() {
 
                           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-on-surface-variant">
                             <span
-                              className="flex items-center gap-1 font-mono text-[11px] bg-surface-container-low px-2 py-0.5 rounded border border-surface-container-highest text-on-surface"
+                              className="dashboard-form-slug flex min-w-0 max-w-full items-center gap-1 font-mono text-[11px] bg-surface-container-low px-2 py-0.5 rounded border border-surface-container-highest text-on-surface"
                               title="Unique Admin-Scoped Path"
                             >
                               /{(form.userId || user?.id) ? `${(form.userId || user?.id)?.slice(0, 8)}.../` : ""}{form.slug}
@@ -548,8 +548,8 @@ export default function Dashboard() {
                       </div>
 
                       {/* Card Footer Actions */}
-                      <div className="mt-4 pt-3 border-t border-surface-container-low flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-1">
+                      <div className="dashboard-form-footer mt-4 pt-3 border-t border-surface-container-low flex flex-wrap items-center justify-between gap-2">
+                        <div className="dashboard-form-actions flex min-w-0 items-center gap-1">
                           <Button
                             size="sm"
                             variant={isSelected ? "default" : "outline"}
