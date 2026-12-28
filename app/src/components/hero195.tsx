@@ -120,30 +120,32 @@ const Hero195 = (props: Props) => {
   return (
     <section className={cn("flex w-full justify-center overflow-hidden text-center", className)}>
       <div className="container mx-auto w-full">
-        <div className="mx-auto border-x border-border py-20 text-center">
-          <div className="relative mx-auto max-w-4xl items-center px-6 pt-8 pb-4 text-center lg:p-2">
-            <h1 className="mx-auto mt-6 max-w-3xl text-center text-3xl font-bold tracking-tight text-pretty md:text-4xl lg:text-6xl lg:tracking-tighter">
+        <div className="mx-auto border-x border-border pt-8 pb-12 sm:pt-14 sm:pb-16 lg:py-20 text-center">
+          <div className="relative mx-auto max-w-4xl items-center px-5 pt-2 pb-4 sm:px-6 text-center lg:p-2">
+            <h1 className="mx-auto max-w-3xl text-center text-[2rem] leading-[1.1] font-semibold tracking-[-0.03em] text-zinc-900 text-pretty sm:text-4xl lg:text-6xl lg:leading-[1.06] lg:tracking-tighter">
               {heading}
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground md:text-lg">
+            <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-center text-[15px] leading-relaxed text-zinc-600 md:text-lg">
               {description}
             </p>
-            <div className="mx-auto mt-6 flex w-full max-w-sm flex-col gap-2 sm:max-w-none sm:flex-row sm:justify-center">
+            <div className="mx-auto mt-6 flex w-full max-w-xs flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center">
               {buttons?.primary && (
-                <Button className={cn("w-full sm:w-auto rounded-lg", buttons.primary.className)} asChild>
+                <Button className={cn("w-full sm:w-auto rounded-full", buttons.primary.className)} asChild>
                   <a href={buttons.primary.url}>{buttons.primary.text}</a>
                 </Button>
               )}
               {buttons?.secondary && (
-                <Button className={cn("w-full sm:w-auto", buttons.secondary.className)} asChild>
+                <Button className={cn("w-full sm:w-auto rounded-full", buttons.secondary.className)} asChild>
                   <a href={buttons.secondary.url}>{buttons.secondary.text}</a>
                 </Button>
               )}
             </div>
           </div>
-          <span className="text-xs text-center text-gray-500 font-medium">Free for all  ·  No card needed</span>
+          <span className="mt-1 inline-block text-xs text-center text-zinc-500 font-medium">
+            Free for all  ·  No card needed
+          </span>
 
-          <div className="px-4 sm:px-6">
+          <div className="mt-6 px-3 sm:mt-8 sm:px-6">
             <FormBuilderMockup />
           </div>
         </div>
