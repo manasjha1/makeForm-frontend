@@ -15,6 +15,7 @@ export interface CustomSelectProps {
   error?: boolean;
   className?: string;
   required?: boolean;
+  describedBy?: string;
   leadingIcon?: ReactNode;
 }
 
@@ -29,6 +30,7 @@ export default function CustomSelect({
   error = false,
   className = "",
   required = false,
+  describedBy,
   leadingIcon,
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,6 +74,8 @@ export default function CustomSelect({
         id={id}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-invalid={error}
+        aria-describedby={describedBy}
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
         className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-lg border bg-white py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
