@@ -8,6 +8,8 @@ import {
   Play,
   Search,
   Home,
+  LayoutList,
+  Form,
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { Button } from "./ui/button";
@@ -64,7 +66,7 @@ export default function Header({
       label: "Templates",
       page: "Templates",
       to: "/templates",
-      Icon: Files,
+      Icon: Form,
     },
     {
       label: "Dashboard",
