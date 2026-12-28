@@ -28,6 +28,7 @@ export function MultiSelectControl({
   value,
   placeholder,
   invalid,
+  describedBy,
   onChange,
 }: {
   id: string;
@@ -36,6 +37,7 @@ export function MultiSelectControl({
   value: string[];
   placeholder?: string;
   invalid?: boolean;
+  describedBy?: string;
   onChange: (next: string[]) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -64,6 +66,7 @@ export function MultiSelectControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={invalid}
+        aria-describedby={describedBy}
         onClick={() => setOpen((p) => !p)}
         className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border bg-surface px-3.5 py-2.5 text-left text-sm transition-all ${
           invalid
@@ -144,12 +147,14 @@ function PhoneControl({
   field,
   value,
   invalid,
+  describedBy,
   onChange,
 }: {
   id: string;
   field: FormField;
   value: string;
   invalid: boolean;
+  describedBy?: string;
   onChange: (next: string) => void;
 }) {
   const allowedList =
@@ -200,7 +205,10 @@ function PhoneControl({
           id={id}
           name={field.id}
           type="tel"
+          autoComplete="tel"
+          required={field.required}
           aria-invalid={invalid}
+          aria-describedby={describedBy}
           value={local}
           placeholder={field.placeholder || "(555) 123-4567"}
           onChange={(e) => {
@@ -310,7 +318,7 @@ export default function FormFieldRenderer({
             {field.helpText}
           </p>
         )}
-        <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-xs text-error font-medium">
+        <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-sm leading-5 text-error font-semibold">
           {error}
         </p>
       </>
@@ -341,7 +349,7 @@ export default function FormFieldRenderer({
             {field.helpText}
           </p>
         )}
-        <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-xs text-error font-medium">
+        <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-sm leading-5 text-error font-semibold">
           {error}
         </p>
       </>
@@ -383,6 +391,7 @@ export default function FormFieldRenderer({
           placeholder={field.placeholder || "Choose an option"}
           error={invalid}
           required={field.required}
+          describedBy={describedBy}
           leadingIcon={<FieldControlIcon field={field} />}
         />
       ) : type === "multi_select" ? (
@@ -393,6 +402,7 @@ export default function FormFieldRenderer({
           value={Array.isArray(value) ? value : []}
           placeholder={field.placeholder}
           invalid={invalid}
+          describedBy={describedBy}
           onChange={onChange}
         />
       ) : type === "yes_no" ? (
@@ -465,6 +475,7 @@ export default function FormFieldRenderer({
           field={field}
           value={strValue}
           invalid={invalid}
+          describedBy={describedBy}
           onChange={onChange}
         />
       ) : type === "time" ? (
@@ -571,7 +582,7 @@ export default function FormFieldRenderer({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-surface-container-highest bg-surface p-4">
           {(field.addressFields?.street?.enabled ?? true) && (
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
+              <label htmlFor={`${id}-street`} className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.street?.label || "Street Address"}
                 {field.required && (field.addressFields?.street?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
@@ -583,7 +594,15 @@ export default function FormFieldRenderer({
                   className="absolute left-3 top-1/2 -translate-y-1/2"
                 />
                 <input
+                  id={`${id}-street`}
+                  name={`${field.id}-street`}
                   type="text"
+                  autoComplete="street-address"
+                  required={Boolean(
+                    field.required && (field.addressFields?.street?.required ?? true),
+                  )}
+                  aria-invalid={invalid}
+                  aria-describedby={describedBy}
                   placeholder="123 Main St"
                   value={value?.street || ""}
                   onChange={(e) => onChange({ ...(value || {}), street: e.target.value })}
@@ -594,14 +613,22 @@ export default function FormFieldRenderer({
           )}
           {(field.addressFields?.city?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
+              <label htmlFor={`${id}-city`} className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.city?.label || "City"}
                 {field.required && (field.addressFields?.city?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
                 )}
               </label>
               <input
+                id={`${id}-city`}
+                name={`${field.id}-city`}
                 type="text"
+                autoComplete="address-level2"
+                required={Boolean(
+                  field.required && (field.addressFields?.city?.required ?? true),
+                )}
+                aria-invalid={invalid}
+                aria-describedby={describedBy}
                 placeholder="San Francisco"
                 value={value?.city || ""}
                 onChange={(e) => onChange({ ...(value || {}), city: e.target.value })}
@@ -611,14 +638,22 @@ export default function FormFieldRenderer({
           )}
           {(field.addressFields?.state?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
+              <label htmlFor={`${id}-state`} className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.state?.label || "State / Province"}
                 {field.required && (field.addressFields?.state?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
                 )}
               </label>
               <input
+                id={`${id}-state`}
+                name={`${field.id}-state`}
                 type="text"
+                autoComplete="address-level1"
+                required={Boolean(
+                  field.required && (field.addressFields?.state?.required ?? true),
+                )}
+                aria-invalid={invalid}
+                aria-describedby={describedBy}
                 placeholder="CA"
                 value={value?.state || ""}
                 onChange={(e) => onChange({ ...(value || {}), state: e.target.value })}
@@ -628,14 +663,23 @@ export default function FormFieldRenderer({
           )}
           {(field.addressFields?.postalCode?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
+              <label htmlFor={`${id}-postal-code`} className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.postalCode?.label || "Postal Code"}
                 {field.required && (field.addressFields?.postalCode?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
                 )}
               </label>
               <input
+                id={`${id}-postal-code`}
+                name={`${field.id}-postal-code`}
                 type="text"
+                autoComplete="postal-code"
+                required={Boolean(
+                  field.required &&
+                    (field.addressFields?.postalCode?.required ?? true),
+                )}
+                aria-invalid={invalid}
+                aria-describedby={describedBy}
                 placeholder="94107"
                 value={value?.postalCode || ""}
                 onChange={(e) => onChange({ ...(value || {}), postalCode: e.target.value })}
@@ -645,14 +689,22 @@ export default function FormFieldRenderer({
           )}
           {(field.addressFields?.country?.enabled ?? true) && (
             <div>
-              <label className="mb-1 block text-xs font-medium text-on-surface-variant">
+              <label htmlFor={`${id}-country`} className="mb-1 block text-xs font-medium text-on-surface-variant">
                 {field.addressFields?.country?.label || "Country"}
                 {field.required && (field.addressFields?.country?.required ?? true) && (
                   <span className="text-error ml-0.5">*</span>
                 )}
               </label>
               <input
+                id={`${id}-country`}
+                name={`${field.id}-country`}
                 type="text"
+                autoComplete="country-name"
+                required={Boolean(
+                  field.required && (field.addressFields?.country?.required ?? true),
+                )}
+                aria-invalid={invalid}
+                aria-describedby={describedBy}
                 placeholder="United States"
                 value={value?.country || ""}
                 onChange={(e) => onChange({ ...(value || {}), country: e.target.value })}
@@ -701,6 +753,15 @@ export default function FormFieldRenderer({
                       ? "url"
                       : "text"
             }
+            autoComplete={
+              type === "email"
+                ? "email"
+                : type === "url"
+                  ? "url"
+                  : type === "text"
+                    ? "on"
+                    : "off"
+            }
             value={strValue}
             step={type === "number" ? (field.step ?? "any") : undefined}
             min={type === "date" ? field.minDate : field.min}
@@ -725,7 +786,7 @@ export default function FormFieldRenderer({
         </div>
       )}
 
-      <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-xs text-error font-medium">
+      <p id={`${id}-error`} role={error ? "alert" : undefined} className="text-sm leading-5 text-error font-semibold">
         {error}
       </p>
     </>
