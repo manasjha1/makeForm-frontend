@@ -6,6 +6,8 @@ import {
   Redo2,
   Undo2,
   Play,
+  Search,
+  Home,
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { Button } from "./ui/button";
@@ -53,6 +55,12 @@ export default function Header({
               : undefined);
   const links = [
     {
+      label: "Home",
+      page: "Home",
+      to: "/",
+      Icon: Home,
+    },
+    {
       label: "Templates",
       page: "Templates",
       to: "/templates",
@@ -71,30 +79,39 @@ export default function Header({
       action: onEdit,
       Icon: LayoutFreeform,
     },
-    {
-      label: "Live Preview",
-      page: "LivePreview",
-      to: "/live-preview",
-      action: onPreview,
-      Icon: Play,
-    },
+    // {
+    //   label: "Live Preview",
+    //   page: "LivePreview",
+    //   to: "/live-preview",
+    //   action: onPreview,
+    //   Icon: Play,
+    // },
   ];
-  const navigation = (mobile = false) =>
-    links.map(({ label, page, to, action, Icon }) => {
+
+  const navigation = (mobile = false) => {
+    const items = links;
+    return items.map(({ label, page, to, action, Icon }) => {
       const active = current === page;
       const className = mobile
-        ? `flex h-14 w-full flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] font-medium leading-none transition-colors ${active
-          ? "bg-primary-fixed text-primary"
-          : "text-gray-600 hover:bg-gray-100"
-        }`
+        ? "mobile-bottom-nav-item"
         : "justify-center rounded-md text-[13px] transition-colors duration-200 " +
         (active
           ? "bg-transparent hover:bg-transparent hover:text-primary text-primary"
           : "hover:bg-transparent text-gray-900 hover:text-gray-500");
       const content = (
         <>
-          {mobile && <Icon aria-hidden="true" className="size-5" />}
-          <span className={mobile ? "flex items-center gap-1" : undefined}>
+          {mobile && (
+            <Icon aria-hidden="true" className="size-4.75 shrink-0" />
+          )}
+          <span
+            className={
+              mobile && !active
+                ? "sr-only"
+                : mobile
+                  ? "mobile-bottom-nav-label"
+                  : undefined
+            }
+          >
             {label}
             {page === "FormBuilder" && count !== undefined && (
               <span className="rounded bg-primary-fixed px-1.5 text-[10px] font-semibold text-on-primary-fixed">
@@ -109,7 +126,9 @@ export default function Header({
           key={page}
           variant="ghost"
           className={className}
+          data-active={active}
           aria-pressed={active}
+          aria-label={mobile ? label : undefined}
           onClick={() => {
             action();
           }}
@@ -117,9 +136,16 @@ export default function Header({
           {content}
         </Button>
       ) : (
-        <Button key={page} asChild variant="ghost" className={className}>
+        <Button
+          key={page}
+          asChild
+          variant="ghost"
+          className={className}
+          data-active={active}
+        >
           <Link
             to={to}
+            aria-label={mobile ? label : undefined}
             aria-current={active ? "page" : undefined}
           >
             {content}
@@ -127,6 +153,7 @@ export default function Header({
         </Button>
       );
     });
+  };
   const actions = (
     <>
       {onUndo && (
@@ -196,11 +223,10 @@ export default function Header({
       </header>
       <nav
         aria-label="Mobile main navigation"
-        className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 gap-1 border-t border-border bg-white/95 px-3 pt-1.5 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden"
+        className="mobile-bottom-nav lg:hidden"
       >
         {navigation(true)}
       </nav>
-      <div aria-hidden="true" className="mobile-bottom-nav-spacer lg:hidden" />
     </>
   );
 }
