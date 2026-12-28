@@ -201,13 +201,13 @@ export default function Home() {
               text: "Start creating",
               url: "/form-builder?template=studio-blank",
               className:
-                "min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-medium text-gray-900 hover:bg-black/5",
+                "min-h-11 rounded-full bg-zinc-900 px-6 text-sm font-medium text-white shadow-none hover:bg-zinc-800",
             },
             secondary: {
               text: "Explore templates",
               url: "/templates",
               className:
-                "min-h-11 rounded-lg border-black bg-black px-4 text-sm font-medium text-white hover:bg-primary hover:text-white",
+                "min-h-11 rounded-full border border-zinc-300 bg-white px-6 text-sm font-medium text-zinc-900 hover:bg-zinc-50",
             },
           }}
         />
