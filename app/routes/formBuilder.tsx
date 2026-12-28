@@ -19,6 +19,7 @@ import {
   Undo,
   Redo,
   ArrowUpRight,
+  MoreHorizontal,
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
@@ -72,6 +73,13 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "~/src/components/ui/navigation-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "~/src/components/ui/dropdown-menu";
 
 export function meta() {
   return [
@@ -463,6 +471,7 @@ export default function FormBuilder() {
     <div className="studio">
       <Toaster position="top-right" />
       <div className="studio-status border-b border-border">
+        <div className="studio-desktop-header">
         {/* <span role="status" className="flex items-center gap-2 text-sm">
           {hasUnsavedChanges ? (
             <AlertCircle size={16} className="text-amber-600" />
@@ -640,6 +649,142 @@ export default function FormBuilder() {
             )}
             Publish &amp; Share
           </Button>
+        </div>
+        </div>
+        <div className="studio-mobile-header">
+          <div className="studio-mobile-nav">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="studio-mobile-icon-button"
+              aria-label="Go back"
+              title="Go back"
+              onClick={() => navigate(-1)}
+            >
+              <ArrowLeft size={18} />
+            </Button>
+            <span className="studio-mobile-form-title" title={form?.title}>
+              {form?.title || "Untitled form"}
+            </span>
+            <div className="studio-mobile-history">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="studio-mobile-icon-button"
+                aria-label="Undo"
+                title="Undo"
+                disabled={!history.length}
+                onClick={undo}
+              >
+                <Undo size={17} />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="studio-mobile-icon-button"
+                aria-label="Redo"
+                title="Redo"
+                disabled={!future.length}
+                onClick={redo}
+              >
+                <Redo size={17} />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="studio-mobile-icon-button"
+                aria-label="Preview form"
+                title="Preview form"
+                disabled={!form}
+                onClick={showPreview}
+              >
+                <Play size={17} />
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="studio-mobile-icon-button"
+                    aria-label="More options"
+                    title="More options"
+                  >
+                    <MoreHorizontal size={18} />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-56">
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      setGallery(true);
+                      setPreview(false);
+                    }}
+                  >
+                    <LayoutList />
+                    Choose a template
+                  </DropdownMenuItem>
+                  <DropdownMenuItem disabled={!form} onSelect={resetToDefault}>
+                    <RefreshCw />
+                    Reset form
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/">
+                      <Home />
+                      Home
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard">
+                      <LayoutDashboard />
+                      Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link to="/templates">
+                      <LayoutList />
+                      Templates
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
+          <div className="studio-mobile-actions">
+            <Button
+              type="button"
+              variant="outline"
+              className="studio-mobile-save"
+              aria-label="Save draft"
+              disabled={!form || isSavingDraft || isPublishing}
+              onClick={handleSaveDraft}
+            >
+              {isSavingDraft ? (
+                <RefreshCw size={16} className="animate-spin" />
+              ) : (
+                <Save size={16} />
+              )}
+              <span>{isSavingDraft ? "Saving…" : "Save Draft"}</span>
+            </Button>
+            <Button
+              type="button"
+              className="studio-mobile-publish"
+              aria-label="Publish and share"
+              disabled={!form || isPublishing || isSavingDraft}
+              onClick={handlePublishAndShare}
+            >
+              {isPublishing ? (
+                <RefreshCw size={16} className="animate-spin" />
+              ) : (
+                <Share2 size={16} />
+              )}
+              <span>{isPublishing ? "Publishing…" : "Publish & Share"}</span>
+            </Button>
+          </div>
         </div>
       </div>
 
