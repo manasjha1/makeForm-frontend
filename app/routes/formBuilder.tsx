@@ -30,7 +30,6 @@ import FormCanvas from "~/src/components/builder/FormCanvas";
 import FieldSettings from "~/src/components/builder/FieldSettings";
 import MobileFieldPicker from "~/src/components/builder/MobileFieldPicker";
 import StudioFooter from "~/src/components/builder/StudioFooter";
-import StudioPanelNav from "~/src/components/builder/StudioPanelNav";
 import { newField } from "~/src/components/builder/field-catalog";
 import { findTemplate } from "~/src/data/form-templates";
 import { studioForm, blankForm } from "~/src/data/studio-form";
@@ -887,7 +886,6 @@ export default function FormBuilder() {
         </main>
       ) : (
         <div className="studio-workspace">
-          <StudioPanelNav />
           <FieldsPalette
             onAdd={add}
             formFields={form.fields}
