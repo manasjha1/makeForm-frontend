@@ -36,15 +36,17 @@ export default function MobileFieldPicker({
 
   return (
     <>
-      <Button
-        type="button"
-        className="studio-mobile-add-button"
-        aria-label="Add a field"
-        onClick={() => setOpen(true)}
-      >
-        <Plus size={20} aria-hidden="true" />
-        <span>Add field</span>
-      </Button>
+      <div className="studio-mobile-action-bar">
+        <Button
+          type="button"
+          className="studio-mobile-add-button"
+          aria-label="Add a field"
+          onClick={() => setOpen(true)}
+        >
+          <Plus size={20} aria-hidden="true" />
+          <span>Add field</span>
+        </Button>
+      </div>
 
       <Sheet
         open={open}
