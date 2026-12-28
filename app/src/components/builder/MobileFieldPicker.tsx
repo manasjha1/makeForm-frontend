@@ -42,7 +42,7 @@ export default function MobileFieldPicker({
         aria-label="Add a field"
         onClick={() => setOpen(true)}
       >
-        <Plus size={19} aria-hidden="true" />
+        <Plus size={20} aria-hidden="true" />
         <span>Add field</span>
       </Button>
 
