@@ -753,37 +753,6 @@ export default function FormBuilder() {
               </DropdownMenu>
             </div>
           </div>
-          <div className="studio-mobile-actions">
-            <Button
-              type="button"
-              variant="outline"
-              className="studio-mobile-save"
-              aria-label={isSavingDraft ? "Saving draft" : "Save draft"}
-              disabled={!form || isSavingDraft || isPublishing}
-              onClick={handleSaveDraft}
-            >
-              {isSavingDraft ? (
-                <RefreshCw size={16} className="animate-spin" />
-              ) : (
-                <Save size={16} />
-              )}
-              <span>{isSavingDraft ? "Saving…" : "Save Draft"}</span>
-            </Button>
-            <Button
-              type="button"
-              className="studio-mobile-publish"
-              aria-label={isPublishing ? "Publishing form" : "Publish and share"}
-              disabled={!form || isPublishing || isSavingDraft}
-              onClick={handlePublishAndShare}
-            >
-              {isPublishing ? (
-                <RefreshCw size={16} className="animate-spin" />
-              ) : (
-                <Share2 size={16} />
-              )}
-              <span>{isPublishing ? "Publishing…" : "Publish & Share"}</span>
-            </Button>
-          </div>
         </div>
       </header>
 
@@ -968,7 +937,14 @@ export default function FormBuilder() {
             fields={form.fields}
             onChange={updateField}
           />
-          <MobileFieldPicker onAdd={add} />
+          <MobileFieldPicker
+            onAdd={add}
+            onSaveDraft={handleSaveDraft}
+            onPublish={handlePublishAndShare}
+            isSavingDraft={isSavingDraft}
+            isPublishing={isPublishing}
+            disabled={!form}
+          />
         </div>
       )}
 
