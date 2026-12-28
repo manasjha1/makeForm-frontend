@@ -762,37 +762,6 @@ export default function FormBuilder() {
               </DropdownMenu>
             </div>
           </div>
-          <div className="hidden lg:flex">
-            <Button
-              type="button"
-              variant="outline"
-              className="studio-mobile-save"
-              aria-label="Save draft"
-              disabled={!form || isSavingDraft || isPublishing}
-              onClick={handleSaveDraft}
-            >
-              {isSavingDraft ? (
-                <RefreshCw size={16} className="animate-spin" />
-              ) : (
-                <Save size={16} />
-              )}
-              <span>{isSavingDraft ? "Saving…" : "Save Draft"}</span>
-            </Button>
-            <Button
-              type="button"
-              className="studio-mobile-publish"
-              aria-label="Publish and share"
-              disabled={!form || isPublishing || isSavingDraft}
-              onClick={handlePublishAndShare}
-            >
-              {isPublishing ? (
-                <RefreshCw size={16} className="animate-spin" />
-              ) : (
-                <Share2 size={16} />
-              )}
-              <span>{isPublishing ? "Publishing…" : "Publish & Share"}</span>
-            </Button>
-          </div>
         </div>
       </div>
 
@@ -1023,12 +992,12 @@ export default function FormBuilder() {
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <span className="rounded-full bg-primary-fixed px-2.5 py-0.5 text-xs font-bold text-on-primary-fixed border border-primary-fixed-dim">
+              <span className="rounded-full px-2.5 py-0.5 text-xs font-bold text-on-primary-fixed border border-primary-fixed-dim">
                 LIVE &amp; PUBLISHED
               </span>
-              <span className="rounded-full bg-secondary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-secondary-fixed-variant border border-secondary-fixed-dim">
+              {/* <span className="rounded-full bg-secondary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-secondary-fixed-variant border border-secondary-fixed-dim">
                 Admin Protected Link
-              </span>
+              </span> */}
             </div>
 
             <h3 className="text-xl font-black text-on-surface font-heading">
