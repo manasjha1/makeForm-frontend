@@ -1829,3 +1829,95 @@
     background: #4f46e5;
   }
 }
+
+.studio-desktop-header {
+  display: contents;
+}
+.studio-mobile-header {
+  display: none;
+}
+@media (max-width: 768px) {
+  .studio-status {
+    display: block;
+    min-height: 0;
+    padding: 8px 12px;
+  }
+  .studio-desktop-header {
+    display: none;
+  }
+  .studio-mobile-header {
+    display: grid;
+    gap: 8px;
+  }
+  .studio-mobile-nav {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+  }
+  .studio-mobile-form-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--studio-ink);
+    font-size: 14px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .studio-mobile-history {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 2px;
+  }
+  .studio-mobile-icon-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-color: transparent;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .studio-mobile-icon-button:hover:not(:disabled) {
+    border-color: var(--studio-border);
+    background: var(--studio-paper);
+  }
+  .studio-mobile-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 8px;
+  }
+  .studio-mobile-actions > button {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .studio-mobile-save {
+    border-color: var(--studio-border);
+    background: white;
+    color: var(--studio-ink);
+  }
+  .studio-mobile-save:hover:not(:disabled) {
+    background: var(--studio-paper);
+  }
+  .studio-mobile-publish {
+    border: 1px solid var(--studio-primary);
+    background: var(--studio-primary);
+    color: white;
+    box-shadow: 0 2px 6px rgba(53, 37, 205, 0.2);
+  }
+  .studio-mobile-publish:hover:not(:disabled) {
+    background: var(--studio-primary-container);
+  }
+}
