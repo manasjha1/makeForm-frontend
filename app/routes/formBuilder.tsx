@@ -469,7 +469,7 @@ export default function FormBuilder() {
   return (
     <div className="studio">
       <Toaster position="top-right" />
-      <div className="studio-status border-b border-border">
+      <header className="studio-status border-b border-border">
         <div className="studio-desktop-header">
           {/* <span role="status" className="flex items-center gap-2 text-sm">
           {hasUnsavedChanges ? (
@@ -717,26 +717,18 @@ export default function FormBuilder() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-56">
-
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      setGallery(true);
+                      setPreview(false);
+                    }}
+                  >
+                    <LayoutList />
+                    Choose a template
+                  </DropdownMenuItem>
                   <DropdownMenuItem disabled={!form} onSelect={resetToDefault}>
                     <RefreshCw />
                     Reset form
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    aria-label="Save draft"
-                    disabled={!form || isSavingDraft || isPublishing}
-                    onClick={handleSaveDraft}
-                  >
-                    <Save />
-                    Save draft
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    aria-label="Publish and share"
-                    disabled={!form || isPublishing || isSavingDraft}
-                    onClick={handlePublishAndShare}
-                  >
-                    <Share2 />
-                    Publish & Share
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
@@ -761,8 +753,39 @@ export default function FormBuilder() {
               </DropdownMenu>
             </div>
           </div>
+          <div className="studio-mobile-actions">
+            <Button
+              type="button"
+              variant="outline"
+              className="studio-mobile-save"
+              aria-label={isSavingDraft ? "Saving draft" : "Save draft"}
+              disabled={!form || isSavingDraft || isPublishing}
+              onClick={handleSaveDraft}
+            >
+              {isSavingDraft ? (
+                <RefreshCw size={16} className="animate-spin" />
+              ) : (
+                <Save size={16} />
+              )}
+              <span>{isSavingDraft ? "Saving…" : "Save Draft"}</span>
+            </Button>
+            <Button
+              type="button"
+              className="studio-mobile-publish"
+              aria-label={isPublishing ? "Publishing form" : "Publish and share"}
+              disabled={!form || isPublishing || isSavingDraft}
+              onClick={handlePublishAndShare}
+            >
+              {isPublishing ? (
+                <RefreshCw size={16} className="animate-spin" />
+              ) : (
+                <Share2 size={16} />
+              )}
+              <span>{isPublishing ? "Publishing…" : "Publish & Share"}</span>
+            </Button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {saveError && (
         <p role="alert" className="bg-red-50 px-6 py-3 text-sm text-red-800">
