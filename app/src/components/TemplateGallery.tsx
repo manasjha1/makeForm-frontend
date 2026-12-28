@@ -60,7 +60,7 @@ export default function TemplateGallery({
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="inline-flex items-center rounded-full border border-zinc-200 bg-[#eef0f3] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
+          <span className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-500">
             Start with a template
           </span>
           <h2 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-zinc-900 sm:text-4xl">
@@ -85,9 +85,9 @@ export default function TemplateGallery({
         </label>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="w-full max-w-full overflow-x-auto sm:w-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="w-full max-w-full overflow-x-auto sm:w-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
           <div
-            className="relative inline-flex flex-nowrap items-center gap-1 rounded-full border border-zinc-200/80 bg-[#eef0f3] p-1"
+            className="relative inline-flex flex-nowrap items-center gap-1 rounded-full p-1"
             aria-label="Template categories"
           >
             {indicator && (
@@ -112,11 +112,10 @@ export default function TemplateGallery({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setCategory(item.value)}
-                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                    isActive
+                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${isActive
                       ? "text-white"
                       : "text-zinc-600 hover:text-zinc-900"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -128,7 +127,7 @@ export default function TemplateGallery({
           {templates.length} {templates.length === 1 ? "template" : "templates"}
         </p>
       </div>
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {templates.map((template) => (
           <article
             key={template.id}
