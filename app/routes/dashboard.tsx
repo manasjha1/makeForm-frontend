@@ -63,6 +63,7 @@ export default function Dashboard() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
+  const [activeTab, setActiveTab] = useState<"overview" | "forms" | "submissions">("overview");
 
   // Selected form for viewing submission data
   const [selectedForm, setSelectedForm] = useState<FormStatsSummary | null>(null);
@@ -115,6 +116,7 @@ export default function Dashboard() {
   // When a user selects a form to see its submission data
   const handleSelectForm = async (form: FormStatsSummary) => {
     setSelectedForm(form);
+    setActiveTab("submissions");
     setIsLoadingResponses(true);
     setExpandedResponseId(null);
     try {
@@ -267,7 +269,7 @@ export default function Dashboard() {
       <Toaster position="top-right" />
       <Header viewPage="Dashboard" />
 
-      <main className="dashboard-content mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <main className="dashboard-content mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {loadError && (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
             <div className="flex items-center gap-2">
@@ -328,6 +330,54 @@ export default function Dashboard() {
           </div>
         </div>
 
+        <div className="mt-8 flex items-start gap-6">
+          <aside className="dashboard-sidebar sticky top-24 hidden w-52 shrink-0 rounded-xl border border-surface-container-highest bg-white p-2 shadow-[0_8px_24px_rgba(25,28,29,0.06)] md:block">
+            {([
+              { id: "overview", label: "Overview", icon: BarChart2 },
+              { id: "forms", label: "Forms", icon: FileText },
+              { id: "submissions", label: "Submissions", icon: Inbox },
+            ] as const).map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                className={`group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-all ${
+                  activeTab === id
+                    ? "bg-primary text-white shadow-sm"
+                    : "text-on-surface-variant hover:translate-x-1 hover:bg-primary-fixed hover:text-primary"
+                }`}
+              >
+                <Icon className="size-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </aside>
+
+          <div className="min-w-0 flex-1 space-y-6">
+            <div className="grid grid-cols-3 gap-2 md:hidden">
+              {([
+                { id: "overview", label: "Overview", icon: BarChart2 },
+                { id: "forms", label: "Forms", icon: FileText },
+                { id: "submissions", label: "Submissions", icon: Inbox },
+              ] as const).map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+                    activeTab === id
+                      ? "border-primary bg-primary text-white"
+                      : "border-surface-container-highest bg-white text-on-surface-variant"
+                  }`}
+                >
+                  <Icon className="size-3.5" />
+                  {label}
+                </button>
+              ))}
+            </div>
+
+        {activeTab === "overview" && (
+        <>
         {/* 4 Overview Metric Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Total Forms Created */}
@@ -412,10 +462,57 @@ export default function Dashboard() {
           </Card>
         </div>
 
+        <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl">
+          <CardHeader className="pb-2">
+            <div>
+              <CardTitle className="text-base font-bold text-on-surface font-heading">
+                Form Submission Overview
+              </CardTitle>
+              <CardDescription className="text-xs text-on-surface-variant">
+                Submission count for every form
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="px-4 pb-5">
+            {!stats?.forms?.length ? (
+              <div className="py-10 text-center text-sm text-on-surface-variant">
+                No form submission data available yet.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {stats.forms.map((form) => {
+                  const maxCount = Math.max(...stats.forms.map((item) => item.submissionsCount), 1);
+                  const width = Math.max(form.submissionsCount > 0 ? 8 : 0, (form.submissionsCount / maxCount) * 100);
+                  return (
+                    <div key={form.id} className="grid grid-cols-[minmax(120px,2fr)_minmax(160px,4fr)_44px] items-center gap-3">
+                      <p className="truncate text-xs font-semibold text-on-surface" title={form.title}>
+                        {form.title}
+                      </p>
+                      <div className="h-3 overflow-hidden rounded-full bg-surface-container">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-[width] duration-500"
+                          style={{ width: `${width}%` }}
+                        />
+                      </div>
+                      <span className="text-right text-xs font-bold text-primary">
+                        {form.submissionsCount}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+        </>
+        )}
+
+        {activeTab !== "overview" && (
+        <>
         {/* Main Content Layout: Forms List & Submission Inspector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Form by Form Breakdown */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className={`${activeTab === "forms" ? "lg:col-span-12" : "lg:col-span-7"} space-y-4`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-2.5 size-4 text-outline" />
@@ -602,6 +699,7 @@ export default function Dashboard() {
           </div>
 
           {/* Right Column: Submission Data Inspector */}
+          {activeTab === "submissions" && (
           <div className="lg:col-span-5 space-y-4">
             <Card className="border-surface-container-highest bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden sticky top-20 rounded-xl">
               <CardHeader className="bg-surface border-b border-surface-container-highest pb-3">
@@ -836,6 +934,11 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
             )}
+          </div>
+          )}
+        </div>
+        </>
+        )}
           </div>
         </div>
       </main>
