@@ -490,7 +490,7 @@ export default function Dashboard() {
                       </p>
                       <div className="h-3 overflow-hidden rounded-full bg-surface-container">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-[width] duration-500"
+                          className="h-full rounded-full bg-linear-to-r from-primary-container to-primary transition-[width] duration-500"
                           style={{ width: `${width}%` }}
                         />
                       </div>
