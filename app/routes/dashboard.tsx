@@ -21,7 +21,21 @@ import {
   Layers,
   Sparkles,
   BarChart2,
+  GripVertical,
+  Settings,
+  MoreVertical,
+  Star,
+  Pencil,
 } from "lucide-react";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 import toast, { Toaster } from "react-hot-toast";
 import Header from "~/src/components/Headers";
 import { Button } from "~/src/components/ui/button";
@@ -32,6 +46,13 @@ import {
   CardHeader,
   CardTitle,
 } from "~/src/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "~/src/components/ui/dropdown-menu";
 import {
   fetchDashboardStats,
   fetchFormResponses,
@@ -64,12 +85,40 @@ export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [activeTab, setActiveTab] = useState<"overview" | "forms" | "submissions">("overview");
+  const [timeRange, setTimeRange] = useState<"12m" | "6m" | "3m" | "30d" | "7d">("12m");
 
   // Selected form for viewing submission data
   const [selectedForm, setSelectedForm] = useState<FormStatsSummary | null>(null);
   const [formResponses, setFormResponses] = useState<FormResponseItem[]>([]);
   const [isLoadingResponses, setIsLoadingResponses] = useState(false);
   const [expandedResponseId, setExpandedResponseId] = useState<string | null>(null);
+  const [starredFormIds, setStarredFormIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("makeform_starred_forms");
+      if (saved) setStarredFormIds(JSON.parse(saved));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleToggleStar = (formId: string) => {
+    setStarredFormIds((prev) => {
+      const next = prev.includes(formId)
+        ? prev.filter((id) => id !== formId)
+        : [...prev, formId];
+      try {
+        localStorage.setItem("makeform_starred_forms", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      toast.success(
+        prev.includes(formId) ? "Removed from starred" : "Added to starred"
+      );
+      return next;
+    });
+  };
 
   // Check auth and load data
   useEffect(() => {
@@ -236,6 +285,60 @@ export default function Dashboard() {
     });
   }, [stats?.forms, searchQuery, statusFilter]);
 
+  // Aggregate recentSubmissions into time-series buckets for the history AreaChart
+  const submissionHistoryData = useMemo(() => {
+    const submissions = stats?.recentSubmissions ?? [];
+    const now = new Date();
+    const buckets: Array<{ key: string; label: string; fullLabel: string; submissions: number }> = [];
+
+    if (timeRange === "7d" || timeRange === "30d") {
+      const daysCount = timeRange === "7d" ? 7 : 30;
+      const start = new Date(now);
+      start.setDate(now.getDate() - (daysCount - 1));
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        buckets.push({
+          key,
+          label: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+          fullLabel: d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+          submissions: 0,
+        });
+      }
+      submissions.forEach((sub) => {
+        const d = new Date(sub.submittedAt);
+        if (Number.isNaN(d.getTime())) return;
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        const bucket = buckets.find((b) => b.key === key);
+        if (bucket) bucket.submissions += 1;
+      });
+    } else {
+      const monthsCount = timeRange === "3m" ? 3 : timeRange === "6m" ? 6 : 12;
+      for (let i = monthsCount - 1; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${d.getMonth()}`;
+        const shortMonth = d.toLocaleDateString("en-US", { month: "short" });
+        const shortYear = String(d.getFullYear()).slice(-2);
+        buckets.push({
+          key,
+          label: `${shortMonth} ${shortYear}`,
+          fullLabel: d.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+          submissions: 0,
+        });
+      }
+      submissions.forEach((sub) => {
+        const d = new Date(sub.submittedAt);
+        if (Number.isNaN(d.getTime())) return;
+        const key = `${d.getFullYear()}-${d.getMonth()}`;
+        const bucket = buckets.find((b) => b.key === key);
+        if (bucket) bucket.submissions += 1;
+      });
+    }
+
+    return buckets;
+  }, [stats?.recentSubmissions, timeRange]);
+
   // If user is not signed in
   if (!user && !isLoading) {
     return (
@@ -269,69 +372,13 @@ export default function Dashboard() {
       <Toaster position="top-right" />
       <Header viewPage="Dashboard" />
 
-      <main className="dashboard-content mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {loadError && (
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="size-4 shrink-0 text-red-600" />
-              <span>{loadError}</span>
-            </div>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={loadDashboard}
-              disabled={isRefreshing}
-              className="border-red-300 bg-white text-red-700 hover:bg-red-100"
-            >
-              <RefreshCw className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-              Retry
-            </Button>
-          </div>
-        )}
-        {/* Top Header & Actions */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-surface-container-highest pb-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-primary-fixed border border-primary-fixed-dim">
-                Admin Console
-              </span>
-              <span className="text-xs text-on-surface-variant">Live Data</span>
-            </div>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight font-heading">
-              Submissions &amp; Forms Dashboard
-            </h1>
-            <p className="text-sm text-on-surface-variant">
-              Welcome back, <span className="font-semibold capitalize text-on-surface">{user?.name}</span>. Manage your forms and inspect incoming submissions.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={loadDashboard}
-              disabled={isRefreshing}
-              className="gap-1.5 border-surface-container-highest bg-white text-on-surface hover:bg-surface-container-low shadow-xs"
-            >
-              <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
-              Refresh
-            </Button>
-
-            <Button
-              asChild
-              size="sm"
-              className="gap-1.5 bg-primary hover:bg-primary-container text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.3)]"
-            >
-              <Link to="/form-builder">
-                <Plus className="size-4" />
-                Create New Form
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        <div className="mt-8 flex items-start gap-6">
-          <aside className="dashboard-sidebar sticky top-24 hidden w-52 shrink-0 rounded-xl border border-surface-container-highest bg-white p-2 shadow-[0_8px_24px_rgba(25,28,29,0.06)] md:block">
+      <div className="flex min-h-[calc(100vh-4rem)]">
+        {/* Collapsible Desktop Sidebar Rail (expands on hover) */}
+        <aside
+          aria-label="Dashboard navigation"
+          className="group/sidebar sticky top-16 z-20 hidden h-[calc(100vh-4rem)] w-16 shrink-0 flex-col border-r border-surface-container-highest bg-white py-4 shadow-[4px_0_24px_rgba(25,28,29,0.04)] transition-[width] duration-300 ease-in-out hover:w-56 md:flex overflow-hidden"
+        >
+          <nav className="flex flex-col gap-1.5 px-2.5">
             {([
               { id: "overview", label: "Overview", icon: BarChart2 },
               { id: "forms", label: "Forms", icon: FileText },
@@ -341,19 +388,88 @@ export default function Dashboard() {
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-all ${
+                title={label}
+                className={`group flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                   activeTab === id
                     ? "bg-primary text-white shadow-sm"
-                    : "text-on-surface-variant hover:translate-x-1 hover:bg-primary-fixed hover:text-primary"
+                    : "text-on-surface-variant hover:bg-primary-fixed hover:text-primary"
                 }`}
               >
-                <Icon className="size-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                <span>{label}</span>
+                <Icon className="size-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <span className="opacity-0 -translate-x-1 transition-all duration-200 group-hover/sidebar:translate-x-0 group-hover/sidebar:opacity-100">
+                  {label}
+                </span>
               </button>
             ))}
-          </aside>
+          </nav>
+        </aside>
 
-          <div className="min-w-0 flex-1 space-y-6">
+        <main className="dashboard-content min-w-0 flex-1 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          {loadError && (
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="size-4 shrink-0 text-red-600" />
+                <span>{loadError}</span>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={loadDashboard}
+                disabled={isRefreshing}
+                className="border-red-300 bg-white text-red-700 hover:bg-red-100"
+              >
+                <RefreshCw className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+                Retry
+              </Button>
+            </div>
+          )}
+          {/* Top Header & Actions */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-surface-container-highest pb-6">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-primary-fixed border border-primary-fixed-dim">
+                  Admin Console
+                </span>
+                <span className="text-xs text-on-surface-variant">Live Data</span>
+              </div>
+              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight font-heading">
+                {activeTab === "overview"
+                  ? "Submissions & Forms Dashboard"
+                  : activeTab === "forms"
+                    ? "Forms"
+                    : "Submissions Explorer"}
+              </h1>
+              <p className="text-sm text-on-surface-variant">
+                Welcome back, <span className="font-semibold capitalize text-on-surface">{user?.name}</span>. Manage your forms and inspect incoming submissions.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={loadDashboard}
+                disabled={isRefreshing}
+                className="gap-1.5 border-surface-container-highest bg-white text-on-surface hover:bg-surface-container-low shadow-xs"
+              >
+                <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+                Refresh
+              </Button>
+
+              <Button
+                asChild
+                size="sm"
+                className="gap-1.5 bg-primary hover:bg-primary-container text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.3)]"
+              >
+                <Link to="/form-builder">
+                  <Plus className="size-4" />
+                  Create New Form
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="mt-6 space-y-6">
             <div className="grid grid-cols-3 gap-2 md:hidden">
               {([
                 { id: "overview", label: "Overview", icon: BarChart2 },
@@ -462,57 +578,104 @@ export default function Dashboard() {
           </Card>
         </div>
 
-        <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl">
-          <CardHeader className="pb-2">
+        <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-surface-container-low pb-4">
             <div>
               <CardTitle className="text-base font-bold text-on-surface font-heading">
-                Form Submission Overview
+                Form Submission History
               </CardTitle>
               <CardDescription className="text-xs text-on-surface-variant">
-                Submission count for every form
+                Showing submissions for the{" "}
+                {timeRange === "12m"
+                  ? "last 12 months"
+                  : timeRange === "6m"
+                    ? "last 6 months"
+                    : timeRange === "3m"
+                      ? "last 3 months"
+                      : timeRange === "30d"
+                        ? "last 30 days"
+                        : "last 7 days"}
               </CardDescription>
             </div>
+
+            <div className="relative shrink-0 hidden md:flex">
+              <select
+                aria-label="Select submission history time range"
+                value={timeRange}
+                onChange={(e) => setTimeRange(e.target.value as "12m" | "6m" | "3m" | "30d" | "7d")}
+                className="appearance-none rounded-lg border border-surface-container-highest bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-on-surface shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+              >
+                <option value="12m">Last 12 months</option>
+                <option value="6m">Last 6 months</option>
+                <option value="3m">Last 3 months</option>
+                <option value="30d">Last 30 days</option>
+                <option value="7d">Last 7 days</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-outline" />
+            </div>
           </CardHeader>
-          <CardContent className="px-4 pb-5">
-            {!stats?.forms?.length ? (
-              <div className="py-10 text-center text-sm text-on-surface-variant">
-                No form submission data available yet.
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {stats.forms.map((form) => {
-                  const maxCount = Math.max(...stats.forms.map((item) => item.submissionsCount), 1);
-                  const width = Math.max(form.submissionsCount > 0 ? 8 : 0, (form.submissionsCount / maxCount) * 100);
-                  return (
-                    <div key={form.id} className="grid grid-cols-[minmax(120px,2fr)_minmax(160px,4fr)_44px] items-center gap-3">
-                      <p className="truncate text-xs font-semibold text-on-surface" title={form.title}>
-                        {form.title}
-                      </p>
-                      <div className="h-3 overflow-hidden rounded-full bg-surface-container">
-                        <div
-                          className="h-full rounded-full bg-linear-to-r from-primary-container to-primary transition-[width] duration-500"
-                          style={{ width: `${width}%` }}
-                        />
-                      </div>
-                      <span className="text-right text-xs font-bold text-primary">
-                        {form.submissionsCount}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+          <CardContent className="px-4 pt-6 pb-5">
+            <div className="h-72 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart
+                  data={submissionHistoryData}
+                  margin={{ top: 16, right: 16, left: 16, bottom: 8 }}
+                >
+                  <defs>
+                    <linearGradient id="submissionsAreaFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#3525cd" stopOpacity={0.28} />
+                      <stop offset="100%" stopColor="#3525cd" stopOpacity={0.0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid vertical={false} stroke="#eceef2" />
+                  <XAxis
+                    dataKey="label"
+                    tick={{ fontSize: 12, fill: "#6b7280" }}
+                    axisLine={false}
+                    tickLine={false}
+                    dy={10}
+                    minTickGap={timeRange === "30d" ? 28 : 12}
+                  />
+                  <YAxis hide allowDecimals={false} domain={[0, (max: number) => Math.max(max, 1)]} />
+                  <Tooltip
+                    cursor={{ stroke: "#e5e7eb", strokeWidth: 1 }}
+                    content={({ active, payload }) => {
+                      if (!active || !payload?.length) return null;
+                      const item = payload[0].payload as { fullLabel: string; submissions: number };
+                      return (
+                        <div className="rounded-xl border border-surface-container-highest bg-white px-3.5 py-2.5 text-xs shadow-[0_8px_24px_rgba(25,28,29,0.12)]">
+                          <p className="font-bold text-on-surface">{item.fullLabel}</p>
+                          <div className="mt-1.5 flex items-center justify-between gap-4">
+                            <span className="flex items-center gap-1.5 text-on-surface-variant">
+                              <span className="inline-block size-2.5 rounded-[3px] bg-primary" />
+                              Submissions
+                            </span>
+                            <span className="font-bold text-on-surface">{item.submissions}</span>
+                          </div>
+                        </div>
+                      );
+                    }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="submissions"
+                    stroke="#3525cd"
+                    strokeWidth={2}
+                    fill="url(#submissionsAreaFill)"
+                    dot={false}
+                    activeDot={{ r: 5, fill: "#3525cd", stroke: "#ffffff", strokeWidth: 2 }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
           </CardContent>
         </Card>
         </>
         )}
 
-        {activeTab !== "overview" && (
-        <>
-        {/* Main Content Layout: Forms List & Submission Inspector */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Form by Form Breakdown */}
-          <div className={`${activeTab === "forms" ? "lg:col-span-12" : "lg:col-span-7"} space-y-4`}>
+        {activeTab === "forms" && (
+        <div className="space-y-4">
+          <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-2.5 size-4 text-outline" />
@@ -540,167 +703,215 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* List of Forms and Submissions Breakdown */}
-            <div className="space-y-3">
-              {filteredForms.length === 0 ? (
-                <Card className="border-dashed border-surface-container-highest bg-white p-8 text-center rounded-xl shadow-xs">
-                  <Inbox className="mx-auto size-10 text-outline mb-2" />
-                  <h3 className="text-base font-semibold text-on-surface font-heading">
-                    {stats?.forms.length === 0 ? "No forms created yet" : "No matching forms found"}
-                  </h3>
-                  <p className="mt-1 text-xs text-on-surface-variant max-w-sm mx-auto">
-                    {stats?.forms.length === 0
-                      ? "Get started by creating your first interactive form in the visual form studio."
-                      : "Try adjusting your search query or status filter."}
-                  </p>
-                  {stats?.forms.length === 0 && (
-                    <Button asChild size="sm" className="mt-4 bg-primary hover:bg-primary-container text-white shadow-xs">
-                      <Link to="/form-builder">Create Form</Link>
-                    </Button>
-                  )}
-                </Card>
-              ) : (
-                filteredForms.map((form) => {
-                  const isSelected = selectedForm?.id === form.id;
-                  const submissionPercent =
-                    stats && stats.totalSubmissions > 0
-                      ? Math.round((form.submissionsCount / stats.totalSubmissions) * 100)
-                      : 0;
+            {/* Forms Table matching design */}
+            {filteredForms.length === 0 ? (
+              <Card className="border-dashed border-surface-container-highest bg-white p-8 text-center rounded-xl shadow-xs">
+                <Inbox className="mx-auto size-10 text-outline mb-2" />
+                <h3 className="text-base font-semibold text-on-surface font-heading">
+                  {stats?.forms.length === 0 ? "No forms created yet" : "No matching forms found"}
+                </h3>
+                <p className="mt-1 text-xs text-on-surface-variant max-w-sm mx-auto">
+                  {stats?.forms.length === 0
+                    ? "Get started by creating your first interactive form in the visual form studio."
+                    : "Try adjusting your search query or status filter."}
+                </p>
+                {stats?.forms.length === 0 && (
+                  <Button asChild size="sm" className="mt-4 bg-primary hover:bg-primary-container text-white shadow-xs">
+                    <Link to="/form-builder">Create Form</Link>
+                  </Button>
+                )}
+              </Card>
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-surface-container-highest bg-white shadow-[0_2px_8px_rgba(25,28,29,0.03)]">
+                <table className="w-full min-w-195 border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-surface-container-highest bg-surface/60 text-xs font-medium text-on-surface-variant">
+                      <th className="w-20 py-3.5 pl-4 pr-2" />
+                      <th className="py-3.5 px-3 font-medium">Form name</th>
+                      <th className="py-3.5 px-3 font-medium">Form URL</th>
+                      <th className="py-3.5 px-3 font-medium">Created</th>
+                      <th className="py-3.5 px-3 font-medium">Submissions</th>
+                      <th className="py-3.5 px-3 font-medium">Status</th>
+                      <th className="py-3.5 pl-3 pr-5 text-right font-medium">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container-low">
+                    {filteredForms.map((form) => {
+                      const isStarred = starredFormIds.includes(form.id);
+                      const shortUrl = `${(form.userId || user?.id) ? `${(form.userId || user?.id)?.slice(0, 8)}.../` : ""}${form.slug}`;
+                      const statusLabel =
+                        form.status === "PUBLISHED"
+                          ? "Active"
+                          : form.status === "CLOSED"
+                            ? "Closed"
+                            : "Draft";
+                      const statusDotClass =
+                        form.status === "PUBLISHED"
+                          ? "bg-emerald-500"
+                          : form.status === "CLOSED"
+                            ? "bg-red-500"
+                            : "bg-slate-400";
+                      const statusTextClass =
+                        form.status === "PUBLISHED"
+                          ? "text-emerald-600"
+                          : form.status === "CLOSED"
+                            ? "text-red-600"
+                            : "text-on-surface-variant";
 
-                  return (
-                    <div
-                      key={form.id}
-                      className={`dashboard-form-card group relative min-w-0 w-full rounded-xl border p-4 bg-white transition-all ${isSelected
-                        ? "border-primary-container ring-2 ring-primary-container/25 shadow-[0_10px_15px_-3px_rgba(79,70,229,0.15)]"
-                        : "border-surface-container-highest shadow-DEFAULT hover:border-outline-variant hover:shadow-floating"
-                        }`}
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="space-y-1 flex-1">
-                          <div className="dashboard-form-title-row flex min-w-0 items-center gap-2">
-                            <h2 className="dashboard-form-title min-w-0 font-bold text-base text-on-surface leading-tight group-hover:text-primary transition-colors font-heading">
-                              {form.title}
-                            </h2>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${form.status === "PUBLISHED"
-                                ? "bg-primary-fixed text-on-primary-fixed border border-primary-fixed-dim"
-                                : form.status === "CLOSED"
-                                  ? "bg-error-container text-on-error-container border border-[#ffb4ab]"
-                                  : "bg-surface-container text-on-surface-variant border border-surface-container-highest"
-                                }`}
-                            >
-                              {form.status}
-                            </span>
-                          </div>
-
-                          {form.description && (
-                            <p className="text-xs text-on-surface-variant line-clamp-1">
-                              {form.description}
-                            </p>
-                          )}
-
-                          <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-on-surface-variant">
-                            <span
-                              className="dashboard-form-slug flex min-w-0 max-w-full items-center gap-1 font-mono text-[11px] bg-surface-container-low px-2 py-0.5 rounded border border-surface-container-highest text-on-surface"
-                              title="Unique Admin-Scoped Path"
-                            >
-                              /{(form.userId || user?.id) ? `${(form.userId || user?.id)?.slice(0, 8)}.../` : ""}{form.slug}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Layers className="size-3 text-outline" />
-                              {form.fieldsCount} {form.fieldsCount === 1 ? "field" : "fields"}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Clock className="size-3 text-outline" />
-                              {new Date(form.createdAt).toLocaleDateString()}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Submissions Counter Badge */}
-                        <div className="sm:text-right shrink-0 bg-surface sm:bg-transparent p-2 sm:p-0 rounded-lg">
-                          <div className="flex sm:flex-col items-baseline sm:items-end justify-between gap-2">
-                            <span className="text-xs text-on-surface-variant font-medium sm:hidden">Submissions:</span>
-                            <div className="text-xl sm:text-2xl font-black text-primary font-heading">
-                              {form.submissionsCount}
-                            </div>
-                            <span className="text-[11px] text-on-surface-variant">
-                              {form.submissionsCount === 1 ? "submission" : "submissions"}
-                            </span>
-                          </div>
-                          {stats && stats.totalSubmissions > 0 && (
-                            <div className="mt-1 hidden sm:block w-24 ml-auto">
-                              <div className="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
-                                <div
-                                  className="h-full bg-linear-to-r from-primary-container to-[#06b6d4] rounded-full"
-                                  style={{ width: `${submissionPercent}%` }}
-                                />
+                      return (
+                        <tr
+                          key={form.id}
+                          className="group bg-white transition-colors hover:bg-surface/60"
+                        >
+                          <td className="py-4 pl-4 pr-2">
+                            <div className="flex items-center gap-2.5">
+                              <GripVertical className="size-4 shrink-0 text-outline-variant" />
+                              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-surface-container-highest bg-surface/50 text-on-surface-variant">
+                                <FileText className="size-4" />
                               </div>
-                              <span className="text-[9px] text-outline">
-                                {submissionPercent}% of total
-                              </span>
                             </div>
-                          )}
-                        </div>
-                      </div>
+                          </td>
+                          <td className="py-4 px-3">
+                            <button
+                              type="button"
+                              onClick={() => handleSelectForm(form)}
+                              className="flex items-center gap-1.5 text-left text-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer"
+                            >
+                              <span className="truncate max-w-55">{form.title}</span>
+                              {isStarred && (
+                                <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />
+                              )}
+                            </button>
+                          </td>
+                          <td className="py-4 px-3">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className="inline-block max-w-45 truncate rounded-md border border-surface-container-highest bg-surface/60 px-2.5 py-1 font-mono text-xs text-on-surface-variant"
+                                title={getPublicUrl(form)}
+                              >
+                                /{shortUrl}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyLink(form)}
+                                title="Copy public form URL"
+                                className="rounded-md p-1 text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface cursor-pointer"
+                              >
+                                <Copy className="size-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                          <td className="py-4 px-3 text-xs text-on-surface-variant whitespace-nowrap">
+                            {new Date(form.createdAt).toLocaleDateString("en-US", {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}
+                          </td>
+                          <td className="py-4 px-3 text-sm font-bold text-on-surface">
+                            {form.submissionsCount}
+                          </td>
+                          <td className="py-4 px-3 whitespace-nowrap">
+                            <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${statusTextClass}`}>
+                              <span className={`size-1.5 rounded-full ${statusDotClass}`} />
+                              {statusLabel}
+                            </span>
+                          </td>
+                          <td className="py-4 pl-3 pr-5">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <Link
+                                to={`/form-builder?id=${form.id}`}
+                                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-low"
+                              >
+                                <Settings className="size-3.5" />
+                                Manage
+                              </Link>
 
-                      {/* Card Footer Actions */}
-                      <div className="dashboard-form-footer mt-4 pt-3 border-t border-surface-container-low flex flex-wrap items-center justify-between gap-2">
-                        <div className="dashboard-form-actions flex min-w-0 items-center gap-1">
-                          <Button
-                            size="sm"
-                            variant={isSelected ? "default" : "outline"}
-                            onClick={() => handleSelectForm(form)}
-                            className={`h-7 px-2.5 text-xs font-semibold ${isSelected
-                              ? "bg-primary hover:bg-primary-container text-white shadow-xs"
-                              : "border-primary text-primary hover:bg-primary-fixed/40"
-                              }`}
-                          >
-                            <Eye className="size-3 mr-1" />
-                            {isSelected ? "Inspecting Submissions" : "View Submissions"}
-                          </Button>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <button
+                                    type="button"
+                                    aria-label={`More actions for ${form.title}`}
+                                    className="inline-flex size-8 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface cursor-pointer"
+                                  >
+                                    <MoreVertical className="size-4" />
+                                  </button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-40 rounded-xl border border-surface-container-highest bg-white p-1 shadow-lg">
+                                  <DropdownMenuItem
+                                    onClick={() => handleToggleStar(form.id)}
+                                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
+                                  >
+                                    <Star
+                                      className={`size-3.5 ${isStarred ? "fill-amber-400 text-amber-400" : "text-on-surface-variant"}`}
+                                    />
+                                    {isStarred ? "Unstar" : "Star"}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuSeparator className="my-1 bg-surface-container-low" />
+                                  <DropdownMenuItem
+                                    onClick={() => toast("Rename form coming soon")}
+                                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
+                                  >
+                                    <Pencil className="size-3.5 text-on-surface-variant" />
+                                    Rename
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => toast("Duplicate form coming soon")}
+                                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
+                                  >
+                                    <Copy className="size-3.5 text-on-surface-variant" />
+                                    Duplicate
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => toast("Delete form coming soon")}
+                                    className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-red-600 focus:bg-red-50 focus:text-red-600"
+                                  >
+                                    <Trash2 className="size-3.5 text-red-600" />
+                                    Delete
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+        )}
 
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => handleCopyLink(form)}
-                            title="Copy public link"
-                            className="h-7 px-2 text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
-                          >
-                            <Copy className="size-3 mr-1" />
-                            Share Link
-                          </Button>
-
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => handleToggleStatus(form)}
-                            className="h-7 px-2 text-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
-                          >
-                            {form.status === "PUBLISHED" ? "Close Submissions" : "Publish"}
-                          </Button>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <Link
-                            to={`/form-builder?id=${form.id}`}
-                            className="text-xs font-medium text-on-surface-variant hover:text-primary flex items-center gap-0.5"
-                          >
-                            Edit Form
-                            <ChevronRight className="size-3" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
+        {/* Dedicated Submissions Explorer View */}
+        {activeTab === "submissions" && (
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
+              <FileText className="size-4 text-primary" />
+              <span>Select Form:</span>
             </div>
+            <select
+              value={selectedForm?.id ?? ""}
+              onChange={(e) => {
+                const match = stats?.forms.find((f) => f.id === e.target.value);
+                if (match) handleSelectForm(match);
+              }}
+              className="flex-1 sm:max-w-md rounded-lg border border-surface-container-highest bg-surface px-3 py-2 text-xs font-medium text-on-surface focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
+            >
+              <option value="" disabled>
+                Choose a form to inspect submissions...
+              </option>
+              {stats?.forms.map((form) => (
+                <option key={form.id} value={form.id}>
+                  {form.title} ({form.submissionsCount})
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* Right Column: Submission Data Inspector */}
-          {activeTab === "submissions" && (
-          <div className="lg:col-span-5 space-y-4">
+          <div className="space-y-4">
             <Card className="border-surface-container-highest bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden sticky top-20 rounded-xl">
               <CardHeader className="bg-surface border-b border-surface-container-highest pb-3">
                 <div className="flex items-center justify-between">
@@ -935,13 +1146,11 @@ export default function Dashboard() {
               </Card>
             )}
           </div>
-          )}
         </div>
-        </>
         )}
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
