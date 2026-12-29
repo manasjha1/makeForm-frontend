@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   ArrowBigRight,
   MoveRight,
+  Play,
 } from "lucide-react";
 
 import Header from "~/src/components/Headers";
@@ -41,6 +42,7 @@ import { Logos19 } from "~/src/components/logos19";
 import { Hero195 } from "~/src/components/hero195";
 import { CtaBanner } from "~/src/components/CtaBanner";
 import VerticalTabs from "~/src/components/vertical-tabs";
+import { TemplateCardArt } from "~/src/components/TemplateCardArt";
 
 const HomeVerticalTabs = VerticalTabs as (props: {
   title: string;
@@ -351,44 +353,24 @@ export default function Home() {
                       to={`/form-builder?template=${encodeURIComponent(template.id)}`}
                       className="group flex min-w-0 flex-col rounded-2xl border border-border bg-white p-2.5 transition-shadow duration-200 hover:shadow-md"
                     >
-                      <div className="overflow-hidden rounded-xl bg-[#f1f3f4]">
-                        <img
-                          src={image}
-                          alt={imageAlt}
-                          className="block aspect-[1.55/1] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                          loading="lazy"
-                          decoding="async"
-                        />
+                      <div className="mb-4 overflow-hidden rounded-xl">
+                        <TemplateCardArt template={template} />
                       </div>
-
-                      <div className="flex flex-1 flex-col px-2.5 pt-4 pb-2.5">
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="flex items-center gap-1.5 text-xs font-medium text-on-surface">
-                            <CategoryIcon
-                              aria-hidden="true"
-                              className="size-3.5 text-on-surface"
-                            />
-                            {template.title}
-                          </span>
-                          <span className="shrink-0 text-xs text-[#7d8489]">
+                      <div className="flex flex-1 flex-col px-1 pb-1">
+                        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-zinc-900">
+                          {template.title}
+                        </h3>
+                        <div className="mt-2 flex items-center gap-2">
+                          <span className="rounded-full border border-zinc-400/70 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">
                             {template.category}
                           </span>
+                          <span className="text-xs font-medium text-zinc-500">
+                            {template.fields.length} fields
+                          </span>
                         </div>
-
-                        <p className="mt-3 text-[15px] font-medium leading-snug text-on-surface">
-                          {description}
+                        <p className="mt-3 flex-1 text-sm leading-5 text-zinc-600">
+                          {template.description}
                         </p>
-
-                        <div className="mt-auto pt-5">
-                          <div className="border-t border-border/70 pt-3.5">
-                            <p className="text-xs text-[#7d8489]">
-                              <span className="text-sm font-medium text-primary">
-                                {template.fields.length} fields
-                              </span>{" "}
-                              {template.category} form
-                            </p>
-                          </div>
-                        </div>
                       </div>
                     </Link>
                   );
