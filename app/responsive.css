@@ -40,8 +40,12 @@
 }
 @media (max-width: 479px) {
   .app-header img {
-    width: 112px;
-    height: 48px;
+    width: 96px;
+    height: 42px;
+  }
+  .app-header > div {
+    gap: 8px;
+    padding-inline: 8px;
   }
 }
 

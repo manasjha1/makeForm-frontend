@@ -155,14 +155,14 @@ export default function AccountDetails({
     return (
         <>
             <Link to="/sign-in" onClick={onNavigate}>
-                <RippleButton className="bg-transparent text-gray-900 hover:text-gray-500 text-sm font-medium transition-colors">
+                <RippleButton className="shrink-0 whitespace-nowrap bg-transparent px-2.5 text-sm font-medium text-gray-900 transition-colors hover:text-gray-500">
                     Sign in
                 </RippleButton>
             </Link>
             <Link to="/create-account" onClick={onNavigate}>
 
                 <RippleButton
-                    className="rounded-lg bg-gray-900 hover:bg-primary font-medium text-white text-[12px] shadow-xs transition-all"
+                    className="shrink-0 whitespace-nowrap rounded-lg bg-gray-900 px-2.5 text-[12px] font-medium text-white shadow-xs transition-all hover:bg-primary"
                 >
                     Start for free
                 </RippleButton>
