@@ -79,31 +79,43 @@ export function meta() {
     { title: "Admin Dashboard | makeForm" },
     {
       name: "description",
-      content: "Monitor form creations, submissions analytics, and explore response data.",
+      content:
+        "Monitor form creations, submissions analytics, and explore response data.",
     },
   ];
 }
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [user, setUser] = useState<{ id?: string; name: string; email: string } | null>(null);
+  const [user, setUser] = useState<{
+    id?: string;
+    name: string;
+    email: string;
+  } | null>(null);
   const [stats, setStats] = useState<DashboardStatsResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
-  const [activeTab, setActiveTab] = useState<"overview" | "forms" | "submissions">("overview");
-  const [timeRange, setTimeRange] = useState<"12m" | "6m" | "3m" | "30d" | "7d">("12m");
+  const [activeTab, setActiveTab] = useState<
+    "overview" | "forms" | "submissions"
+  >("overview");
+  const [timeRange, setTimeRange] = useState<
+    "12m" | "6m" | "3m" | "30d" | "7d"
+  >("12m");
 
   // Selected form for viewing submission data
-  const [selectedForm, setSelectedForm] = useState<FormStatsSummary | null>(null);
+  const [selectedForm, setSelectedForm] = useState<FormStatsSummary | null>(
+    null,
+  );
   const [formResponses, setFormResponses] = useState<FormResponseItem[]>([]);
   const [isLoadingResponses, setIsLoadingResponses] = useState(false);
-  const [expandedResponseId, setExpandedResponseId] = useState<string | null>(null);
+  const [expandedResponseId, setExpandedResponseId] = useState<string | null>(
+    null,
+  );
   const [isSidebarPinned, setIsSidebarPinned] = useState(false);
-  const [isSidebarHovered, setIsSidebarHovered] = useState(false);
-  const isSidebarExpanded = isSidebarPinned || isSidebarHovered;
+  const isSidebarExpanded = isSidebarPinned;
   const [starredFormIds, setStarredFormIds] = useState<string[]>([]);
 
   useEffect(() => {
@@ -126,7 +138,7 @@ export default function Dashboard() {
         // ignore storage errors
       }
       toast.success(
-        prev.includes(formId) ? "Removed from starred" : "Added to starred"
+        prev.includes(formId) ? "Removed from starred" : "Added to starred",
       );
       return next;
     });
@@ -165,7 +177,8 @@ export default function Dashboard() {
         setLoadError("Your session has expired. Please sign in again.");
       } else {
         setLoadError(
-          err?.message || "Unable to load your forms and submissions from the server."
+          err?.message ||
+          "Unable to load your forms and submissions from the server.",
         );
       }
     } finally {
@@ -216,7 +229,12 @@ export default function Dashboard() {
       loadDashboard();
       if (selectedForm?.id === form.id) {
         setSelectedForm((prev) =>
-          prev ? { ...prev, status: prev.status === "PUBLISHED" ? "CLOSED" : "PUBLISHED" } : null
+          prev
+            ? {
+              ...prev,
+              status: prev.status === "PUBLISHED" ? "CLOSED" : "PUBLISHED",
+            }
+            : null,
         );
       }
     } catch (err: any) {
@@ -226,7 +244,10 @@ export default function Dashboard() {
 
   const handleDeleteResponse = async (responseId: string) => {
     if (!selectedForm) return;
-    if (!confirm("Are you sure you want to permanently delete this submission?")) return;
+    if (
+      !confirm("Are you sure you want to permanently delete this submission?")
+    )
+      return;
 
     try {
       await deleteFormResponse(selectedForm.id, responseId);
@@ -249,9 +270,9 @@ export default function Dashboard() {
     const fieldLabels = Array.from(
       new Set(
         formResponses.flatMap((r) =>
-          r.answers.map((a) => a.field?.label || a.fieldId)
-        )
-      )
+          r.answers.map((a) => a.field?.label || a.fieldId),
+        ),
+      ),
     );
 
     const headers = ["Submission ID", "Submitted At", ...fieldLabels];
@@ -259,7 +280,10 @@ export default function Dashboard() {
       const answerMap = new Map<string, string>();
       r.answers.forEach((a) => {
         const key = a.field?.label || a.fieldId;
-        const val = typeof a.value === "object" ? JSON.stringify(a.value) : String(a.value ?? "");
+        const val =
+          typeof a.value === "object"
+            ? JSON.stringify(a.value)
+            : String(a.value ?? "");
         answerMap.set(key, `"${val.replace(/"/g, '""')}"`);
       });
 
@@ -270,7 +294,8 @@ export default function Dashboard() {
       ].join(",");
     });
 
-    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+    const csvContent =
+      "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -288,7 +313,8 @@ export default function Dashboard() {
       const matchesSearch =
         form.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         form.slug.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (form.description && form.description.toLowerCase().includes(searchQuery.toLowerCase()));
+        (form.description &&
+          form.description.toLowerCase().includes(searchQuery.toLowerCase()));
 
       const matchesStatus =
         statusFilter === "ALL" || form.status === statusFilter;
@@ -301,7 +327,12 @@ export default function Dashboard() {
   const submissionHistoryData = useMemo(() => {
     const submissions = stats?.recentSubmissions ?? [];
     const now = new Date();
-    const buckets: Array<{ key: string; label: string; fullLabel: string; submissions: number }> = [];
+    const buckets: Array<{
+      key: string;
+      label: string;
+      fullLabel: string;
+      submissions: number;
+    }> = [];
 
     if (timeRange === "7d" || timeRange === "30d") {
       const daysCount = timeRange === "7d" ? 7 : 30;
@@ -313,8 +344,15 @@ export default function Dashboard() {
         const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
         buckets.push({
           key,
-          label: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
-          fullLabel: d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+          label: d.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+          }),
+          fullLabel: d.toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          }),
           submissions: 0,
         });
       }
@@ -335,7 +373,10 @@ export default function Dashboard() {
         buckets.push({
           key,
           label: `${shortMonth} ${shortYear}`,
-          fullLabel: d.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+          fullLabel: d.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+          }),
           submissions: 0,
         });
       }
@@ -395,13 +436,22 @@ export default function Dashboard() {
             Admin Submissions &amp; Analytics Dashboard
           </h1>
           <p className="mx-auto mt-3 max-w-md text-base text-on-surface-variant">
-            Sign in to your makeForm administrator account to track form creation metrics, monitor live submission counts, and inspect respondent entries.
+            Sign in to your makeForm administrator account to track form
+            creation metrics, monitor live submission counts, and inspect
+            respondent entries.
           </p>
           <div className="mx-auto mt-8 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
-            <Button asChild className="w-full bg-black px-6 py-5 text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.35)] hover:bg-primary sm:w-auto">
+            <Button
+              asChild
+              className="w-full bg-black px-6 py-5 text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.35)] hover:bg-primary sm:w-auto"
+            >
               <Link to="/sign-in">Sign In to Dashboard</Link>
             </Button>
-            <Button asChild variant="outline" className="w-full border-surface-container-highest px-6 py-5 hover:bg-surface-container-low sm:w-auto">
+            <Button
+              asChild
+              variant="outline"
+              className="w-full border-surface-container-highest px-6 py-5 hover:bg-surface-container-low sm:w-auto"
+            >
               <Link to="/create-account">Create Account</Link>
             </Button>
           </div>
@@ -415,55 +465,48 @@ export default function Dashboard() {
       <Toaster position="top-right" />
 
       <div className="flex min-h-screen">
-        {/* Full-Height Desktop Sidebar (hover expands only when unpinned) */}
+        {/* Full-Height Desktop Sidebar */}
         <aside
           aria-label="Dashboard navigation"
-          onMouseEnter={() => {
-            if (!isSidebarPinned) setIsSidebarHovered(true);
-          }}
-          onMouseLeave={() => setIsSidebarHovered(false)}
           className={`sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-surface-container-highest bg-white shadow-[4px_0_24px_rgba(25,28,29,0.04)] transition-[width] duration-300 ease-in-out md:flex overflow-hidden ${isSidebarExpanded ? "w-64" : "w-16"
             }`}
         >
           {/* Top Logo + Panel Toggle */}
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-surface-container-low px-3">
-            <Link
-              to="/"
-              className="flex min-w-0 items-center gap-2.5 overflow-hidden"
-              title="makeForm"
-            >
-              <img
-                src={makeFormLogo}
-                alt="makeForm"
-                className="h-8 w-8 shrink-0 rounded-lg object-contain"
-              />
-              {isSidebarExpanded && (
-                <span className="truncate text-base font-extrabold tracking-tight text-on-surface font-heading">
-                  makeForm
-                </span>
-              )}
-            </Link>
+          <div className="flex items-center justify-between h-16 shrink-0 gap-2 border-b border-surface-container-low px-3">
+
             {isSidebarExpanded && (
-              <button
-                type="button"
-                onClick={() => {
-                  setIsSidebarPinned((prev) => !prev);
-                  setIsSidebarHovered(false);
-                }}
-                title={isSidebarPinned ? "Collapse sidebar" : "Pin sidebar open"}
-                aria-label={isSidebarPinned ? "Collapse sidebar" : "Pin sidebar open"}
-                className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${isSidebarPinned
-                  ? "border-primary/30 bg-primary-fixed text-primary"
-                  : "border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
-                  }`}
+              <Link
+                to="/"
+                className="flex min-w-0 items-center gap-2.5 overflow-hidden"
+                title="makeForm"
               >
-                <PanelLeft className="size-4" />
-              </button>
+                <img
+                  src={makeFormLogo}
+                  alt="makeForm"
+                  className="h-28 w-28 shrink-0 rounded-lg object-contain"
+                />
+              </Link>
             )}
+            <Button
+              type="button"
+              onClick={() => {
+                setIsSidebarPinned((prev) => !prev);
+              }}
+              title={isSidebarPinned ? "Collapse sidebar" : "Pin sidebar open"}
+              aria-label={
+                isSidebarPinned ? "Collapse sidebar" : "Pin sidebar open"
+              }
+              className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer ${isSidebarPinned
+                ? "border-transparent hover:text-surface"
+                : "border-primary/30 bg-surface-container text-primary hover:text-surface"
+                }`}
+            >
+              <PanelLeft className="size-4" />
+            </Button>
           </div>
 
           {/* Scrollable Navigation */}
-          <div className="flex-1 overflow-y-auto px-2.5 py-4 space-y-5">
+          <div className="flex-1 px-2.5 py-4 space-y-5">
             {/* App Routes */}
             <nav className="flex flex-col gap-1" aria-label="Main routes">
               {isSidebarExpanded && (
@@ -471,23 +514,37 @@ export default function Dashboard() {
                   Navigation
                 </p>
               )}
-              {([
-                { label: "Home", to: "/", Icon: Home, active: false },
-                { label: "Templates", to: "/templates", Icon: Form, active: false },
-                // { label: "Dashboard", to: "/dashboard", Icon: LayoutDashboard, active: true },
-                { label: "Form Builder", to: "/form-builder", Icon: LayoutFreeform, active: false },
-              ] as const).map(({ label, to, Icon, active }) => (
+              {(
+                [
+                  { label: "Home", to: "/", Icon: Home, active: false },
+                  {
+                    label: "Templates",
+                    to: "/templates",
+                    Icon: Form,
+                    active: false,
+                  },
+                  // { label: "Dashboard", to: "/dashboard", Icon: LayoutDashboard, active: true },
+                  {
+                    label: "Form Builder",
+                    to: "/form-builder",
+                    Icon: LayoutFreeform,
+                    active: false,
+                  },
+                ] as const
+              ).map(({ label, to, Icon, active }) => (
                 <Link
                   key={to}
                   to={to}
                   title={label}
                   className={`flex h-8 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors ${active
                     ? "bg-primary-fixed/60 text-primary font-semibold border-l-4 border-primary-container"
-                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+                    : "border-l-4 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
                     }`}
                 >
                   <Icon className="size-4 shrink-0" />
-                  {isSidebarExpanded && <span className="truncate">{label}</span>}
+                  {isSidebarExpanded && (
+                    <span className="truncate">{label}</span>
+                  )}
                 </Link>
               ))}
             </nav>
@@ -501,11 +558,13 @@ export default function Dashboard() {
                   Workspace
                 </p>
               )}
-              {([
-                { id: "overview", label: "Overview", icon: BarChart2 },
-                { id: "forms", label: "View All Forms", icon: FileText },
-                { id: "submissions", label: "Submissions", icon: Inbox },
-              ] as const).map(({ id, label, icon: Icon }) => (
+              {(
+                [
+                  { id: "overview", label: "Overview", icon: BarChart2 },
+                  { id: "forms", label: "View All Forms", icon: FileText },
+                  { id: "submissions", label: "Submissions", icon: Inbox },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
@@ -513,11 +572,13 @@ export default function Dashboard() {
                   title={label}
                   className={`flex h-8 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${activeTab === id
                     ? "bg-primary-fixed/60 text-primary font-semibold border-l-4 border-primary-container"
-                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+                    : "border-l-4 border-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
                     }`}
                 >
                   <Icon className="size-4 shrink-0" />
-                  {isSidebarExpanded && <span className="truncate">{label}</span>}
+                  {isSidebarExpanded && (
+                    <span className="truncate">{label}</span>
+                  )}
                 </button>
               ))}
             </nav>
@@ -525,22 +586,28 @@ export default function Dashboard() {
 
           {/* Bottom Help, Monthly Usage & User Profile */}
           <div className="shrink-0 border-t border-surface-container-low p-2.5 space-y-2.5">
-            {isSidebarExpanded ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => toast("Help & Support coming soon")}
-                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer"
-                >
-                  <span className="flex items-center gap-2.5">
-                    Help &amp; Support
-                  </span>
-                  <ChevronRight className="size-3.5 text-outline" />
-                </button>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={() => toast("Help & Support coming soon")}
+                title="Help & Support"
+                className="flex h-10 w-full items-center justify-between gap-2.5 rounded-lg px-3 text-left text-xs font-medium text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors cursor-pointer"
+              >
+                {/* <LifeBuoy className="size-4 shrink-0" /> */}
 
+                {isSidebarExpanded && <span className="flex items-center gap-2">
+                  <LifeBuoy className="size-4 shrink-0" />
+                  Help &amp; Support
+                  <ChevronRight className="size-4 shrink-0" />
+                </span>}
+              </button>
+
+              {isSidebarExpanded && (
                 <div className="rounded-xl border border-surface-container-highest bg-surface/50 px-3 py-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-on-surface-variant font-medium">This month</span>
+                    <span className="text-on-surface-variant font-medium">
+                      This month
+                    </span>
                     <span className="font-semibold text-on-surface">
                       {formsCreatedThisMonth}
                       <span className="text-outline font-normal">/250</span>
@@ -548,27 +615,20 @@ export default function Dashboard() {
                   </div>
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-container-highest">
                     <div
-                      className="h-full rounded-full bg-emerald-500 transition-[width] duration-300"
+                      className="h-full rounded-full bg-primary transition-[width] duration-300"
                       style={{
                         width: `${Math.min(100, Math.max(formsCreatedThisMonth > 0 ? 4 : 0, (formsCreatedThisMonth / 250) * 100))}%`,
                       }}
                     />
                   </div>
                 </div>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => toast("Help & Support coming soon")}
-                title="Help & Support"
-                className="flex h-10 w-full items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors cursor-pointer"
-              >
-                <LifeBuoy className="size-4" />
-              </button>
-            )}
+              )}
+            </div>
 
             {/* User Profile Row + 3-dot Menu */}
-            <div className={`flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 ${isSidebarExpanded ? "justify-between" : "justify-center"}`}>
+            <div
+              className={`flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 ${isSidebarExpanded ? "justify-between" : "justify-center"}`}
+            >
               <div className="flex min-w-0 items-center gap-2.5">
                 <div className="flex size-9 shrink-0 items-center justify-center max-w-40 truncate text-sm font-semibold capitalize rounded-full bg-black p-1.5 text-white">
                   {userInitials}
@@ -651,7 +711,9 @@ export default function Dashboard() {
                 disabled={isRefreshing}
                 className="border-red-300 bg-white text-red-700 hover:bg-red-100"
               >
-                <RefreshCw className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`}
+                />
                 Retry
               </Button>
             </div>
@@ -659,12 +721,14 @@ export default function Dashboard() {
           {/* Top Header & Actions */}
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-surface-container-highest pb-6">
             <div>
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <span className="rounded-md bg-primary-fixed px-2.5 py-0.5 text-xs font-semibold text-on-primary-fixed border border-primary-fixed-dim">
                   Admin Console
                 </span>
-                <span className="text-xs text-on-surface-variant">Live Data</span>
-              </div>
+                <span className="text-xs text-on-surface-variant">
+                  Live Data
+                </span>
+              </div> */}
               <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight font-heading">
                 {activeTab === "overview"
                   ? "Submissions & Forms Dashboard"
@@ -673,7 +737,11 @@ export default function Dashboard() {
                     : "Submissions Explorer"}
               </h1>
               <p className="text-sm text-on-surface-variant">
-                Welcome back, <span className="font-semibold capitalize text-on-surface">{user?.name}</span>. Manage your forms and inspect incoming submissions.
+                Welcome back,{" "}
+                <span className="font-semibold capitalize text-on-surface">
+                  {user?.name}
+                </span>
+                . Manage your forms and inspect incoming submissions.
               </p>
             </div>
 
@@ -685,7 +753,9 @@ export default function Dashboard() {
                 disabled={isRefreshing}
                 className="gap-1.5 border-surface-container-highest bg-white text-on-surface hover:bg-surface-container-low shadow-xs"
               >
-                <RefreshCw className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`}
+                />
                 Refresh
               </Button>
 
@@ -704,11 +774,13 @@ export default function Dashboard() {
 
           <div className="mt-6 space-y-6">
             <div className="grid grid-cols-3 gap-2 md:hidden">
-              {([
-                { id: "overview", label: "Overview", icon: BarChart2 },
-                { id: "forms", label: "Forms", icon: FileText },
-                { id: "submissions", label: "Submissions", icon: Inbox },
-              ] as const).map(({ id, label, icon: Icon }) => (
+              {(
+                [
+                  { id: "overview", label: "Overview", icon: BarChart2 },
+                  { id: "forms", label: "Forms", icon: FileText },
+                  { id: "submissions", label: "Submissions", icon: Inbox },
+                ] as const
+              ).map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
@@ -783,7 +855,8 @@ export default function Dashboard() {
                         {stats?.formsByStatus.published ?? 0}
                       </div>
                       <p className="my-1 text-xs text-on-surface-variant">
-                        {stats?.formsByStatus.draft ?? 0} draft &bull; {stats?.formsByStatus.closed ?? 0} closed
+                        {stats?.formsByStatus.draft ?? 0} draft &bull;{" "}
+                        {stats?.formsByStatus.closed ?? 0} closed
                       </p>
                     </CardContent>
                   </Card>
@@ -801,7 +874,10 @@ export default function Dashboard() {
                     <CardContent>
                       <div className="text-3xl font-extrabold text-on-surface font-heading">
                         {stats && stats.totalForms > 0
-                          ? (stats.totalSubmissions / stats.totalForms).toFixed(1) : "0.0"}
+                          ? (stats.totalSubmissions / stats.totalForms).toFixed(
+                            1,
+                          )
+                          : "0.0"}
                       </div>
                       <p className="mt-1 text-xs text-on-surface-variant">
                         Average engagement per form
@@ -834,7 +910,16 @@ export default function Dashboard() {
                       <select
                         aria-label="Select submission history time range"
                         value={timeRange}
-                        onChange={(e) => setTimeRange(e.target.value as "12m" | "6m" | "3m" | "30d" | "7d")}
+                        onChange={(e) =>
+                          setTimeRange(
+                            e.target.value as
+                            | "12m"
+                            | "6m"
+                            | "3m"
+                            | "30d"
+                            | "7d",
+                          )
+                        }
                         className="appearance-none rounded-lg border border-surface-container-highest bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-on-surface shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
                       >
                         <option value="12m">Last 12 months</option>
@@ -854,9 +939,23 @@ export default function Dashboard() {
                           margin={{ top: 16, right: 16, left: 16, bottom: 8 }}
                         >
                           <defs>
-                            <linearGradient id="submissionsAreaFill" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#3525cd" stopOpacity={0.28} />
-                              <stop offset="100%" stopColor="#3525cd" stopOpacity={0.0} />
+                            <linearGradient
+                              id="submissionsAreaFill"
+                              x1="0"
+                              y1="0"
+                              x2="0"
+                              y2="1"
+                            >
+                              <stop
+                                offset="0%"
+                                stopColor="#3525cd"
+                                stopOpacity={0.28}
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor="#3525cd"
+                                stopOpacity={0.0}
+                              />
                             </linearGradient>
                           </defs>
                           <CartesianGrid vertical={false} stroke="#eceef2" />
@@ -868,21 +967,32 @@ export default function Dashboard() {
                             dy={10}
                             minTickGap={timeRange === "30d" ? 28 : 12}
                           />
-                          <YAxis hide allowDecimals={false} domain={[0, (max: number) => Math.max(max, 1)]} />
+                          <YAxis
+                            hide
+                            allowDecimals={false}
+                            domain={[0, (max: number) => Math.max(max, 1)]}
+                          />
                           <Tooltip
                             cursor={{ stroke: "#e5e7eb", strokeWidth: 1 }}
                             content={({ active, payload }) => {
                               if (!active || !payload?.length) return null;
-                              const item = payload[0].payload as { fullLabel: string; submissions: number };
+                              const item = payload[0].payload as {
+                                fullLabel: string;
+                                submissions: number;
+                              };
                               return (
                                 <div className="rounded-xl border border-surface-container-highest bg-white px-3.5 py-2.5 text-xs shadow-[0_8px_24px_rgba(25,28,29,0.12)]">
-                                  <p className="font-bold text-on-surface">{item.fullLabel}</p>
+                                  <p className="font-bold text-on-surface">
+                                    {item.fullLabel}
+                                  </p>
                                   <div className="mt-1.5 flex items-center justify-between gap-4">
                                     <span className="flex items-center gap-1.5 text-on-surface-variant">
                                       <span className="inline-block size-2.5 rounded-[3px] bg-primary" />
                                       Submissions
                                     </span>
-                                    <span className="font-bold text-on-surface">{item.submissions}</span>
+                                    <span className="font-bold text-on-surface">
+                                      {item.submissions}
+                                    </span>
                                   </div>
                                 </div>
                               );
@@ -895,7 +1005,12 @@ export default function Dashboard() {
                             strokeWidth={2}
                             fill="url(#submissionsAreaFill)"
                             dot={false}
-                            activeDot={{ r: 5, fill: "#3525cd", stroke: "#ffffff", strokeWidth: 2 }}
+                            activeDot={{
+                              r: 5,
+                              fill: "#3525cd",
+                              stroke: "#ffffff",
+                              strokeWidth: 2,
+                            }}
                           />
                         </AreaChart>
                       </ResponsiveContainer>
@@ -921,16 +1036,26 @@ export default function Dashboard() {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-xs font-medium text-on-surface-variant">Status:</span>
+                      <span className="text-xs font-medium text-on-surface-variant">
+                        Status:
+                      </span>
                       <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="rounded-lg border border-surface-container-highest bg-surface px-2.5 py-1.5 text-xs text-on-surface focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
                       >
-                        <option value="ALL">All ({stats?.forms.length ?? 0})</option>
-                        <option value="PUBLISHED">Published ({stats?.formsByStatus.published ?? 0})</option>
-                        <option value="DRAFT">Draft ({stats?.formsByStatus.draft ?? 0})</option>
-                        <option value="CLOSED">Closed ({stats?.formsByStatus.closed ?? 0})</option>
+                        <option value="ALL">
+                          All ({stats?.forms.length ?? 0})
+                        </option>
+                        <option value="PUBLISHED">
+                          Published ({stats?.formsByStatus.published ?? 0})
+                        </option>
+                        <option value="DRAFT">
+                          Draft ({stats?.formsByStatus.draft ?? 0})
+                        </option>
+                        <option value="CLOSED">
+                          Closed ({stats?.formsByStatus.closed ?? 0})
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -940,7 +1065,9 @@ export default function Dashboard() {
                     <Card className="border-dashed border-surface-container-highest bg-white p-8 text-center rounded-xl shadow-xs">
                       <Inbox className="mx-auto size-10 text-outline mb-2" />
                       <h3 className="text-base font-semibold text-on-surface font-heading">
-                        {stats?.forms.length === 0 ? "No forms created yet" : "No matching forms found"}
+                        {stats?.forms.length === 0
+                          ? "No forms created yet"
+                          : "No matching forms found"}
                       </h3>
                       <p className="mt-1 text-xs text-on-surface-variant max-w-sm mx-auto">
                         {stats?.forms.length === 0
@@ -948,7 +1075,11 @@ export default function Dashboard() {
                           : "Try adjusting your search query or status filter."}
                       </p>
                       {stats?.forms.length === 0 && (
-                        <Button asChild size="sm" className="mt-4 bg-primary hover:bg-primary-container text-white shadow-xs">
+                        <Button
+                          asChild
+                          size="sm"
+                          className="mt-4 bg-primary hover:bg-primary-container text-white shadow-xs"
+                        >
                           <Link to="/form-builder">Create Form</Link>
                         </Button>
                       )}
@@ -959,18 +1090,26 @@ export default function Dashboard() {
                         <thead>
                           <tr className="border-b border-surface-container-highest bg-surface/60 text-xs font-medium text-on-surface-variant">
                             <th className="w-20 py-3.5 pl-4 pr-2" />
-                            <th className="py-3.5 px-3 font-medium">Form name</th>
-                            <th className="py-3.5 px-3 font-medium">Form URL</th>
+                            <th className="py-3.5 px-3 font-medium">
+                              Form name
+                            </th>
+                            <th className="py-3.5 px-3 font-medium">
+                              Form URL
+                            </th>
                             <th className="py-3.5 px-3 font-medium">Created</th>
-                            <th className="py-3.5 px-3 font-medium">Submissions</th>
+                            <th className="py-3.5 px-3 font-medium">
+                              Submissions
+                            </th>
                             <th className="py-3.5 px-3 font-medium">Status</th>
-                            <th className="py-3.5 pl-3 pr-5 text-right font-medium">Actions</th>
+                            <th className="py-3.5 pl-3 pr-5 text-right font-medium">
+                              Actions
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-surface-container-low">
                           {filteredForms.map((form) => {
                             const isStarred = starredFormIds.includes(form.id);
-                            const shortUrl = `${(form.userId || user?.id) ? `${(form.userId || user?.id)?.slice(0, 8)}.../` : ""}${form.slug}`;
+                            const shortUrl = `${form.userId || user?.id ? `${(form.userId || user?.id)?.slice(0, 8)}.../` : ""}${form.slug}`;
                             const statusLabel =
                               form.status === "PUBLISHED"
                                 ? "Active"
@@ -1009,7 +1148,9 @@ export default function Dashboard() {
                                     onClick={() => handleSelectForm(form)}
                                     className="flex items-center gap-1.5 text-left text-sm font-bold text-on-surface hover:text-primary transition-colors cursor-pointer"
                                   >
-                                    <span className="truncate max-w-55">{form.title}</span>
+                                    <span className="truncate max-w-55">
+                                      {form.title}
+                                    </span>
                                     {isStarred && (
                                       <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />
                                     )}
@@ -1034,18 +1175,25 @@ export default function Dashboard() {
                                   </div>
                                 </td>
                                 <td className="py-4 px-3 text-xs text-on-surface-variant whitespace-nowrap">
-                                  {new Date(form.createdAt).toLocaleDateString("en-US", {
-                                    month: "short",
-                                    day: "numeric",
-                                    year: "numeric",
-                                  })}
+                                  {new Date(form.createdAt).toLocaleDateString(
+                                    "en-US",
+                                    {
+                                      month: "short",
+                                      day: "numeric",
+                                      year: "numeric",
+                                    },
+                                  )}
                                 </td>
                                 <td className="py-4 px-3 text-sm font-bold text-on-surface">
                                   {form.submissionsCount}
                                 </td>
                                 <td className="py-4 px-3 whitespace-nowrap">
-                                  <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${statusTextClass}`}>
-                                    <span className={`size-1.5 rounded-full ${statusDotClass}`} />
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 text-xs font-medium ${statusTextClass}`}
+                                  >
+                                    <span
+                                      className={`size-1.5 rounded-full ${statusDotClass}`}
+                                    />
                                     {statusLabel}
                                   </span>
                                 </td>
@@ -1069,9 +1217,14 @@ export default function Dashboard() {
                                           <MoreVertical className="size-4" />
                                         </button>
                                       </DropdownMenuTrigger>
-                                      <DropdownMenuContent align="end" className="w-40 rounded-xl border border-surface-container-highest bg-white p-1 shadow-lg">
+                                      <DropdownMenuContent
+                                        align="end"
+                                        className="w-40 rounded-xl border border-surface-container-highest bg-white p-1 shadow-lg"
+                                      >
                                         <DropdownMenuItem
-                                          onClick={() => handleToggleStar(form.id)}
+                                          onClick={() =>
+                                            handleToggleStar(form.id)
+                                          }
                                           className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
                                         >
                                           <Star
@@ -1081,21 +1234,27 @@ export default function Dashboard() {
                                         </DropdownMenuItem>
                                         <DropdownMenuSeparator className="my-1 bg-surface-container-low" />
                                         <DropdownMenuItem
-                                          onClick={() => toast("Rename form coming soon")}
+                                          onClick={() =>
+                                            toast("Rename form coming soon")
+                                          }
                                           className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
                                         >
                                           <Pencil className="size-3.5 text-on-surface-variant" />
                                           Rename
                                         </DropdownMenuItem>
                                         <DropdownMenuItem
-                                          onClick={() => toast("Duplicate form coming soon")}
+                                          onClick={() =>
+                                            toast("Duplicate form coming soon")
+                                          }
                                           className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-on-surface"
                                         >
                                           <Copy className="size-3.5 text-on-surface-variant" />
                                           Duplicate
                                         </DropdownMenuItem>
                                         <DropdownMenuItem
-                                          onClick={() => toast("Delete form coming soon")}
+                                          onClick={() =>
+                                            toast("Delete form coming soon")
+                                          }
                                           className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-red-600 focus:bg-red-50 focus:text-red-600"
                                         >
                                           <Trash2 className="size-3.5 text-red-600" />
@@ -1127,7 +1286,9 @@ export default function Dashboard() {
                   <select
                     value={selectedForm?.id ?? ""}
                     onChange={(e) => {
-                      const match = stats?.forms.find((f) => f.id === e.target.value);
+                      const match = stats?.forms.find(
+                        (f) => f.id === e.target.value,
+                      );
                       if (match) handleSelectForm(match);
                     }}
                     className="flex-1 sm:max-w-md rounded-lg border border-surface-container-highest bg-surface px-3 py-2 text-xs font-medium text-on-surface focus:border-primary-container focus:outline-none focus:ring-2 focus:ring-primary-container/20"
@@ -1150,7 +1311,9 @@ export default function Dashboard() {
                         <div className="flex items-center gap-2">
                           <Inbox className="size-4 text-primary" />
                           <CardTitle className="text-base font-bold text-on-surface font-heading">
-                            {selectedForm ? `Submissions: ${selectedForm.title}` : "Submission Data Explorer"}
+                            {selectedForm
+                              ? `Submissions: ${selectedForm.title}`
+                              : "Submission Data Explorer"}
                           </CardTitle>
                         </div>
                         {selectedForm && formResponses.length > 0 && (
@@ -1176,22 +1339,34 @@ export default function Dashboard() {
                       {!selectedForm ? (
                         <div className="py-12 text-center">
                           <BarChart2 className="mx-auto size-12 text-outline-variant mb-3" />
-                          <p className="text-sm font-semibold text-on-surface">No form selected</p>
+                          <p className="text-sm font-semibold text-on-surface">
+                            No form selected
+                          </p>
                           <p className="mt-1 text-xs text-on-surface-variant max-w-xs mx-auto">
-                            Click <span className="font-semibold text-primary">"View Submissions"</span> on any form to inspect submitted values, answers, and timestamps.
+                            Click{" "}
+                            <span className="font-semibold text-primary">
+                              "View Submissions"
+                            </span>{" "}
+                            on any form to inspect submitted values, answers,
+                            and timestamps.
                           </p>
                         </div>
                       ) : isLoadingResponses ? (
                         <div className="py-12 text-center space-y-2">
                           <RefreshCw className="mx-auto size-6 text-primary animate-spin" />
-                          <p className="text-xs text-on-surface-variant">Fetching submission answers...</p>
+                          <p className="text-xs text-on-surface-variant">
+                            Fetching submission answers...
+                          </p>
                         </div>
                       ) : formResponses.length === 0 ? (
                         <div className="py-12 text-center">
                           <Inbox className="mx-auto size-10 text-outline-variant mb-2" />
-                          <p className="text-sm font-semibold text-on-surface">No submissions yet</p>
+                          <p className="text-sm font-semibold text-on-surface">
+                            No submissions yet
+                          </p>
                           <p className="mt-1 text-xs text-on-surface-variant max-w-xs mx-auto">
-                            Share the public link of this form with respondents to start capturing answers.
+                            Share the public link of this form with respondents
+                            to start capturing answers.
                           </p>
                           <Button
                             size="sm"
@@ -1205,7 +1380,8 @@ export default function Dashboard() {
                       ) : (
                         <div className="space-y-3">
                           {formResponses.map((response, index) => {
-                            const isExpanded = expandedResponseId === response.id;
+                            const isExpanded =
+                              expandedResponseId === response.id;
                             return (
                               <div
                                 key={response.id}
@@ -1214,7 +1390,9 @@ export default function Dashboard() {
                                 <div
                                   className="flex items-center justify-between cursor-pointer"
                                   onClick={() =>
-                                    setExpandedResponseId(isExpanded ? null : response.id)
+                                    setExpandedResponseId(
+                                      isExpanded ? null : response.id,
+                                    )
                                   }
                                 >
                                   <div className="flex items-center gap-2">
@@ -1223,14 +1401,20 @@ export default function Dashboard() {
                                     </span>
                                     <div>
                                       <p className="font-semibold text-on-surface">
-                                        {new Date(response.submittedAt).toLocaleDateString()} at{" "}
-                                        {new Date(response.submittedAt).toLocaleTimeString([], {
+                                        {new Date(
+                                          response.submittedAt,
+                                        ).toLocaleDateString()}{" "}
+                                        at{" "}
+                                        {new Date(
+                                          response.submittedAt,
+                                        ).toLocaleTimeString([], {
                                           hour: "2-digit",
                                           minute: "2-digit",
                                         })}
                                       </p>
                                       <p className="text-[10px] text-outline">
-                                        ID: {response.id.slice(0, 10)}... &bull; {response.answers.length} answers
+                                        ID: {response.id.slice(0, 10)}... &bull;{" "}
+                                        {response.answers.length} answers
                                       </p>
                                     </div>
                                   </div>
@@ -1265,14 +1449,23 @@ export default function Dashboard() {
                                       Respondent Answers
                                     </p>
                                     {response.answers.length === 0 ? (
-                                      <p className="text-outline italic">No answered fields</p>
+                                      <p className="text-outline italic">
+                                        No answered fields
+                                      </p>
                                     ) : (
                                       <div className="space-y-1.5 divide-y divide-surface-container">
                                         {response.answers.map((ans) => {
                                           const val = ans.value;
                                           const fileRefs = Array.isArray(val)
-                                            ? val.filter((v) => v && typeof v === "object" && "fileId" in v)
-                                            : val && typeof val === "object" && "fileId" in val
+                                            ? val.filter(
+                                              (v) =>
+                                                v &&
+                                                typeof v === "object" &&
+                                                "fileId" in v,
+                                            )
+                                            : val &&
+                                              typeof val === "object" &&
+                                              "fileId" in val
                                               ? [val]
                                               : [];
                                           return (
@@ -1281,7 +1474,8 @@ export default function Dashboard() {
                                               className="pt-1.5 first:pt-0"
                                             >
                                               <p className="font-medium text-on-surface">
-                                                {ans.field?.label || `Field (${ans.fieldId})`}
+                                                {ans.field?.label ||
+                                                  `Field (${ans.fieldId})`}
                                               </p>
                                               {fileRefs.length > 0 ? (
                                                 <div className="mt-1 space-y-1">
@@ -1291,7 +1485,15 @@ export default function Dashboard() {
                                                       className="flex items-center justify-between gap-2 rounded bg-white p-1.5 text-on-surface border border-surface-container-highest text-[11px]"
                                                     >
                                                       <span className="truncate font-mono">
-                                                        {ref.name} ({Math.max(1, Math.round((ref.size || 0) / 1024))} KB)
+                                                        {ref.name} (
+                                                        {Math.max(
+                                                          1,
+                                                          Math.round(
+                                                            (ref.size || 0) /
+                                                            1024,
+                                                          ),
+                                                        )}{" "}
+                                                        KB)
                                                       </span>
                                                       <button
                                                         type="button"
@@ -1299,9 +1501,12 @@ export default function Dashboard() {
                                                           downloadAuthenticatedUpload(
                                                             selectedForm!.id,
                                                             ref.fileId,
-                                                            ref.name
+                                                            ref.name,
                                                           ).catch((err) =>
-                                                            toast.error(err?.message || "Download failed")
+                                                            toast.error(
+                                                              err?.message ||
+                                                              "Download failed",
+                                                            ),
                                                           )
                                                         }
                                                         className="inline-flex items-center gap-1 rounded bg-primary-fixed px-2 py-0.5 text-[10px] font-semibold text-primary hover:bg-primary-fixed-dim cursor-pointer"
@@ -1314,18 +1519,33 @@ export default function Dashboard() {
                                                 </div>
                                               ) : (
                                                 <p className="mt-0.5 rounded bg-white p-1.5 text-on-surface border border-surface-container-highest font-mono text-[11px] wrap-break-word shadow-xs">
-                                                  {val === null || val === undefined || val === ""
+                                                  {val === null ||
+                                                    val === undefined ||
+                                                    val === ""
                                                     ? "-"
                                                     : Array.isArray(val)
                                                       ? val.join(", ")
                                                       : typeof val === "object"
-                                                        ? "start" in val && "end" in val
+                                                        ? "start" in val &&
+                                                          "end" in val
                                                           ? `${val.start} → ${val.end}`
-                                                          : "street" in val || "city" in val || "country" in val
-                                                            ? [val.street, val.city, val.state, val.postalCode, val.country]
+                                                          : "street" in val ||
+                                                            "city" in val ||
+                                                            "country" in val
+                                                            ? [
+                                                              val.street,
+                                                              val.city,
+                                                              val.state,
+                                                              val.postalCode,
+                                                              val.country,
+                                                            ]
                                                               .filter(Boolean)
                                                               .join(", ")
-                                                            : JSON.stringify(val, null, 2)
+                                                            : JSON.stringify(
+                                                              val,
+                                                              null,
+                                                              2,
+                                                            )
                                                         : String(val)}
                                                 </p>
                                               )}
@@ -1345,38 +1565,44 @@ export default function Dashboard() {
                   </Card>
 
                   {/* Recent Submissions Feed Across All Forms */}
-                  {stats && stats.recentSubmissions && stats.recentSubmissions.length > 0 && (
-                    <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-sm font-bold text-on-surface flex items-center gap-1.5 font-heading">
-                          <Clock className="size-4 text-primary" />
-                          Recent Submissions Activity
-                        </CardTitle>
-                        <CardDescription className="text-xs text-on-surface-variant">
-                          Latest submissions received across all your forms
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent className="p-4 pt-1 space-y-2">
-                        {stats.recentSubmissions.slice(0, 5).map((recent) => (
-                          <div
-                            key={recent.id}
-                            className="flex items-center justify-between py-2 border-b border-surface-container-low last:border-0 text-xs"
-                          >
-                            <div className="space-y-0.5">
-                              <p className="font-semibold text-on-surface">{recent.formTitle}</p>
-                              <p className="text-[10px] text-outline">
-                                {new Date(recent.submittedAt).toLocaleDateString()} &bull;{" "}
-                                {recent.answers.length} answers
-                              </p>
+                  {stats &&
+                    stats.recentSubmissions &&
+                    stats.recentSubmissions.length > 0 && (
+                      <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-sm font-bold text-on-surface flex items-center gap-1.5 font-heading">
+                            <Clock className="size-4 text-primary" />
+                            Recent Submissions Activity
+                          </CardTitle>
+                          <CardDescription className="text-xs text-on-surface-variant">
+                            Latest submissions received across all your forms
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent className="p-4 pt-1 space-y-2">
+                          {stats.recentSubmissions.slice(0, 5).map((recent) => (
+                            <div
+                              key={recent.id}
+                              className="flex items-center justify-between py-2 border-b border-surface-container-low last:border-0 text-xs"
+                            >
+                              <div className="space-y-0.5">
+                                <p className="font-semibold text-on-surface">
+                                  {recent.formTitle}
+                                </p>
+                                <p className="text-[10px] text-outline">
+                                  {new Date(
+                                    recent.submittedAt,
+                                  ).toLocaleDateString()}{" "}
+                                  &bull; {recent.answers.length} answers
+                                </p>
+                              </div>
+                              <span className="rounded bg-primary-fixed px-2 py-0.5 text-[10px] font-medium text-on-primary-fixed border border-primary-fixed-dim">
+                                Received
+                              </span>
                             </div>
-                            <span className="rounded bg-primary-fixed px-2 py-0.5 text-[10px] font-medium text-on-primary-fixed border border-primary-fixed-dim">
-                              Received
-                            </span>
-                          </div>
-                        ))}
-                      </CardContent>
-                    </Card>
-                  )}
+                          ))}
+                        </CardContent>
+                      </Card>
+                    )}
                 </div>
               </div>
             )}
