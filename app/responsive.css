@@ -611,3 +611,15 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .app-shell picture,
+  .app-shell figure,
+  .app-shell canvas,
+  .app-shell svg {
+    max-width: 100%;
+  }
+  .app-shell table {
+    table-layout: fixed;
+  }
+}
+
