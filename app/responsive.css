@@ -565,3 +565,15 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .home-hero,
+  .home-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .home-hero [class*="grid"],
+  .home-content [class*="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
