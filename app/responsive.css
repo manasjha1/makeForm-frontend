@@ -390,3 +390,13 @@ body {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 767px) {
+  .form-response footer,
+  .form-response [role="navigation"] {
+    width: 100%;
+  }
+  .form-response footer > div {
+    flex-wrap: wrap;
+  }
+}
+
