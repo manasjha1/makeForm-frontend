@@ -708,3 +708,8 @@ body {
   }
 }
 
+.app-shell :where(a, p, li, td, th) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
