@@ -439,3 +439,14 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .studio {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  .studio-workspace {
+    height: auto;
+    min-height: calc(100dvh - 112px);
+  }
+}
+
