@@ -362,3 +362,14 @@ body {
     padding-right: 12px;
   }
 }
+
+@media (max-width: 767px) {
+  .form-response,
+  .form-response * {
+    min-width: 0;
+  }
+  .form-response [class*="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
