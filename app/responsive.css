@@ -412,3 +412,11 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .dashboard-page .recharts-responsive-container,
+  .dashboard-page [class*="recharts"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
