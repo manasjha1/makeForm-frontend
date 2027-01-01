@@ -352,3 +352,13 @@ body {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+@media (max-width: 360px) {
+  .app-shell :where(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+  .app-shell [class*="px-"] {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
