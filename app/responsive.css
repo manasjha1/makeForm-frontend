@@ -476,3 +476,17 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .studio-card {
+    min-height: 44px;
+    padding: 12px 10px;
+  }
+  .studio-card-top,
+  .studio-card-footer {
+    gap: 8px;
+  }
+  .studio-card-label {
+    font-size: 14px;
+  }
+}
+
