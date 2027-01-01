@@ -552,3 +552,16 @@ body {
   }
 }
 
+.template-gallery,
+.template-gallery > * {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .template-gallery [class*="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .template-gallery [class*="px-"] {
+    padding-inline: 12px;
+  }
+}
+
