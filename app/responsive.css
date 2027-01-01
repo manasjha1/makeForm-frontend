@@ -636,3 +636,14 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  [role="menu"],
+  [role="listbox"] {
+    max-width: calc(100vw - 16px);
+  }
+  [role="menuitem"],
+  [role="option"] {
+    min-height: 44px;
+  }
+}
+
