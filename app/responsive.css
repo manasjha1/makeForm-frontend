@@ -383,3 +383,10 @@ body {
   }
 }
 
+.form-response legend,
+.form-response label,
+.form-response p,
+.form-response span {
+  overflow-wrap: anywhere;
+}
+
