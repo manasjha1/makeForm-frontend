@@ -658,3 +658,12 @@ body {
   }
 }
 
+@media (pointer: coarse) {
+  .app-shell :where(button, [role="button"], a, input, select) {
+    scroll-margin-block: 80px;
+  }
+  .app-shell [role="slider"] {
+    min-height: 44px;
+  }
+}
+
