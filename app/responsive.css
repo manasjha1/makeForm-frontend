@@ -490,3 +490,15 @@ body {
   }
 }
 
+.studio-mobile-settings-drawer,
+.studio-mobile-field-picker {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.studio-mobile-settings-drawer [role="document"],
+.studio-mobile-field-picker [role="document"] {
+  max-height: calc(100dvh - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
