@@ -373,3 +373,13 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .form-response [class*="rounded"] {
+    border-radius: 14px;
+  }
+  .form-response [class*="p-12"],
+  .form-response [class*="p-9"] {
+    padding: 20px;
+  }
+}
+
