@@ -515,3 +515,18 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .studio-footer,
+  .studio-footer-grid {
+    width: 100%;
+    min-width: 0;
+  }
+  .studio-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-footer a,
+  .studio-footer-link {
+    min-height: 44px;
+  }
+}
+
