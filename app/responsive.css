@@ -672,3 +672,13 @@ body {
   border-radius: inherit;
 }
 
+@media (max-width: 767px) {
+  .app-shell ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .app-shell ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+  }
+}
+
