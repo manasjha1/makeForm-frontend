@@ -688,3 +688,12 @@ body {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 767px) {
+  .app-header {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+  .app-header + * {
+    scroll-margin-top: 72px;
+  }
+}
+
