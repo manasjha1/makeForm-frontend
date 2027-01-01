@@ -598,3 +598,16 @@ body {
   }
 }
 
+@media (max-height: 500px) and (orientation: landscape) {
+  .mobile-bottom-nav {
+    bottom: 6px;
+  }
+  body:has(.mobile-bottom-nav) {
+    padding-bottom: 64px;
+  }
+  .auth-page main,
+  .otp-page main {
+    align-items: flex-start;
+  }
+}
+
