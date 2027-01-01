@@ -713,3 +713,10 @@ body {
   word-break: normal;
 }
 
+@media (min-width: 1920px) {
+  .app-header > div,
+  .dashboard-content {
+    max-width: 1600px;
+  }
+}
+
