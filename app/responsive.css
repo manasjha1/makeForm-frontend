@@ -577,3 +577,12 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .home-hero a,
+  .home-hero button,
+  .home-content a,
+  .home-content button {
+    width: 100%;
+  }
+}
+
