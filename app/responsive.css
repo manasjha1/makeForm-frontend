@@ -697,3 +697,14 @@ body {
   }
 }
 
+@media print {
+  .mobile-bottom-nav,
+  .app-header,
+  .studio-footer {
+    display: none !important;
+  }
+  body {
+    padding: 0;
+  }
+}
+
