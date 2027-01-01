@@ -400,3 +400,15 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .dashboard-page table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dashboard-page thead {
+    white-space: nowrap;
+  }
+}
+
