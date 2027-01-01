@@ -647,3 +647,14 @@ body {
   }
 }
 
+@media (forced-colors: active) {
+  .mobile-bottom-nav,
+  .studio-mobile-header,
+  .studio-footer {
+    border: 1px solid CanvasText;
+  }
+  .mobile-bottom-nav-item[data-active="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
