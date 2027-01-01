@@ -420,3 +420,12 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .dashboard-page [class*="sticky"] {
+    position: static;
+  }
+  .dashboard-page [class*="max-h"] {
+    max-height: none;
+  }
+}
+
