@@ -667,3 +667,8 @@ body {
   }
 }
 
+.app-shell :where(input, textarea, select) {
+  -webkit-appearance: none;
+  border-radius: inherit;
+}
+
