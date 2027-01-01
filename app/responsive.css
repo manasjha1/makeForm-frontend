@@ -463,3 +463,16 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .studio-canvas,
+  .studio-canvas-inner,
+  .studio-form-header,
+  .studio-card {
+    width: 100%;
+    max-width: 100%;
+  }
+  .studio-canvas-inner {
+    padding-inline: 10px;
+  }
+}
+
