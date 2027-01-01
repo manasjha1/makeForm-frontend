@@ -586,3 +586,15 @@ body {
   }
 }
 
+@media (max-width: 360px) {
+  .mobile-bottom-nav {
+    width: calc(100vw - 16px);
+  }
+  .mobile-bottom-nav-item {
+    padding-inline: 4px;
+  }
+  .mobile-bottom-nav-label {
+    font-size: 11px;
+  }
+}
+
