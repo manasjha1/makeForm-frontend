@@ -450,3 +450,16 @@ body {
   }
 }
 
+@media (max-width: 767px) {
+  .studio-header,
+  .studio-mobile-header {
+    min-height: 56px;
+    padding-inline: 10px;
+  }
+  .studio-header button,
+  .studio-mobile-header button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
