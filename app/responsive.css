@@ -623,3 +623,16 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  [role="dialog"] {
+    max-width: calc(100vw - 20px);
+  }
+  [role="dialog"] [data-slot="card"],
+  [role="dialog"] [class*="p-6"] {
+    padding: 16px;
+  }
+  [role="dialog"] button {
+    min-height: 44px;
+  }
+}
+
