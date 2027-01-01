@@ -530,3 +530,13 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .auth-page main {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .auth-page [data-slot="card"] {
+    border-radius: 16px;
+  }
+}
+
