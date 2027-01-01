@@ -540,3 +540,15 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .otp-page [data-slot="card"] {
+    width: 100%;
+  }
+  .otp-entry [role="separator"] {
+    margin-inline: 2px;
+  }
+  .otp-entry [data-slot="input-otp-slot"] {
+    min-height: 48px;
+  }
+}
+
