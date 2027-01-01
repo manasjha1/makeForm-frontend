@@ -429,3 +429,13 @@ body {
   }
 }
 
+@media (max-width: 479px) {
+  .dashboard-page button,
+  .dashboard-page [role="button"] {
+    min-height: 44px;
+  }
+  .dashboard-page [class*="gap-"] {
+    row-gap: 8px;
+  }
+}
+
