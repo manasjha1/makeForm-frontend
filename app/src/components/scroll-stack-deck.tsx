@@ -203,7 +203,7 @@ function AnimatedCard({
                 </p>
               </div>
 
-              <div className="relative h-60 w-full overflow-hidden rounded-xl bg-white/25 sm:h-72 md:h-96 lg:h-100">
+              <div className="relative h-60 w-full overflow-hidden rounded-xl bg-white/25 dark:bg-black/30 sm:h-72 md:h-96 lg:h-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}
