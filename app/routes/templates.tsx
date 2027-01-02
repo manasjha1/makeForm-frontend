@@ -22,7 +22,7 @@ export default function TemplatesRoute() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="relative min-h-screen bg-background">
       <Header viewPage="Templates" />
       <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <TemplateGallery onSelect={selectTemplate} />
