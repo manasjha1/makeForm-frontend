@@ -14,6 +14,7 @@ import {
 import { Link, useLocation } from "react-router";
 import { Button } from "./ui/button";
 import AccountDetails from "./AccountDetails";
+import ThemeToggle from "./ThemeToggle";
 import makeFormLogo from "~/assests/makeForm_lightLogo.png";
 
 type HeaderProps = {
@@ -196,6 +197,7 @@ export default function Header({
           <RotateCcw className="size-4" />
         </Button>
       )}
+      <ThemeToggle />
       <AccountDetails />
     </>
   );
