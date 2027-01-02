@@ -213,7 +213,11 @@ export default function FormCanvas({
           onDrop={(event) => drop(event, form.fields.length)}
           style={
             dropIndex === form.fields.length
-              ? { borderColor: "#4f46e5", background: "#e2dfff" }
+              ? {
+                  borderColor: "var(--studio-primary-container)",
+                  background:
+                    "color-mix(in srgb, var(--studio-primary) 24%, var(--studio-surface))",
+                }
               : undefined
           }
         >
