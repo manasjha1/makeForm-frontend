@@ -11,7 +11,7 @@ export function FormBuilderMockup() {
 
       {/* Centered macOS browser window containing exact Form Builder SVG */}
       <div className="absolute inset-0 flex items-end justify-center px-6 pt-8 sm:px-10 sm:pt-10 lg:px-14 lg:pt-12">
-        <div className="w-full overflow-hidden rounded-t-xl border border-b-0 border-black/10 bg-white shadow-[0_24px_60px_-12px_rgba(15,23,42,0.28)]">
+        <div className="w-full overflow-hidden rounded-t-xl border border-b-0 border-black/10 bg-white shadow-[0_24px_60px_-12px_rgba(15,23,42,0.28)] dark:bg-white">
           <svg
             viewBox="0 0 1200 620"
             className="block h-auto w-full"
