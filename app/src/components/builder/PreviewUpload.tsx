@@ -125,7 +125,7 @@ export default function PreviewUpload({
           {files.map((file, idx) => (
             <div
               key={`${file.name}-${idx}`}
-              className="flex items-center justify-between gap-3 rounded-xl border border-surface-container-highest bg-white p-2.5 shadow-2xs"
+              className="flex items-center justify-between gap-3 rounded-xl border border-surface-container-highest bg-surface p-2.5 shadow-2xs"
             >
               <div className="flex items-center gap-3 min-w-0">
                 {isImage && file.url && (
