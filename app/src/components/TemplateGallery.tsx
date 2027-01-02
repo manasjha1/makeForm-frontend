@@ -69,7 +69,7 @@ export default function TemplateGallery({
         </div>
         <label className="block w-full lg:w-80 lg:shrink-0">
           <span className="sr-only">Search templates</span>
-          <div className="flex h-11 items-center gap-2.5 rounded-full border border-zinc-200/80 bg-[#eef0f3] px-4 transition-all focus-within:border-zinc-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-zinc-900/10">
+          <div className="flex h-11 items-center gap-2.5 rounded-full border border-border bg-surface-container-low px-4 transition-all focus-within:border-primary focus-within:bg-surface-container-high focus-within:ring-2 focus-within:ring-primary/20">
             <Search
               aria-hidden="true"
               className="size-4 shrink-0 text-zinc-500"
@@ -163,7 +163,7 @@ export default function TemplateGallery({
                   to={`/live-preview?template=${encodeURIComponent(template.id)}`}
                   aria-label={`Preview ${template.title} template`}
                   title="Preview template"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-900 transition-colors hover:bg-zinc-100"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-on-surface transition-colors hover:bg-surface-container-low"
                 >
                   <Play className="size-4 fill-current" />
                 </Link>
@@ -174,7 +174,7 @@ export default function TemplateGallery({
       </div>
       {templates.length === 0 && (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
-          <p className="mb-3 text-gray-600">No templates match your search.</p>
+          <p className="mb-3 text-on-surface-variant">No templates match your search.</p>
           <Button
             variant="outline"
             onClick={() => {
