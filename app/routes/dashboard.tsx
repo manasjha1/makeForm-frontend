@@ -443,7 +443,7 @@ export default function Dashboard() {
           <div className="mx-auto mt-8 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
             <Button
               asChild
-              className="w-full bg-black px-6 py-5 text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.35)] hover:bg-primary sm:w-auto"
+              className="w-full bg-primary px-6 py-5 text-white shadow-[0_4px_14px_0_rgba(79,70,229,0.35)] hover:bg-primary-container sm:w-auto"
             >
               <Link to="/sign-in">Sign In to Dashboard</Link>
             </Button>
@@ -468,7 +468,7 @@ export default function Dashboard() {
         {/* Full-Height Desktop Sidebar */}
         <aside
           aria-label="Dashboard navigation"
-          className={`sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-surface-container-highest bg-white shadow-[4px_0_24px_rgba(25,28,29,0.04)] transition-[width] duration-300 ease-in-out md:flex overflow-hidden ${isSidebarExpanded ? "w-64" : "w-16"
+          className={`sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-surface-container-highest bg-background shadow-[4px_0_24px_rgba(25,28,29,0.04)] transition-[width] duration-300 ease-in-out md:flex overflow-hidden ${isSidebarExpanded ? "w-64" : "w-16"
             }`}
         >
           {/* Top Logo + Panel Toggle */}
@@ -630,7 +630,7 @@ export default function Dashboard() {
               className={`flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 ${isSidebarExpanded ? "justify-between" : "justify-center"}`}
             >
               <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex size-9 shrink-0 items-center justify-center max-w-40 truncate text-sm font-semibold capitalize rounded-full bg-black p-1.5 text-white">
+                <div className="flex size-9 shrink-0 items-center justify-center max-w-40 truncate text-sm font-semibold capitalize rounded-full bg-black p-1.5 text-white dark:bg-primary">
                   {userInitials}
                 </div>
                 {isSidebarExpanded && (
@@ -659,7 +659,7 @@ export default function Dashboard() {
                   <DropdownMenuContent
                     side="top"
                     align="end"
-                    className="w-56 rounded-xl border border-surface-container-highest bg-white p-1.5 shadow-lg"
+                    className="w-56 rounded-xl border border-surface-container-highest bg-card p-1.5 shadow-lg"
                   >
                     <div className="flex items-center gap-2.5 px-2.5 py-2">
                       <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-xs font-bold text-primary">
@@ -709,7 +709,7 @@ export default function Dashboard() {
                 variant="outline"
                 onClick={loadDashboard}
                 disabled={isRefreshing}
-                className="border-red-300 bg-white text-red-700 hover:bg-red-100"
+                className="border-error bg-error-container text-on-error-container hover:bg-error/20"
               >
                 <RefreshCw
                   className={`mr-1.5 size-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -751,7 +751,7 @@ export default function Dashboard() {
                 size="sm"
                 onClick={loadDashboard}
                 disabled={isRefreshing}
-                className="gap-1.5 border-surface-container-highest bg-white text-on-surface hover:bg-surface-container-low shadow-xs"
+                className="gap-1.5 border-surface-container-highest bg-card text-on-surface hover:bg-surface-container-low shadow-xs"
               >
                 <RefreshCw
                   className={`size-3.5 ${isRefreshing ? "animate-spin" : ""}`}
@@ -787,7 +787,7 @@ export default function Dashboard() {
                   onClick={() => setActiveTab(id)}
                   className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold transition-colors ${activeTab === id
                     ? "border-primary bg-primary text-white"
-                    : "border-surface-container-highest bg-white text-on-surface-variant"
+                    : "border-surface-container-highest bg-card text-on-surface-variant"
                     }`}
                 >
                   <Icon className="size-3.5" />
@@ -801,7 +801,7 @@ export default function Dashboard() {
                 {/* 4 Overview Metric Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {/* Total Forms Created */}
-                  <Card className="border-surface-container-highest bg-white shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
+                  <Card className="border-surface-container-highest bg-card shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
                     <CardHeader className="flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold text-on-surface">
                         Total Forms Created
@@ -821,7 +821,7 @@ export default function Dashboard() {
                   </Card>
 
                   {/* Total Submissions Received */}
-                  <Card className="border-surface-container-highest bg-white shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
+                  <Card className="border-surface-container-highest bg-card shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
                     <CardHeader className="flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold text-on-surface">
                         Total Submissions
@@ -841,7 +841,7 @@ export default function Dashboard() {
                   </Card>
 
                   {/* Active / Published Forms */}
-                  <Card className="border-surface-container-highest bg-white shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
+                  <Card className="border-surface-container-highest bg-card shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
                     <CardHeader className="flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold text-on-surface">
                         Active Forms
@@ -862,7 +862,7 @@ export default function Dashboard() {
                   </Card>
 
                   {/* Submission Rate / Avg */}
-                  <Card className="border-surface-container-highest bg-white shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
+                  <Card className="border-surface-container-highest bg-card shadow-DEFAULT hover:shadow-floating transition-all p-2 rounded-xl">
                     <CardHeader className="flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold text-on-surface">
                         Avg Submissions
@@ -886,7 +886,7 @@ export default function Dashboard() {
                   </Card>
                 </div>
 
-                <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl overflow-hidden">
+                <Card className="border-surface-container-highest bg-card shadow-DEFAULT rounded-xl overflow-hidden">
                   <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-surface-container-low pb-4">
                     <div>
                       <CardTitle className="text-base font-bold text-on-surface font-heading">
@@ -920,7 +920,7 @@ export default function Dashboard() {
                             | "7d",
                           )
                         }
-                        className="appearance-none rounded-lg border border-surface-container-highest bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-on-surface shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                        className="appearance-none rounded-lg border border-surface-container-highest bg-card py-1.5 pl-3 pr-8 text-xs font-medium text-on-surface shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
                       >
                         <option value="12m">Last 12 months</option>
                         <option value="6m">Last 6 months</option>
@@ -981,7 +981,7 @@ export default function Dashboard() {
                                 submissions: number;
                               };
                               return (
-                                <div className="rounded-xl border border-surface-container-highest bg-white px-3.5 py-2.5 text-xs shadow-[0_8px_24px_rgba(25,28,29,0.12)]">
+                                <div className="rounded-xl border border-surface-container-highest bg-card px-3.5 py-2.5 text-xs shadow-[0_8px_24px_rgba(25,28,29,0.12)]">
                                   <p className="font-bold text-on-surface">
                                     {item.fullLabel}
                                   </p>
@@ -1023,7 +1023,7 @@ export default function Dashboard() {
             {activeTab === "forms" && (
               <div className="space-y-4">
                 <div className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
                     <div className="relative flex-1">
                       <Search className="absolute left-3 top-2.5 size-4 text-outline" />
                       <input
@@ -1062,7 +1062,7 @@ export default function Dashboard() {
 
                   {/* Forms Table matching design */}
                   {filteredForms.length === 0 ? (
-                    <Card className="border-dashed border-surface-container-highest bg-white p-8 text-center rounded-xl shadow-xs">
+                    <Card className="border-dashed border-surface-container-highest bg-card p-8 text-center rounded-xl shadow-xs">
                       <Inbox className="mx-auto size-10 text-outline mb-2" />
                       <h3 className="text-base font-semibold text-on-surface font-heading">
                         {stats?.forms.length === 0
@@ -1085,7 +1085,7 @@ export default function Dashboard() {
                       )}
                     </Card>
                   ) : (
-                    <div className="overflow-x-auto rounded-2xl border border-surface-container-highest bg-white shadow-[0_2px_8px_rgba(25,28,29,0.03)]">
+                    <div className="overflow-x-auto rounded-2xl border border-surface-container-highest bg-card shadow-[0_2px_8px_rgba(25,28,29,0.03)]">
                       <table className="w-full min-w-195 border-collapse text-left">
                         <thead>
                           <tr className="border-b border-surface-container-highest bg-surface/60 text-xs font-medium text-on-surface-variant">
@@ -1132,7 +1132,7 @@ export default function Dashboard() {
                             return (
                               <tr
                                 key={form.id}
-                                className="group bg-white transition-colors hover:bg-surface/60"
+                                className="group bg-card transition-colors hover:bg-surface/60"
                               >
                                 <td className="py-4 pl-4 pr-2">
                                   <div className="flex items-center gap-2.5">
@@ -1219,7 +1219,7 @@ export default function Dashboard() {
                                       </DropdownMenuTrigger>
                                       <DropdownMenuContent
                                         align="end"
-                                        className="w-40 rounded-xl border border-surface-container-highest bg-white p-1 shadow-lg"
+                                        className="w-40 rounded-xl border border-surface-container-highest bg-card p-1 shadow-lg"
                                       >
                                         <DropdownMenuItem
                                           onClick={() =>
@@ -1278,7 +1278,7 @@ export default function Dashboard() {
             {/* Dedicated Submissions Explorer View */}
             {activeTab === "submissions" && (
               <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-card p-4 rounded-xl border border-surface-container-highest shadow-[0_2px_4px_0_rgba(25,28,29,0.04)]">
                   <div className="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
                     <FileText className="size-4 text-primary" />
                     <span>Select Form:</span>
@@ -1305,7 +1305,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="space-y-4">
-                  <Card className="border-surface-container-highest bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden sticky top-20 rounded-xl">
+                  <Card className="border-surface-container-highest bg-card shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] overflow-hidden sticky top-20 rounded-xl">
                     <CardHeader className="bg-surface border-b border-surface-container-highest pb-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -1321,7 +1321,7 @@ export default function Dashboard() {
                             size="sm"
                             variant="outline"
                             onClick={handleExportCSV}
-                            className="h-7 text-xs gap-1 border-surface-container-highest bg-white text-on-surface hover:bg-surface-container-low shadow-xs"
+                            className="h-7 text-xs gap-1 border-surface-container-highest bg-card text-on-surface hover:bg-surface-container-low shadow-xs"
                           >
                             <Download className="size-3" />
                             Export CSV
@@ -1482,7 +1482,7 @@ export default function Dashboard() {
                                                   {fileRefs.map((ref: any) => (
                                                     <div
                                                       key={ref.fileId}
-                                                      className="flex items-center justify-between gap-2 rounded bg-white p-1.5 text-on-surface border border-surface-container-highest text-[11px]"
+                                                      className="flex items-center justify-between gap-2 rounded bg-card p-1.5 text-on-surface border border-surface-container-highest text-[11px]"
                                                     >
                                                       <span className="truncate font-mono">
                                                         {ref.name} (
@@ -1518,7 +1518,7 @@ export default function Dashboard() {
                                                   ))}
                                                 </div>
                                               ) : (
-                                                <p className="mt-0.5 rounded bg-white p-1.5 text-on-surface border border-surface-container-highest font-mono text-[11px] wrap-break-word shadow-xs">
+                                                <p className="mt-0.5 rounded bg-card p-1.5 text-on-surface border border-surface-container-highest font-mono text-[11px] wrap-break-word shadow-xs">
                                                   {val === null ||
                                                     val === undefined ||
                                                     val === ""
@@ -1568,7 +1568,7 @@ export default function Dashboard() {
                   {stats &&
                     stats.recentSubmissions &&
                     stats.recentSubmissions.length > 0 && (
-                      <Card className="border-surface-container-highest bg-white shadow-DEFAULT rounded-xl">
+                      <Card className="border-surface-container-highest bg-card shadow-DEFAULT rounded-xl">
                         <CardHeader className="pb-2">
                           <CardTitle className="text-sm font-bold text-on-surface flex items-center gap-1.5 font-heading">
                             <Clock className="size-4 text-primary" />
