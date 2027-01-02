@@ -2376,3 +2376,7 @@ html.dark .studio .studio-mobile-settings-drawer {
 html.dark .studio .studio-mobile-settings-drawer-header {
   border-color: var(--studio-border);
 }
+
+html.dark .studio .studio-error {
+  color: #ffb4ab;
+}
