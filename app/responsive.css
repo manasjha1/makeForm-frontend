@@ -264,6 +264,19 @@
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+.dark .mobile-bottom-nav {
+  border-color: rgb(255 255 255 / 12%);
+  background: #080808;
+}
+.dark .mobile-bottom-nav-item[data-active="true"],
+.dark .mobile-bottom-nav-item[data-active="true"]:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 2px 8px rgb(53 37 205 / 32%);
+}
+.dark .mobile-bottom-nav-item:focus-visible {
+  outline-color: #a5a0ff;
+}
 .mobile-bottom-nav-label {
   overflow: hidden;
   text-overflow: ellipsis;
