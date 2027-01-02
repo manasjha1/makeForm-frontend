@@ -121,7 +121,7 @@ export default function Login() {
                   <FieldLabel htmlFor="login-form-email">
                     Email address
                   </FieldLabel>
-                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 dark:bg-surface-container-high focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
                     <InputGroupInput
                       {...field}
                       id="login-form-email"
@@ -151,7 +151,7 @@ export default function Login() {
                   <FieldLabel htmlFor="login-form-password">
                     Password
                   </FieldLabel>
-                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 dark:bg-surface-container-high focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
                     <InputGroupInput
                       type={viewPassword ? "text" : "password"}
                       {...field}
