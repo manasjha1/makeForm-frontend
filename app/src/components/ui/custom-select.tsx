@@ -78,25 +78,25 @@ export default function CustomSelect({
         aria-describedby={describedBy}
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
-        className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-lg border bg-white py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
+        className={`relative flex w-full min-h-12 items-center justify-between gap-2 rounded-lg border bg-card py-3 pr-4 ${leadingIcon ? "pl-11" : "px-4"} text-sm sm:text-base transition-all duration-150 focus:outline-none focus:ring-3 ${
           isOpen
-            ? "border-[#4b7560] ring-3 ring-[#4b7560]/15 shadow-xs"
+            ? "border-primary ring-3 ring-primary/15 shadow-xs"
             : error
               ? "border-error focus:ring-error/20"
-              : "border-[#d5ded8] hover:border-[#b8c9bc] focus:border-[#4b7560] focus:ring-[#4b7560]/15"
-        } ${disabled ? "cursor-not-allowed opacity-60 bg-gray-100" : "cursor-pointer"}`}
+              : "border-border hover:border-outline-variant focus:border-primary focus:ring-primary/15"
+        } ${disabled ? "cursor-not-allowed opacity-60 bg-surface-container-low" : "cursor-pointer"}`}
       >
         {leadingIcon && <span className="pointer-events-none absolute left-4">{leadingIcon}</span>}
         <span
           className={`truncate font-normal ${
-            selectedDisplay ? "text-on-surface font-medium" : "text-gray-400"
+            selectedDisplay ? "text-on-surface font-medium" : "text-on-surface-variant"
           }`}
         >
           {selectedDisplay || placeholder}
         </span>
         <ChevronDown
           size={16}
-          className={`shrink-0 text-gray-500 transition-transform duration-200 ${
+          className={`shrink-0 text-on-surface-variant transition-transform duration-200 ${
             isOpen ? "rotate-180 text-primary-container" : ""
           }`}
         />
@@ -106,7 +106,7 @@ export default function CustomSelect({
         <div
           role="listbox"
           tabIndex={-1}
-          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 w-full min-w-45 overflow-y-auto rounded-xl border border-surface-container-highest bg-white p-1.5 shadow-[0_10px_25px_-5px_rgba(25,28,29,0.1),0_4px_10px_-3px_rgba(25,28,29,0.05)] ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95 duration-150"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 w-full min-w-45 overflow-y-auto rounded-xl border border-surface-container-highest bg-card p-1.5 shadow-[0_10px_25px_-5px_rgba(25,28,29,0.1),0_4px_10px_-3px_rgba(25,28,29,0.05)] ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95 duration-150"
         >
           <button
             type="button"
@@ -115,15 +115,15 @@ export default function CustomSelect({
             onClick={() => handleSelect("")}
             className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors ${
               !value
-                ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold"
-                : "text-gray-400 hover:bg-surface hover:text-gray-700"
+                ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold dark:bg-primary/20 dark:text-primary-fixed-dim"
+                : "text-on-surface-variant hover:bg-surface hover:text-on-surface"
             }`}
           >
             <span className="italic">{placeholder}</span>
             {!value && <Check size={14} className="text-primary" />}
           </button>
 
-          {options.length > 0 && <div className="my-1 border-t border-gray-100" />}
+          {options.length > 0 && <div className="my-1 border-t border-border" />}
 
           {options.map((option, index) => {
             const optLabel = getOptionLabel(option);
@@ -138,7 +138,7 @@ export default function CustomSelect({
                 onClick={() => handleSelect(optVal)}
                 className={`group flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-all ${
                   isSelected
-                    ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold shadow-2xs"
+                    ? "bg-primary-fixed/60 text-on-primary-fixed font-semibold shadow-2xs dark:bg-primary/20 dark:text-primary-fixed-dim"
                     : "text-on-surface hover:bg-primary-fixed/25 hover:text-on-primary-fixed"
                 }`}
               >
@@ -151,7 +151,7 @@ export default function CustomSelect({
           })}
 
           {options.length === 0 && (
-            <p className="px-3 py-3 text-center text-xs text-gray-400">No options available</p>
+            <p className="px-3 py-3 text-center text-xs text-on-surface-variant">No options available</p>
           )}
         </div>
       )}
