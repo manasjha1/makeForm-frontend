@@ -39,7 +39,7 @@ const InputOTPSlot = React.forwardRef<
       ref={ref}
       data-slot="input-otp-slot"
       className={cn(
-        "relative flex h-12 w-11 items-center justify-center border-y border-r border-input bg-white text-xl font-bold text-gray-900 shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md",
+        "relative flex h-12 w-11 items-center justify-center border-y border-r border-input bg-card text-xl font-bold text-on-surface shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md",
         isActive && "z-10 ring-2 ring-emerald-600 border-emerald-600",
         className
       )}
@@ -61,7 +61,7 @@ const InputOTPSeparator = React.forwardRef<
   React.ComponentPropsWithoutRef<"div">
 >(({ className, ...props }, ref) => (
   <div ref={ref} role="separator" className={cn("mx-1 text-muted-foreground", className)} {...props}>
-    <Minus className="w-4 h-4 text-gray-400" />
+    <Minus className="w-4 h-4 text-on-surface-variant" />
   </div>
 ));
 InputOTPSeparator.displayName = "InputOTPSeparator";
