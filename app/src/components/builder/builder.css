@@ -2224,3 +2224,33 @@ html.dark .studio :is(.studio-canvas, .studio-preview) {
     white-space: nowrap;
   }
 }
+
+html.dark .studio :is(
+  .studio-palette-item,
+  .studio-layer-card,
+  .studio-palette-context-content,
+  .studio-palette-search
+) {
+  background-color: var(--studio-surface);
+}
+
+html.dark .studio :is(
+  .studio-palette-item:hover,
+  .studio-palette-tab:hover,
+  .studio-palette-row:focus-visible,
+  .studio-layer-heading:focus-within,
+  .studio-field-type-button:focus-visible
+) {
+  background-color: var(--color-surface-container-high);
+}
+
+html.dark .studio :is(
+  .studio-layer-item[aria-pressed="true"],
+  .studio-palette-tab[aria-pressed="true"],
+  .studio-palette-row[aria-pressed="true"],
+  .studio-layer-details.selected
+) {
+  border-color: var(--studio-primary-container);
+  background-color: color-mix(in srgb, var(--studio-primary) 24%, transparent);
+  color: var(--studio-ink);
+}
