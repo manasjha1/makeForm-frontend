@@ -2331,3 +2331,35 @@ html.dark .studio .studio-settings-reference .studio-control:focus {
   background-color: var(--studio-surface);
   color: var(--studio-ink);
 }
+
+html.dark .studio :is(
+  .studio-mobile-settings-button,
+  .studio-field-drawer-search,
+  .studio-field-drawer-category-count,
+  .studio-field-drawer-icon,
+  .studio-field-drawer-item > svg:last-child,
+  .studio-form-header-edit
+) {
+  background-color: var(--studio-surface);
+  color: var(--studio-ink);
+}
+
+html.dark .studio .studio-mobile-action-bar {
+  border-color: var(--studio-border);
+  background-color: #080808;
+}
+
+html.dark .studio .studio-mobile-action-bar .studio-mobile-action-button {
+  background-color: #151515;
+  color: var(--studio-ink);
+}
+
+html.dark .studio .studio-mobile-action-bar .studio-mobile-action-button:hover:not(:disabled),
+html.dark .studio .studio-form-header-edit:hover {
+  background-color: color-mix(in srgb, var(--studio-primary) 24%, var(--studio-surface));
+  color: var(--studio-ink);
+}
+
+html.dark .studio .studio-field-drawer-grab span {
+  background-color: #555555;
+}
