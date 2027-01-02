@@ -19,7 +19,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 export const formControlClass =
-  "w-full min-h-12 rounded-xl border border-surface-container-highest bg-surface px-4 py-3 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 aria-invalid:border-error";
+  "w-full min-h-12 rounded-xl border border-surface-container-highest bg-surface px-4 py-3 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-surface-container-high focus:ring-3 focus:ring-primary-container/15 aria-invalid:border-error";
 
 export function MultiSelectControl({
   id,
@@ -72,7 +72,7 @@ export function MultiSelectControl({
           invalid
             ? "border-error"
             : open
-              ? "border-primary-container bg-white ring-3 ring-primary-container/15"
+              ? "border-primary-container bg-card ring-3 ring-primary-container/15"
               : "border-surface-container-highest hover:border-outline-variant"
         }`}
       >
@@ -104,7 +104,7 @@ export function MultiSelectControl({
         <div
           role="listbox"
           aria-multiselectable="true"
-          className="absolute left-0 top-full z-40 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-surface-container-highest bg-white p-1.5 shadow-lg"
+          className="absolute left-0 top-full z-40 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-surface-container-highest bg-card p-1.5 shadow-lg"
         >
           {options.map((opt, idx) => {
             const optVal = getOptionValue(opt);
@@ -127,7 +127,7 @@ export function MultiSelectControl({
                   className={`flex size-4 shrink-0 items-center justify-center rounded border ${
                     checked
                       ? "border-primary bg-primary text-white"
-                      : "border-outline-variant bg-white"
+                      : "border-outline-variant bg-card"
                   }`}
                 >
                   {checked && <Check size={11} />}
@@ -188,7 +188,7 @@ function PhoneControl({
           const digits = local.replace(/\D/g, "");
           onChange(digits ? `${nextCountry.dialCode}${digits}` : "");
         }}
-        className="min-h-12 shrink-0 rounded-xl border border-surface-container-highest bg-surface px-2.5 py-3 text-sm font-medium text-on-surface outline-none hover:border-outline-variant focus:border-primary-container focus:bg-white"
+        className="min-h-12 shrink-0 rounded-xl border border-surface-container-highest bg-surface px-2.5 py-3 text-sm font-medium text-on-surface outline-none hover:border-outline-variant focus:border-primary-container focus:bg-surface-container-high"
       >
         {allowedList.map((c) => (
           <option key={c.code} value={c.code}>
@@ -282,7 +282,7 @@ export default function FormFieldRenderer({
               return (
                 <label
                   key={index}
-                  className={`flex cursor-pointer items-center gap-2 bg-white text-sm sm:text-base text-on-surface ${
+                  className={`flex cursor-pointer items-center gap-2 bg-card text-sm sm:text-base text-on-surface ${
                     isChecked ? "font-medium" : ""
                   }`}
                 >
@@ -330,7 +330,7 @@ export default function FormFieldRenderer({
       <>
         <div className="min-w-0">
           <FieldLabelHeader field={field} htmlFor={id} />
-          <label className="flex cursor-pointer items-center gap-2 bg-white text-sm sm:text-base font-medium text-on-surface">
+          <label className="flex cursor-pointer items-center gap-2 bg-card text-sm sm:text-base font-medium text-on-surface">
             <input
               id={id}
               name={field.id}
@@ -378,7 +378,7 @@ export default function FormFieldRenderer({
             aria-describedby={describedBy}
             placeholder={field.placeholder || "Share your response..."}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full min-h-24 rounded-xl border border-surface-container-highest bg-surface py-4 pl-11 pr-4 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-white focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
+            className="w-full min-h-24 rounded-xl border border-surface-container-highest bg-surface py-4 pl-11 pr-4 text-sm sm:text-base text-on-surface placeholder:text-[#8d8ba0] outline-none transition-all duration-150 hover:border-outline-variant focus:border-primary-container focus:bg-surface-container-high focus:ring-3 focus:ring-primary-container/15 resize-y aria-invalid:border-error"
           />
         </div>
       ) : type === "select" ? (
@@ -424,7 +424,7 @@ export default function FormFieldRenderer({
                 className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-all cursor-pointer ${
                   active
                     ? "border-primary-container bg-primary-fixed/40 text-primary ring-2 ring-primary-container/25 shadow-xs"
-                    : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-white"
+                    : "border-surface-container-highest bg-surface text-on-surface hover:border-outline-variant hover:bg-card"
                 }`}
               >
                 {item.val === "yes" && <FieldControlIcon field={field} />}
@@ -606,7 +606,7 @@ export default function FormFieldRenderer({
                   placeholder="123 Main St"
                   value={value?.street || ""}
                   onChange={(e) => onChange({ ...(value || {}), street: e.target.value })}
-                  className="w-full rounded-lg border border-surface-container-highest bg-white py-2 pl-9 pr-3 text-sm text-on-surface outline-none focus:border-primary-container"
+                  className="w-full rounded-lg border border-surface-container-highest bg-card py-2 pl-9 pr-3 text-sm text-on-surface outline-none focus:border-primary-container"
                 />
               </div>
             </div>
@@ -632,7 +632,7 @@ export default function FormFieldRenderer({
                 placeholder="San Francisco"
                 value={value?.city || ""}
                 onChange={(e) => onChange({ ...(value || {}), city: e.target.value })}
-                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-card px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
@@ -657,7 +657,7 @@ export default function FormFieldRenderer({
                 placeholder="CA"
                 value={value?.state || ""}
                 onChange={(e) => onChange({ ...(value || {}), state: e.target.value })}
-                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-card px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
@@ -683,7 +683,7 @@ export default function FormFieldRenderer({
                 placeholder="94107"
                 value={value?.postalCode || ""}
                 onChange={(e) => onChange({ ...(value || {}), postalCode: e.target.value })}
-                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-card px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
@@ -708,7 +708,7 @@ export default function FormFieldRenderer({
                 placeholder="United States"
                 value={value?.country || ""}
                 onChange={(e) => onChange({ ...(value || {}), country: e.target.value })}
-                className="w-full rounded-lg border border-surface-container-highest bg-white px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
+                className="w-full rounded-lg border border-surface-container-highest bg-card px-3 py-2 text-sm text-on-surface outline-none focus:border-primary-container"
               />
             </div>
           )}
