@@ -207,11 +207,11 @@ export default function Header({
         <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2"
+            className="relative z-10 inline-flex w-fit rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
             aria-label="makeForm home"
           >
             <img
-              className="h-9 w-auto object-contain sm:h-10"
+              className="h-auto w-32 object-contain"
               src={makeFormLogo}
               alt="makeForm"
             />
