@@ -195,7 +195,7 @@ export function TemplateCardArt({ template }: { template: FormTemplate }) {
   );
 
   return (
-    <div className="flex h-44 w-full items-center justify-center rounded-xl bg-[#18181b] transition-transform duration-300 group-hover:scale-[1.01]">
+    <div className="flex h-44 w-full items-center justify-center rounded-xl bg-[#18181b] transition-transform duration-300 group-hover:scale-[1.01] dark:bg-surface-container-high">
       <svg
         viewBox={EMBELLISHMENT_VIEWBOX}
         className="h-20 w-20"
