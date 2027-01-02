@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
+import GradientWaves from "~/components/GradientWaves";
 import makeFormLogo from "~/assests/makeForm_indigo_logo.png";
 
 type AuthLayoutProps = {
@@ -27,27 +28,21 @@ export default function AuthLayout({
   return (
     <div className="min-h-screen w-full bg-white">
       <main className="grid min-h-screen w-full overflow-hidden bg-white md:grid-cols-[1.02fr_0.98fr]">
-        <aside className="relative isolate flex min-h-62.5 flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#312e81_0%,#5145dc_48%,#38bdf8_115%)] p-6 text-white sm:p-8 md:min-h-screen md:p-10 lg:p-12">
+        <aside className="relative isolate flex min-h-62.5 flex-col justify-between overflow-hidden bg-[#312e81] p-6 text-white sm:p-8 md:min-h-screen md:p-10 lg:p-12">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-28 -z-10 size-96 rounded-full bg-violet-300/30 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-40 -left-28 -z-10 size-96 rounded-full bg-cyan-200/30 blur-3xl"
-          />
-
-          <Link
-            to="/"
-            className="relative z-10 inline-flex w-fit rounded-xl bg-white px-3 py-2 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            aria-label="makeForm home"
+            className="pointer-events-none absolute inset-0 z-0"
           >
-            <img
-              className="h-auto w-32 object-contain"
-              src={makeFormLogo}
-              alt="makeForm"
+            <GradientWaves
+              horizonColor="#5145dc"
+              waveColor="#38bdf8"
+              crestColor="#c4b5fd"
+              backgroundColor="#312e81"
+              quality="low"
+              mouseInteraction={false}
+              swellOnClick={false}
             />
-          </Link>
+          </div>
 
           <div className="relative z-10 mt-10 max-w-xl md:mt-auto md:pt-20">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
@@ -79,7 +74,18 @@ export default function AuthLayout({
           </div>
         </aside>
 
-        <section className="flex items-center justify-center px-6 py-10 sm:px-10 md:px-12 lg:px-16">
+        <section className="flex-1 items-center justify-center m-auto px-6 py-10 sm:px-10 md:px-12 lg:px-16">
+          <Link
+            to="/"
+            className="relative mb-10 z-10 inline-flex w-fit rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4"
+            aria-label="makeForm home"
+          >
+            <img
+              className="h-auto w-32 object-contain"
+              src={makeFormLogo}
+              alt="makeForm"
+            />
+          </Link>
           <div className="w-full max-w-105">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
               {eyebrow}
