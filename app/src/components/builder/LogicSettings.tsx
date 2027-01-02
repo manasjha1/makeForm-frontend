@@ -152,7 +152,7 @@ export default function LogicSettings({
               )}
             </label>
           )}
-          <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-900">
+          <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-200">
             <strong>Rule summary</strong>
             <p className="mt-1">
               {rule.action === "hide" ? "Hide" : "Show"} “{field.label}” when “
