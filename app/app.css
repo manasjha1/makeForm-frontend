@@ -289,16 +289,16 @@ html {
 }
 
 @layer utilities {
-  .dark .bg-white {
+  :where(.dark) .bg-white {
     background-color: var(--card);
   }
-  .dark .bg-black {
+  :where(.dark) .bg-black {
     background-color: #141414;
   }
-  .dark :is(.bg-gray-50, .bg-gray-100, .bg-zinc-50, .bg-slate-50) {
+  :where(.dark) :is(.bg-gray-50, .bg-gray-100, .bg-zinc-50, .bg-slate-50) {
     background-color: var(--muted);
   }
-  .dark :is(
+  :where(.dark) :is(
     .text-black,
     .text-gray-900,
     .text-gray-800,
@@ -308,7 +308,7 @@ html {
   ) {
     color: var(--foreground);
   }
-  .dark :is(
+  :where(.dark) :is(
     .text-gray-600,
     .text-gray-500,
     .text-gray-400,
@@ -319,7 +319,7 @@ html {
   ) {
     color: var(--muted-foreground);
   }
-  .dark :is(
+  :where(.dark) :is(
     .border-gray-100,
     .border-gray-200,
     .border-gray-300,
