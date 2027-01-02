@@ -830,6 +830,23 @@
   }
 }
 
+html.dark .studio :is(
+  .studio-panel,
+  .studio-form-header,
+  .studio-card,
+  .studio-status,
+  .studio-footer,
+  .studio-settings-reference,
+  .studio-mobile-settings-drawer,
+  .studio-field-drawer
+) {
+  background-color: var(--studio-surface);
+}
+
+html.dark .studio :is(.studio-canvas, .studio-preview) {
+  background-color: var(--studio-paper);
+}
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .studio-palette-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
