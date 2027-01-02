@@ -62,7 +62,7 @@ export default function FieldSettings({
               <Icon className="size-6 text-primary" />
             </span>
             <div className="min-w-0">
-              <span className="text-gray-900 uppercase tracking-wider text-[9px] font-semibold">
+              <span className="text-on-surface-variant uppercase tracking-wider text-[9px] font-semibold">
                 {meta?.category} &bull; {meta?.label}
               </span>
               <h2 className="truncate font-medium">{field.label || meta?.label || "Untitled element"}</h2>
