@@ -126,7 +126,7 @@ export default function Register() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="register-form-name">Full name</FieldLabel>
-                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 dark:bg-surface-container-high focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
                     <InputGroupAddon className="border-l-0 border-r border-input text-on-surface-variant">
                       <User aria-hidden="true" className="size-4" />
                     </InputGroupAddon>
@@ -153,7 +153,7 @@ export default function Register() {
                   <FieldLabel htmlFor="register-form-email">
                     Email address
                   </FieldLabel>
-                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 dark:bg-surface-container-high focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
                     <InputGroupAddon className="border-l-0 border-r border-input text-on-surface-variant">
                       <Mail aria-hidden="true" className="size-4" />
                     </InputGroupAddon>
@@ -183,7 +183,7 @@ export default function Register() {
                   <FieldLabel htmlFor="register-form-password">
                     Password
                   </FieldLabel>
-                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
+                  <InputGroup className="rounded-xl border-surface-container-highest bg-surface-container-low/60 dark:bg-surface-container-high focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/15">
                     <InputGroupAddon className="border-l-0 border-r border-input text-on-surface-variant">
                       <Lock aria-hidden="true" className="size-4" />
                     </InputGroupAddon>
