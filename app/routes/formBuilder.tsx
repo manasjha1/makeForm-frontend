@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import FormPreview from "~/src/components/FormPreview";
+import ThemeToggle from "~/src/components/ThemeToggle";
 import TemplateGallery from "~/src/components/TemplateGallery";
 import FieldsPalette from "~/src/components/builder/FieldsPalette";
 import MobileFieldSettingsDrawer from "~/src/components/builder/MobileFieldSettingsDrawer";
@@ -490,7 +491,7 @@ export default function FormBuilder() {
             <NavigationMenu className="studio-route-menu">
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-full">
+                  <NavigationMenuTrigger className="bg-card border border-border rounded-lg shadow-sm w-full">
                     <img
                       className="h-6 w-auto"
                       src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
@@ -502,7 +503,7 @@ export default function FormBuilder() {
                     <Link to="/">
                       <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
                         <div className="flex items-center justify-start gap-2">
-                          <Home className="text-gray-500 group-hover:text-black" />
+                          <Home className="text-on-surface-variant group-hover:text-foreground" />
                           Home{" "}
                         </div>
                         <span className="hidden group-hover:flex">
@@ -513,7 +514,7 @@ export default function FormBuilder() {
                     <Link to="/dashboard">
                       <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
                         <div className="flex items-center justify-start gap-2">
-                          <LayoutDashboard className="text-gray-500 group-hover:text-black" />
+                          <LayoutDashboard className="text-on-surface-variant group-hover:text-foreground" />
                           Dashboard{" "}
                         </div>
                         <span className="hidden group-hover:flex">
@@ -524,7 +525,7 @@ export default function FormBuilder() {
                     <Link to="/templates">
                       <NavigationMenuLink className="w-70 flex items-center justify-between group text-xs font-medium cursor-pointer">
                         <div className="flex items-center justify-start gap-2">
-                          <LayoutList className="text-gray-500 group-hover:text-black" />
+                          <LayoutList className="text-on-surface-variant group-hover:text-foreground" />
                           Templates{" "}
                         </div>
                         <span className="hidden group-hover:flex">
@@ -586,7 +587,7 @@ export default function FormBuilder() {
               </TooltipProvider>
             </div>
           </div>
-          <span className="flex items-center gap-2 text-sm text-gray-900 font-medium">
+          <span className="flex items-center gap-2 text-sm text-on-surface font-medium">
             {form?.title} {form?.category ? `(${form.category})` : ""}
           </span>
           <div className="studio-actions">
@@ -624,7 +625,7 @@ export default function FormBuilder() {
             <Button
               type="button"
               variant="outline"
-              className="studio-button border-outline-variant bg-white text-on-surface hover:bg-surface-container-low text-sm inline-flex font-semibold gap-1.5"
+              className="studio-button border-outline-variant bg-card text-on-surface hover:bg-surface-container-low text-sm inline-flex font-semibold gap-1.5"
               disabled={!form || isSavingDraft || isPublishing}
               onClick={handleSaveDraft}
             >
@@ -637,7 +638,7 @@ export default function FormBuilder() {
             </Button>
 
             <Button
-              className="studio-button bg-[#000000] hover:bg-primary text-sm text-white inline-flex font-medium align-middle gap-1.5"
+              className="studio-button bg-primary hover:bg-primary-container text-sm text-white inline-flex font-medium align-middle gap-1.5"
               disabled={!form || isPublishing || isSavingDraft}
               onClick={handlePublishAndShare}
             >
@@ -648,6 +649,7 @@ export default function FormBuilder() {
               )}
               Publish &amp; Share
             </Button>
+            <ThemeToggle />
           </div>
         </div>
         <div className="studio-mobile-header">
@@ -666,6 +668,7 @@ export default function FormBuilder() {
             <span className="studio-mobile-form-title" title={form?.title}>
               {form?.title || "Untitled form"}
             </span>
+            <ThemeToggle />
             <div className="studio-mobile-history">
               <Button
                 type="button"
