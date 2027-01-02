@@ -103,7 +103,7 @@ export default function LivePreview() {
             <FormPreview form={form} />
           </>
         ) : (
-          <section className="rounded-xl border border-surface-container-highest bg-white p-8 text-center shadow-DEFAULT">
+          <section className="rounded-xl border border-surface-container-highest bg-card p-8 text-center shadow-DEFAULT">
             <h2 className="text-lg font-semibold text-on-surface font-heading">
               Your next form starts here
             </h2>
