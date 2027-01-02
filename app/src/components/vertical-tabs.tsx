@@ -83,7 +83,7 @@ export default function VerticalTabs() {
   };
 
   return (
-    <section className="w-full border-t border-border bg-white">
+    <section className="w-full border-t border-border bg-background">
       <div className="container mx-auto w-full border-x border-border">
         {/* Top Bordered Header Block */}
         <div className="border-b border-border px-6 py-16 sm:px-10 lg:px-14 lg:py-20">
@@ -167,7 +167,7 @@ export default function VerticalTabs() {
                       aria-hidden="true"
                       className="absolute inset-0 h-full w-full object-cover"
                     />
-                    <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xl">
+                    <div className="relative z-10 overflow-hidden rounded-xl border border-black/10 bg-white shadow-2xl dark:bg-card">
                       <SvgComponent />
                     </div>
                   </div>
