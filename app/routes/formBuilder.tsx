@@ -490,7 +490,7 @@ export default function FormBuilder() {
             <NavigationMenu className="studio-route-menu">
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-26">
+                  <NavigationMenuTrigger className="bg-white border border-border rounded-lg shadow-sm w-full">
                     <img
                       className="h-6 w-auto"
                       src="https://i.pinimg.com/736x/7a/14/b4/7a14b431ac5b09afa3f241a784a0893e.jpg"
