@@ -3,11 +3,11 @@
   --studio-primary-container: #4f46e5;
   --studio-secondary: #00687a;
   --studio-cyan: #06b6d4;
-  --studio-ink: #191c1d;
-  --studio-muted: #464555;
-  --studio-border: #e1e3e4;
-  --studio-paper: #f8f9fa;
-  --studio-surface: #ffffff;
+  --studio-ink: var(--color-on-surface);
+  --studio-muted: var(--color-on-surface-variant);
+  --studio-border: var(--color-surface-container-highest);
+  --studio-paper: var(--color-background);
+  --studio-surface: var(--color-surface-container-lowest);
   color: var(--studio-ink);
   background: var(--studio-paper);
   min-height: 100vh;
