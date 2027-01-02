@@ -151,12 +151,12 @@ export default function OtpForm() {
       <Header />
 
       <main className="flex-1 flex items-center justify-center px-3 py-6 sm:px-4 sm:py-12">
-        <Card className="w-full max-w-md shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] border border-surface-container-highest bg-white rounded-2xl overflow-hidden">
+        <Card className="w-full max-w-md shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08),0_4px_10px_-3px_rgba(25,28,29,0.04)] border border-surface-container-highest bg-card rounded-2xl overflow-hidden">
           {/* Top Decorative Header */}
           <div className="h-2 bg-linear-to-r from-primary-container to-[#06b6d4]" />
 
           <CardHeader className="text-center pt-8 pb-4">
-            <div className="mx-auto w-12 h-12 bg-primary-fixed text-primary rounded-full flex items-center justify-center mb-3 border border-primary-fixed-dim shadow-xs">
+            <div className="mx-auto w-12 h-12 bg-primary-fixed text-primary rounded-full flex items-center justify-center mb-3 border border-primary-fixed-dim shadow-xs dark:bg-primary/20 dark:text-primary-fixed-dim">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <CardTitle className="text-2xl font-bold text-on-surface tracking-tight font-heading">
