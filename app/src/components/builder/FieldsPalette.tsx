@@ -238,7 +238,7 @@ export default function FieldsPalette({
               const isExpanded =
                 Boolean(query) || categoryFilter !== "All" || expandedCategories.has(category);
               return (
-                <div key={category} className="rounded-lg border border-[#ececef] bg-[#fafafb]">
+                <div key={category} className="rounded-lg border border-surface-container-highest bg-surface-container-low">
                   <button
                     type="button"
                     aria-expanded={isExpanded}
@@ -252,13 +252,13 @@ export default function FieldsPalette({
                       />
                       {category}
                     </span>
-                    <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-outline">
+                    <span className="rounded-full bg-surface-container px-1.5 py-0.5 text-[10px] font-semibold text-outline">
                       {items.length}
                     </span>
                   </button>
 
                   {isExpanded && (
-                    <div className="grid grid-cols-1 gap-0.5 p-1 bg-white rounded-b-lg">
+                    <div className="grid grid-cols-1 gap-0.5 p-1 bg-surface rounded-b-lg">
                       {items.map(({ type, label, description, icon: Icon }) => (
                         <button
                           key={type}
@@ -273,7 +273,7 @@ export default function FieldsPalette({
                           onClick={() => onAdd(type)}
                           aria-label={`Add ${label} field`}
                         >
-                          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-[#f5f4ff] text-primary">
+                          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary-fixed text-primary">
                             <Icon size={14} aria-hidden="true" />
                           </span>
                           <span className="studio-field-type-title">{label}</span>
