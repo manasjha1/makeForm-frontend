@@ -14,6 +14,7 @@ import "./app.css";
 import "./responsive.css";
 import { StrictMode } from "react";
 import { queryClient } from "./src/lib/queryCleint";
+import { themeInitializationScript } from "./src/lib/theme";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -30,7 +31,7 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -38,6 +39,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
         <Meta />
+        <script
+          dangerouslySetInnerHTML={{ __html: themeInitializationScript }}
+        />
         <Links />
       </head>
       <body>
