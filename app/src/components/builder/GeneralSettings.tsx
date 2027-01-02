@@ -194,7 +194,7 @@ export default function GeneralSettings({ field, onChange }: SettingsProps) {
                 },
               });
             return (
-              <div key={key} className="rounded-md border border-surface-container-highest bg-white p-2 space-y-1.5">
+              <div key={key} className="rounded-md border border-surface-container-highest bg-surface p-2 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <label className="flex items-center gap-2 text-xs font-medium text-on-surface">
                     <input
