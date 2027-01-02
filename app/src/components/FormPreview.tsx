@@ -104,7 +104,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
       ref={formRef}
       tabIndex={-1}
       noValidate
-      className={`form-preview form-response ${layout.cardClass} min-w-0 overflow-hidden rounded-[28px] border border-[#e1e8e3] bg-white shadow-[0_24px_70px_-35px_rgba(27,54,39,0.28)] transition-all duration-300`}
+      className={`form-preview form-response ${layout.cardClass} min-w-0 overflow-hidden rounded-[28px] border border-border bg-card shadow-[0_24px_70px_-35px_rgba(27,54,39,0.28)] transition-all duration-300`}
       onSubmit={(event) => {
         event.preventDefault();
         setDemoErrors(false);
@@ -131,10 +131,10 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
       }}
     >
       <div className="h-1.5 bg-linear-to-r from-primary via-primary-container to-[#0f766e]" />
-      <div className="border-b border-[#e8ede9] bg-[#fcfdfc] px-6 py-6 sm:px-9 sm:py-8">
+      <div className="border-b border-border bg-surface-container-low px-6 py-6 sm:px-9 sm:py-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#d9e8dd] bg-[#edf7f0] text-[#356649] shadow-2xs">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#d9e8dd] bg-[#edf7f0] text-[#356649] shadow-2xs dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
               <SlidersHorizontal className="size-6" />
             </div>
             <div>
@@ -161,7 +161,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
               setDemoErrors(!demoErrors);
               setSubmitted(null);
             }}
-            className="self-start sm:self-auto gap-2 rounded-xl border-primary-fixed-dim bg-white px-4 py-2.5 text-xs font-semibold text-primary hover:bg-primary-fixed/30 hover:border-primary shadow-2xs transition-all cursor-pointer"
+            className="self-start sm:self-auto gap-2 rounded-xl border-primary-fixed-dim bg-white px-4 py-2.5 text-xs font-semibold text-primary hover:bg-primary-fixed/30 hover:border-primary shadow-2xs transition-all cursor-pointer dark:bg-primary/15 dark:text-primary-fixed-dim"
           >
             <Sparkles className="size-3.5 text-primary" />
             {demoErrors ? "Hide Example Errors" : "Show Example Errors"}
@@ -257,7 +257,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
               variant="outline"
               disabled={!isFormDirty}
               onClick={() => setIsResetModalOpen(true)}
-              className="rounded-xl border border-surface-container-highest bg-white px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5"
+              className="rounded-xl border border-surface-container-highest bg-card px-5 py-3 text-sm sm:text-base font-medium text-on-surface-variant hover:border-red-200 hover:bg-red-50/50 hover:text-error shadow-2xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed min-h-11.5 dark:hover:border-error/50 dark:hover:bg-error/10"
             >
               <Trash2 className="size-4" />
               Clear form
@@ -291,7 +291,7 @@ export default function FormPreview({ form }: { form: FormTemplate }) {
           aria-labelledby="preview-reset-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs animate-in fade-in duration-150"
         >
-          <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-white p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md rounded-2xl border border-surface-container-highest bg-card p-6 shadow-[0_20px_50px_rgba(25,28,29,0.15)] animate-in zoom-in-95 duration-150">
             <div className="flex items-start gap-3.5">
               <div className="flex-1 min-w-0">
                 <h3
