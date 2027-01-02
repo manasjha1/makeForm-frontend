@@ -17,7 +17,7 @@ export function CtaBanner() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden border-t border-b border-border bg-white"
+      className="w-full overflow-hidden border-t border-b border-border bg-background"
       aria-labelledby="home-cta-title"
     >
       <div className="container mx-auto w-full border-x border-border px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
@@ -27,18 +27,18 @@ export function CtaBanner() {
         >
           {/* Soft blue-to-pink sky gradient matching reference */}
           <div
-            className="absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,#3b82b6_0%,#6ea3d1_32%,#b7b4e8_65%,#ecc3d8_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(120%_120%_at_0%_0%,#3b82b6_0%,#6ea3d1_32%,#b7b4e8_65%,#ecc3d8_100%)] dark:bg-[radial-gradient(120%_120%_at_0%_0%,#312e81_0%,#16133d_32%,#0c0b1c_65%,#000000_100%)]"
             aria-hidden="true"
           />
 
           <div className="relative z-10 flex max-w-2xl flex-col items-center">
             <h2
               id="home-cta-title"
-              className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl"
+              className="text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl"
             >
               Build less. Ship more.
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-900/80 sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-6 text-slate-900/80 dark:text-white/80 sm:text-base">
               Create your first form in minutes. Free to build, customize, and
               share with your team.
             </p>
@@ -46,13 +46,13 @@ export function CtaBanner() {
               <Button
                 asChild
                 variant="secondary"
-                className="h-10 rounded-lg bg-white px-5 text-sm font-medium text-slate-950 shadow-sm hover:bg-white/90"
+                className="h-10 rounded-lg bg-white px-5 text-sm font-medium text-slate-950 shadow-sm hover:bg-white/90 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary-container"
               >
                 <Link to="/templates">Browse templates</Link>
               </Button>
               <Button
                 asChild
-                className="h-10 rounded-lg bg-slate-950 px-5 text-sm font-medium text-white shadow-sm hover:bg-primary-container"
+                className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary-container"
               >
                 <Link to="/form-builder">Start for free</Link>
               </Button>
