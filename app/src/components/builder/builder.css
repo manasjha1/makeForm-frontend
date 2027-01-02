@@ -2299,3 +2299,35 @@ html.dark .studio .studio-icon-button.danger:hover {
   background-color: color-mix(in srgb, var(--color-error) 20%, transparent);
   color: var(--color-error);
 }
+
+html.dark .studio :is(
+  .studio-palette-context-trigger,
+  .studio-palette-search,
+  .studio-settings-reference-icon,
+  .studio-settings-reference .studio-control,
+  .studio-layer-section-value .studio-control
+) {
+  background-color: var(--studio-surface);
+  color: var(--studio-ink);
+}
+
+html.dark .studio :is(
+  .studio-select-item[data-highlighted],
+  .studio-select-item[data-state="checked"],
+  .studio-layer-drop-end.active,
+  .studio-field-drawer-item:focus-visible
+) {
+  background-color: color-mix(in srgb, var(--studio-primary) 24%, var(--studio-surface));
+  color: var(--studio-ink);
+}
+
+html.dark .studio :is(
+  .studio-palette-context-trigger,
+  .studio-settings-reference .studio-control,
+  .studio-layer-section-value .studio-control
+):focus,
+html.dark .studio .studio-settings-reference .studio-control:focus {
+  border-color: var(--studio-primary-container);
+  background-color: var(--studio-surface);
+  color: var(--studio-ink);
+}
