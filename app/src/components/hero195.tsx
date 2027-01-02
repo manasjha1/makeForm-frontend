@@ -122,10 +122,10 @@ const Hero195 = (props: Props) => {
       <div className="container mx-auto w-full">
         <div className="mx-auto border-x border-border pt-8 pb-12 sm:pt-14 sm:pb-16 lg:py-20 text-center">
           <div className="relative mx-auto max-w-4xl items-center px-5 pt-2 pb-4 sm:px-6 text-center lg:p-2">
-            <h1 className="mx-auto max-w-3xl text-center text-[2rem] leading-[1.1] font-semibold tracking-[-0.03em] text-zinc-900 text-pretty sm:text-4xl lg:text-6xl lg:leading-[1.06] lg:tracking-tighter">
+            <h1 className="mx-auto max-w-3xl text-center text-[2rem] leading-[1.1] font-semibold tracking-[-0.03em] text-on-surface text-pretty sm:text-4xl lg:text-6xl lg:leading-[1.06] lg:tracking-tighter">
               {heading}
             </h1>
-            <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-center text-[15px] leading-relaxed text-zinc-600 md:text-lg">
+            <p className="mx-auto mt-4 sm:mt-6 max-w-xl text-center text-[15px] leading-relaxed text-on-surface-variant md:text-lg">
               {description}
             </p>
             <div className="mx-auto mt-6 flex w-full max-w-xs flex-col gap-2.5 sm:max-w-none sm:flex-row sm:justify-center">
@@ -141,7 +141,7 @@ const Hero195 = (props: Props) => {
               )}
             </div>
           </div>
-          <span className="mt-1 inline-block text-xs text-center text-zinc-500 font-medium">
+          <span className="mt-1 inline-block text-xs text-center text-on-surface-variant font-medium">
             Free for all  ·  No card needed
           </span>
 
