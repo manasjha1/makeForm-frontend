@@ -26,8 +26,8 @@ export default function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen w-full bg-white">
-      <main className="grid min-h-screen w-full overflow-hidden bg-white md:grid-cols-[1.02fr_0.98fr]">
+    <div className="min-h-screen w-full bg-background">
+      <main className="grid min-h-screen w-full overflow-hidden bg-background md:grid-cols-[1.02fr_0.98fr]">
         <aside className="relative isolate flex min-h-62.5 flex-col justify-between overflow-hidden bg-[#312e81] p-6 text-white sm:p-8 md:min-h-screen md:p-10 lg:p-12">
           <div
             aria-hidden="true"
