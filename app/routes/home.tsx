@@ -191,11 +191,11 @@ export function meta() {
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="relative min-h-screen bg-background">
       <Header viewPage="Home" />
-      <main className="home-content min-h-full mx-auto bg-white">
+      <main className="home-content min-h-full mx-auto bg-background">
         <Hero195
-          className="bg-white border-b"
+          className="bg-background border-b"
           heading="Build high-converting forms with effortless elegance."
           description="Design and customize forms with live validation, conditional logic, and an interactive preview—no code required."
           buttons={{
@@ -203,13 +203,13 @@ export default function Home() {
               text: "Start creating",
               url: "/form-builder?template=studio-blank",
               className:
-                "min-h-11 rounded-full bg-zinc-900 px-6 text-sm font-medium text-white shadow-none hover:bg-zinc-800",
+                "min-h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-none hover:bg-primary-container",
             },
             secondary: {
               text: "Explore templates",
               url: "/templates",
               className:
-                "min-h-11 rounded-full border border-zinc-300 bg-white px-6 text-sm font-medium text-zinc-900 hover:bg-zinc-50",
+                "min-h-11 rounded-full border border-border bg-background px-6 text-sm font-medium text-on-surface hover:bg-surface-container-low",
             },
           }}
         />
@@ -224,7 +224,7 @@ export default function Home() {
         </div>
         <div className="">
           <section
-            className="w-full border-y border-surface-container-highest bg-white px-4 sm:px-6"
+            className="w-full border-y border-surface-container-highest bg-background px-4 sm:px-6"
             aria-label="makeForm product metrics"
           >
             <div className="grid grid-cols-2 lg:grid-cols-4 w-fit mx-auto border-x border-border">
@@ -242,7 +242,7 @@ export default function Home() {
                   <p className="text-4xl font-medium leading-none tracking-tight text-on-surface sm:text-5xl">
                     {metric.value}
                   </p>
-                  <p className="mt-4 max-w-56 text-sm font-medium leading-5 text-[#505254] sm:text-base sm:leading-6">
+                  <p className="mt-4 max-w-56 text-sm font-medium leading-5 text-on-surface-variant sm:text-base sm:leading-6">
                     {metric.label}
                   </p>
                 </article>
@@ -250,7 +250,7 @@ export default function Home() {
             </div>
           </section>
           <section
-            className="w-full border-t border-border bg-white"
+            className="w-full border-t border-border bg-background"
             aria-labelledby="home-features-title"
           >
             <div className="container mx-auto w-full border-x border-border">
@@ -263,9 +263,9 @@ export default function Home() {
                   className="mt-3 max-w-3xl text-3xl font-medium leading-[1.08] tracking-tight text-on-surface sm:text-4xl lg:text-5xl"
                 >
                   Everything you need to build with{" "}
-                  <span className="font-normal text-[#7d8489]">confidence.</span>
+                  <span className="font-normal text-on-surface-variant">confidence.</span>
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-[#505254] sm:text-base sm:leading-7">
+                <p className="mt-4 max-w-2xl text-sm leading-6 text-on-surface-variant sm:text-base sm:leading-7">
                   From a quick start to a polished final form, makeForm keeps
                   the tools you need in one simple workspace.
                 </p>
@@ -278,7 +278,7 @@ export default function Home() {
                     return (
                       <article
                         key={title}
-                        className={`flex flex-col justify-between bg-white p-6 transition-colors duration-200 hover:bg-muted/20 sm:p-8 lg:p-10 ${isFeatured
+                        className={`flex flex-col justify-between bg-card p-6 transition-colors duration-200 hover:bg-muted/20 sm:p-8 lg:p-10 ${isFeatured
                           ? "md:col-span-2 lg:col-span-2 lg:flex-row lg:items-center lg:gap-10"
                           : ""
                           } ${index >= 2 ? "lg:border-t lg:border-b lg:border-border" : ""
@@ -294,7 +294,7 @@ export default function Home() {
                           <h3 className="mt-4 text-xl font-medium tracking-tight text-on-surface sm:text-2xl">
                             {title}
                           </h3>
-                          <p className="mt-2 max-w-md text-sm leading-6 text-[#505254]">
+                          <p className="mt-2 max-w-md text-sm leading-6 text-on-surface-variant">
                             {description}
                           </p>
                         </div>
@@ -320,7 +320,7 @@ export default function Home() {
               </div>
             </div>
           </section>
-          <section className="w-full border-t border-b border-border bg-white">
+          <section className="w-full border-t border-b border-border bg-background">
             <div className="container mx-auto w-full border-x border-border px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
               <div className="flex items-end justify-between gap-6">
                 <div>
@@ -329,7 +329,7 @@ export default function Home() {
                   </p>
                   <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-tight text-on-surface sm:text-4xl lg:text-5xl">
                     Start faster.{" "}
-                    <span className="font-normal text-[#7d8489]">
+                    <span className="font-normal text-on-surface-variant">
                       Choose a ready-to-use form.
                     </span>
                   </h2>
@@ -351,24 +351,24 @@ export default function Home() {
                     <Link
                       key={template.id}
                       to={`/form-builder?template=${encodeURIComponent(template.id)}`}
-                      className="group flex min-w-0 flex-col rounded-2xl border border-border bg-white p-2.5 transition-shadow duration-200 hover:shadow-md"
+                      className="group flex min-w-0 flex-col rounded-2xl border border-border bg-card p-2.5 transition-shadow duration-200 hover:shadow-md"
                     >
                       <div className="mb-4 overflow-hidden rounded-xl">
                         <TemplateCardArt template={template} />
                       </div>
                       <div className="flex flex-1 flex-col px-1 pb-1">
-                        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-zinc-900">
+                        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-on-surface">
                           {template.title}
                         </h3>
                         <div className="mt-2 flex items-center gap-2">
-                          <span className="rounded-full border border-zinc-400/70 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600">
+                          <span className="rounded-full border border-outline-variant px-2.5 py-0.5 text-[11px] font-medium text-on-surface-variant">
                             {template.category}
                           </span>
-                          <span className="text-xs font-medium text-zinc-500">
+                          <span className="text-xs font-medium text-on-surface-variant">
                             {template.fields.length} fields
                           </span>
                         </div>
-                        <p className="mt-3 flex-1 text-sm leading-5 text-zinc-600">
+                        <p className="mt-3 flex-1 text-sm leading-5 text-on-surface-variant">
                           {template.description}
                         </p>
                       </div>
@@ -381,14 +381,14 @@ export default function Home() {
                 <Button
                   asChild
                   variant="outline"
-                  className="min-h-11 border-[#d6d9da] bg-white px-5 font-semibold text-on-surface"
+                  className="min-h-11 border-border bg-background px-5 font-semibold text-on-surface"
                 >
                   <Link to="/templates">Browse all templates</Link>
                 </Button>
               </div>
             </div>
           </section>
-          <section className="w-full border-t border-b bg-white">
+          <section className="w-full border-t border-b bg-background">
             <div className="container mx-auto flex w-full flex-col items-center justify-center border-x border-border px-6 py-24 text-center sm:px-10 lg:px-14 lg:py-32">
               <svg
                 viewBox="0 0 32 24"
@@ -412,15 +412,15 @@ export default function Home() {
                 <span className="font-semibold text-on-surface">
                   Manas Jha
                 </span>
-                <span className="mx-2 text-[#7d8489]">·</span>
-                <span className="text-[#7d8489]">
+                <span className="mx-2 text-on-surface-variant">·</span>
+                <span className="text-on-surface-variant">
                   Developer of makeForm
                 </span>
               </p>
             </div>
           </section>
           <section
-            className="w-full border-t border-border bg-white"
+            className="w-full border-t border-border bg-background"
             aria-labelledby="home-faq-title"
           >
             <div className="container mx-auto grid w-full grid-cols-1 gap-12 border-x border-border px-6 py-20 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-14 lg:py-28">
@@ -434,7 +434,7 @@ export default function Home() {
                 >
                   Answers before you ask.
                 </h2>
-                <p className="mt-5 max-w-xs text-sm leading-6 text-[#7d8489]">
+                <p className="mt-5 max-w-xs text-sm leading-6 text-on-surface-variant">
                   Can&apos;t find what you need? Explore our templates or jump
                   straight into the builder.
                 </p>
@@ -442,7 +442,7 @@ export default function Home() {
                   <Button
                     asChild
                     variant="outline"
-                    className="rounded-lg border-border bg-white px-5 text-sm font-medium text-on-surface hover:bg-muted/40"
+                    className="rounded-lg border-border bg-background px-5 text-sm font-medium text-on-surface hover:bg-muted/40"
                   >
                     <Link to="/templates">Browse templates</Link>
                   </Button>
@@ -462,7 +462,7 @@ export default function Home() {
                     <AccordionTrigger className="py-5 text-left text-base font-medium text-on-surface hover:no-underline">
                       What can I create with makeForm?
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm leading-6 text-[#505254]">
+                    <AccordionContent className="pb-5 text-sm leading-6 text-on-surface-variant">
                       Build custom forms for things like client onboarding,
                       event registration, feedback, and appointment requests.
                       Start from a blank form or customize a ready-to-use
@@ -476,7 +476,7 @@ export default function Home() {
                     <AccordionTrigger className="py-5 text-left text-base font-medium text-on-surface hover:no-underline">
                       Do I need coding experience?
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm leading-6 text-[#505254]">
+                    <AccordionContent className="pb-5 text-sm leading-6 text-on-surface-variant">
                       No. The visual form builder lets you add and arrange
                       fields in an editing workspace without writing code.
                     </AccordionContent>
@@ -488,7 +488,7 @@ export default function Home() {
                     <AccordionTrigger className="py-5 text-left text-base font-medium text-on-surface hover:no-underline">
                       Can I preview my form while I build it?
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm leading-6 text-[#505254]">
+                    <AccordionContent className="pb-5 text-sm leading-6 text-on-surface-variant">
                       Yes. Use the live preview to see how your form looks as
                       you adjust its fields and layout.
                     </AccordionContent>
@@ -500,7 +500,7 @@ export default function Home() {
                     <AccordionTrigger className="py-5 text-left text-base font-medium text-on-surface hover:no-underline">
                       Can forms show different questions based on answers?
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm leading-6 text-[#505254]">
+                    <AccordionContent className="pb-5 text-sm leading-6 text-on-surface-variant">
                       Yes. Add conditional logic to show relevant questions
                       based on the answers a respondent selects.
                     </AccordionContent>
@@ -512,7 +512,7 @@ export default function Home() {
                     <AccordionTrigger className="py-5 text-left text-base font-medium text-on-surface hover:no-underline">
                       How do I help ensure form responses are complete?
                     </AccordionTrigger>
-                    <AccordionContent className="pb-5 text-sm leading-6 text-[#505254]">
+                    <AccordionContent className="pb-5 text-sm leading-6 text-on-surface-variant">
                       Configure field validation to guide respondents and help
                       keep submissions complete.
                     </AccordionContent>
