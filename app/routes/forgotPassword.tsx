@@ -120,7 +120,7 @@ export default function ForgotPassword() {
       <Toaster position="top-right" />
       <Header />
       <main className="mx-auto flex max-w-xl px-3 py-10 sm:px-6 sm:py-16">
-        <Card className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-surface-container-highest bg-white shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08)]">
+        <Card className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-surface-container-highest bg-card shadow-[0_10px_25px_-5px_rgba(25,28,29,0.08)]">
           <div className="h-2 bg-linear-to-r from-primary-container to-[#06b6d4]" />
           <CardHeader className="pt-8 text-center">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-primary-fixed-dim bg-primary-fixed text-primary">
