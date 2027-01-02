@@ -62,7 +62,7 @@ export function FieldSample({ field }: { field: FormField }) {
   if (type === "multi_select") {
     const opts = field.options ?? [];
     return (
-      <div className="studio-control flex flex-wrap items-center justify-between gap-1 text-[#6b7872]">
+      <div className="studio-control flex flex-wrap items-center justify-between gap-1 text-on-surface-variant">
         <span className="truncate">
           {opts.length
             ? `Multi-select (${opts.map(getOptionLabel).slice(0, 2).join(", ")}${opts.length > 2 ? "..." : ""})`
@@ -207,7 +207,7 @@ export function FieldSample({ field }: { field: FormField }) {
 
   if (type === "date_range") {
     return (
-      <div className="grid grid-cols-2 gap-2 text-[#6b7872]">
+      <div className="grid grid-cols-2 gap-2 text-on-surface-variant">
         <div className="studio-control flex items-center justify-between">
           <span>Start date</span>
           <CalendarRange size={13} />
@@ -225,7 +225,7 @@ export function FieldSample({ field }: { field: FormField }) {
       PHONE_COUNTRIES.find((c) => c.code === (field.defaultCountry || "US")) ||
       PHONE_COUNTRIES[0];
     return (
-      <div className="studio-control flex items-center gap-2 text-[#6b7872]">
+      <div className="studio-control flex items-center gap-2 text-on-surface-variant">
         <span className="rounded bg-surface-container px-1.5 py-0.5 text-[10px] font-semibold text-on-surface">
           {country.code} {country.dialCode}
         </span>
@@ -236,14 +236,14 @@ export function FieldSample({ field }: { field: FormField }) {
 
   if (type === "textarea") {
     return (
-      <div className="studio-control min-h-20 whitespace-pre-wrap wrap-break-word text-[#6b7872]">
+      <div className="studio-control min-h-20 whitespace-pre-wrap wrap-break-word text-on-surface-variant">
         {field.defaultValue || field.placeholder || "Enter your response..."}
       </div>
     );
   }
 
   return (
-    <div className="studio-control flex items-center justify-between text-[#6b7872]">
+    <div className="studio-control flex items-center justify-between text-on-surface-variant">
       <span className="truncate">
         {field.defaultValue ||
           field.placeholder ||
