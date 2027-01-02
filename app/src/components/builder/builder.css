@@ -2363,3 +2363,7 @@ html.dark .studio .studio-form-header-edit:hover {
 html.dark .studio .studio-field-drawer-grab span {
   background-color: #555555;
 }
+
+html.dark .studio .studio-field-drawer-search input {
+  color: var(--studio-ink);
+}
